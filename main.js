@@ -136,10 +136,10 @@ const I18N = Object.freeze({
     settingCheckNowDesc: "可隨時手動檢查；即使關閉自動提醒也可使用。",
     settingCheckNowBtn: "立即檢查到期項目",
     settingResetName: "恢復預設",
-    settingResetDesc: "重設這台裝置的所有起厝顯示與提醒設定，須先確認。",
+    settingResetDesc: "重設這台裝置的所有起厝顯示與提醒設定（不會清除分類顏色），須先確認。",
     settingResetBtn: "恢復預設",
     settingResetAria: "確認恢復預設",
-    settingResetConfirmMsg: "確定要恢復所有設定的預設值？",
+    settingResetConfirmMsg: "確定要恢復所有顯示與提醒設定的預設值？（不會清除分類顏色。）",
     cancel: "取消",
     settingResetConfirmBtn: "確認恢復預設",
     loading: "載入中",
@@ -491,6 +491,31 @@ const I18N = Object.freeze({
     errBoardOrderBusy: "此欄正在更新排序，請稍後再試。",
     boardOrderPartial: "排序中途失敗，已停止並保留既有順序。請檢視後再重試。\n已寫入：\n{written}\n未完成：\n{failed}",
     boardOrderFailed: "無法更新排序：{message}",
+    colorNone: "無",
+    colorRed: "紅",
+    colorOrange: "橘",
+    colorYellow: "黃",
+    colorGreen: "綠",
+    colorTeal: "青",
+    colorBlue: "藍",
+    colorPurple: "紫",
+    colorPink: "粉紅",
+    settingCatColorsHeading: "分類顏色",
+    settingCatColorsDesc: "為專案與子任務的分類名稱加上小色標。設定存在 Vault 的 Project Board Settings/Category Colors.md，會隨 Vault 同步（與上方本機顯示設定不同）；分類改名後須重新選擇顏色。",
+    settingCatColorsEmpty: "目前還沒有任何分類。建立專案或子任務後，即可在此為分類設定顏色。",
+    settingCatColorsLoading: "載入分類顏色中…",
+    settingCatUnused: "目前沒有使用",
+    settingCatColorSelectAria: "{category} 的分類顏色",
+    settingCatColorsProjectsFailed: "無法讀取專案分類清單（{message}），以下僅顯示目前已設定的分類。",
+    categoryColorsNoteBody: "此筆記由起厝 Khitshu 建立，用來保存專案與子任務的分類顏色設定，會隨 Vault 同步。請勿改名、移動此筆記，或手動更改識別標記。",
+    categoryColorSaveFailed: "分類顏色儲存失敗：{message}",
+    errCategoryColorInvalid: "分類名稱或顏色代號無效。",
+    errCategoryColorChanged: "這個分類的顏色已在其他地方更新，已取消寫入並重新載入最新設定。",
+    errCategoryColorsOccupied: "固定路徑已被非起厝建立的檔案或資料夾占用，已停止寫入，請先檢查：{path}",
+    errCategoryColorsFormat: "分類顏色筆記格式錯誤，已停止寫入且暫不顯示顏色，請檢查：{path}",
+    errCategoryColorsUnreadable: "無法讀取分類顏色相關筆記，已停止寫入，請先檢查：{path}",
+    errCategoryColorsConflict: "設定資料夾內有重複的分類顏色筆記，目前以固定路徑為準顯示並停止寫入，請先備份並處理下列檔案：\n{paths}",
+    errCategoryColorsUnsafe: "無法安全局部更新分類顏色筆記，已停止寫入，請先檢查：{path}",
     managedNoteNotice: "只會新增或更新此外掛管理的專案筆記。原筆記正文不會被改寫。",
     saveProjectBtn: "儲存專案",
     projectSaved: "專案已儲存。",
@@ -695,10 +720,10 @@ const I18N = Object.freeze({
     settingCheckNowDesc: "Check manually anytime, even when automatic reminders are off.",
     settingCheckNowBtn: "Check now",
     settingResetName: "Reset to defaults",
-    settingResetDesc: "Reset all Khitshu display and reminder settings on this device. Confirmation required.",
+    settingResetDesc: "Reset all Khitshu display and reminder settings on this device (does not clear category colors). Confirmation required.",
     settingResetBtn: "Reset",
     settingResetAria: "Confirm reset to defaults",
-    settingResetConfirmMsg: "Reset all settings to their defaults?",
+    settingResetConfirmMsg: "Reset all display and reminder settings to their defaults? (Category colors will not be cleared.)",
     cancel: "Cancel",
     settingResetConfirmBtn: "Confirm reset",
     loading: "Loading",
@@ -1050,6 +1075,31 @@ const I18N = Object.freeze({
     errBoardOrderBusy: "This lane is already updating its order. Please try again shortly.",
     boardOrderPartial: "Order update failed partway through and stopped. Review before retrying.\nWritten:\n{written}\nNot updated:\n{failed}",
     boardOrderFailed: "Could not update order: {message}",
+    colorNone: "None",
+    colorRed: "Red",
+    colorOrange: "Orange",
+    colorYellow: "Yellow",
+    colorGreen: "Green",
+    colorTeal: "Teal",
+    colorBlue: "Blue",
+    colorPurple: "Purple",
+    colorPink: "Pink",
+    settingCatColorsHeading: "Category colors",
+    settingCatColorsDesc: "Add a color badge to project and subtask categories. Saved in your vault at Project Board Settings/Category Colors.md so it syncs with your vault (unlike the device-local display settings above). If you rename a category, choose its color again.",
+    settingCatColorsEmpty: "No categories yet. Create a project or subtask to assign category colors here.",
+    settingCatColorsLoading: "Loading category colors...",
+    settingCatUnused: "Not currently used",
+    settingCatColorSelectAria: "Category color for {category}",
+    settingCatColorsProjectsFailed: "Could not read project categories ({message}). Showing configured categories only.",
+    categoryColorsNoteBody: "Created by Khitshu to store project and subtask category colors so they sync with your vault. Do not rename or move this note, or change its managed marker.",
+    categoryColorSaveFailed: "Failed to save category color: {message}",
+    errCategoryColorInvalid: "Invalid category name or color.",
+    errCategoryColorChanged: "This category's color was updated elsewhere. The save was cancelled and the latest settings were reloaded.",
+    errCategoryColorsOccupied: "The fixed settings path is already occupied by a file or folder not created by Khitshu. Writing was stopped; please inspect: {path}",
+    errCategoryColorsFormat: "The category colors note has an invalid format. Writing was stopped and colors are hidden; please inspect: {path}",
+    errCategoryColorsUnreadable: "Could not read a category colors note. Writing was stopped; please inspect: {path}",
+    errCategoryColorsConflict: "Duplicate category colors notes were found in the settings folder. Displaying the fixed path and stopping writes; back up and resolve these files:\n{paths}",
+    errCategoryColorsUnsafe: "Cannot safely update the category colors note in place. Writing was stopped; please inspect: {path}",
     managedNoteNotice: "Only creates or updates project notes managed by this plugin. Note body content is preserved.",
     saveProjectBtn: "Save project",
     projectSaved: "Project saved.",
@@ -1441,8 +1491,8 @@ function planBoardOrder(fullLane,visibleLane,movedId,targetVisIdx){
   const target=preOrdered.map(c=>c.id===movedId?null:finalOrdOf.get(c.id));
   const firstPreUnorderedOrd=preUnordered.length
     ?(preUnordered[0].id===movedId
-      ?(preUnordered.length>1?finalOrdOf.get(preUnordered[1]):finalOrdOf.get(movedId))
-      :finalOrdOf.get(preUnordered[0]))
+      ?(preUnordered.length>1?finalOrdOf.get(preUnordered[1].id):finalOrdOf.get(movedId))
+      :finalOrdOf.get(preUnordered[0].id))
     :ceilOrd;
   if(movedWasOrdered){
     const lo=oldFullIdx>0?target[oldFullIdx-1]:-Infinity;
@@ -1478,7 +1528,7 @@ function planBoardOrder(fullLane,visibleLane,movedId,targetVisIdx){
     const card=preUnordered[j];
     let ord;
     if(card.id===movedId){
-      const nextOrd=j+1<preUnordered.length?finalOrdOf.get(preUnordered[j+1]):finalOrdOf.get(movedId);
+      const nextOrd=j+1<preUnordered.length?finalOrdOf.get(preUnordered[j+1].id):finalOrdOf.get(movedId);
       ord=Number((BigInt(prevVal)+BigInt(nextOrd))>>1n);
     }else{
       ord=finalOrdOf.get(card.id);
@@ -2225,6 +2275,7 @@ class BoardSettingTab extends PluginSettingTab{
         timelineLabel:t(cur,"settingTimelineShort"),timeline:optionText("timeline",prefs.timeline),
         remindLabel:t(cur,"settingRemindShort"),remind:optionText("remind",prefs.remind)
       })});
+      this._syncCatLook?.();
     };
     const save=raw=>{
       if(!active())return;
@@ -2249,10 +2300,133 @@ class BoardSettingTab extends PluginSettingTab{
     resetPanel.createEl("p",{text:t(lang,"settingResetConfirmMsg")});
     resetPanel.createEl("button",{text:t(lang,"cancel"),attr:{type:"button"}}).addEventListener("click",()=>{resetPanel.hidden=true;});
     resetPanel.createEl("button",{text:t(lang,"settingResetConfirmBtn"),cls:"mod-cta",attr:{type:"button"}}).addEventListener("click",()=>{if(active()&&!resetPanel.hidden){resetPanel.hidden=true;save(DISPLAY_DEFAULT);}});
-    sync();
+
+    const catSection=root.createDiv({cls:"pb-cat-settings"});
+    catSection.createEl("h3",{text:t(lang,"settingCatColorsHeading")});
+    catSection.createEl("p",{cls:"pb-muted pb-cat-settings-desc",text:t(lang,"settingCatColorsDesc")});
+    const catErr=catSection.createEl("p",{cls:"pb-error pb-cat-settings-error",attr:{"aria-live":"assertive"}});
+    const catList=catSection.createDiv({cls:"pb-cat-color-list"});
+    const pendingCats=new Set();
+    let catSerial=0,currentColors=new Map(),catSig="",needsUnusedRefresh=false;
+    const syncCatLook=()=>{
+      catSection.setAttribute("data-pb-look",this.plugin.display.look);
+      catSection.style?.setProperty("--pb-scale",String(this.plugin.display.font/100));
+    };
+    const renderCatRows=(usedSet,state,keepErr=false)=>{
+      if(!active())return;
+      const cur=this.plugin.lang();
+      const doc=catList.ownerDocument;
+      const focusedCat=doc?.activeElement?.getAttribute?.("data-pb-cat-select")||"";
+      const allCats=[...new Set([...usedSet,...state.colors.keys()])].sort(cmpZh);
+      const nextSig=JSON.stringify([cur,allCats.map(c=>[c,state.colors.get(c)||"",usedSet.has(c)]),state.error?errText(state.error,cur):"",state.writeError?errText(state.writeError,cur):"",state.projectError?errText(state.projectError,cur):""]);
+      if(nextSig===catSig&&!keepErr)return;
+      catSig=nextSig;
+      currentColors=new Map(state.colors);
+      if(!keepErr){
+        const errObj=state.error||state.writeError||state.projectError||null;
+        catErr.textContent=errObj?(state.projectError&&!state.error&&!state.writeError?t(cur,"settingCatColorsProjectsFailed",{message:errText(state.projectError,cur)}):errText(errObj,cur)):"";
+      }
+      catList.empty();
+      if(!allCats.length){
+        catList.createEl("p",{cls:"pb-muted pb-cat-empty",text:t(cur,"settingCatColorsEmpty")});
+        return;
+      }
+      const options=categoryColorOptions(cur);
+      const blocked=!!state.writeError;
+      for(const cat of allCats){
+        const color=state.colors.get(cat)||"";
+        const unused=!usedSet.has(cat);
+        const row=catList.createDiv({cls:"pb-cat-color-row"});
+        const info=row.createDiv({cls:"pb-cat-color-info"});
+        const badge=info.createEl("span",{cls:"pb-cat-badge pb-cat-preview",text:cat,attr:{title:cat}});
+        if(color)badge.setAttribute("data-pb-cat-color",color);
+        if(unused)info.createEl("small",{cls:"pb-muted pb-cat-unused",text:t(cur,"settingCatUnused")});
+        const ctrl=row.createDiv({cls:"pb-cat-color-control"});
+        const sel=ctrl.createEl("select",{cls:"pb-cat-color-select",attr:{"data-pb-cat-select":cat,"aria-label":t(cur,"settingCatColorSelectAria",{category:cat})}});
+        for(const [val,label] of options)addOption(sel,val,label);
+        sel.value=color;
+        if(blocked||pendingCats.has(cat))sel.disabled=true;
+        sel.addEventListener("change",async()=>{
+          if(!active()||pendingCats.has(cat))return;
+          const nextColor=sel.value,expected=currentColors.get(cat)||"";
+          pendingCats.add(cat);sel.disabled=true;catErr.textContent="";
+          try{
+            const res=await this.plugin.categoryColorsStore.setColor(cat,nextColor,expected,this.plugin.lang());
+            if(!active())return;
+            if(nextColor){currentColors.set(cat,nextColor);badge.setAttribute("data-pb-cat-color",nextColor);}
+            else{currentColors.delete(cat);badge.removeAttribute?.("data-pb-cat-color");}
+            if(res?.changed){
+              for(const leaf of this.plugin.app.workspace.getLeavesOfType(TYPE)){
+                if(leaf.view instanceof BoardView&&leaf.view.alive)leaf.view.reload();
+              }
+            }
+            if(unused&&!nextColor)needsUnusedRefresh=true;
+            else catSig=JSON.stringify([cur,allCats.map(c=>[c,currentColors.get(c)||"",usedSet.has(c)]),state.error?errText(state.error,cur):"",state.writeError?errText(state.writeError,cur):"",state.projectError?errText(state.projectError,cur):""]);
+          }catch(e){
+            if(!active())return;
+            sel.value=expected;
+            if(expected)badge.setAttribute("data-pb-cat-color",expected);
+            else badge.removeAttribute?.("data-pb-cat-color");
+            const curLang=this.plugin.lang();
+            const msg=e?.pbKey?errText(e,curLang):t(curLang,"categoryColorSaveFailed",{message:errText(e,curLang)});
+            catErr.textContent=msg;
+            new Notice(msg);
+            if(e?.pbKey==="errCategoryColorChanged"||/^errCategoryColors/.test(e?.pbKey||"")){
+              pendingCats.delete(cat);
+              await loadCategoryColors(true);
+              return;
+            }
+          }finally{
+            pendingCats.delete(cat);
+            if(active()&&sel.isConnected!==false&&!blocked)sel.disabled=false;
+            if(active()&&needsUnusedRefresh&&!pendingCats.size){
+              needsUnusedRefresh=false;
+              loadCategoryColors(false);
+            }
+          }
+        });
+      }
+      if(focusedCat&&typeof catList.querySelectorAll==="function"){
+        const match=[...catList.querySelectorAll(".pb-cat-color-select")].find(el=>el.getAttribute("data-pb-cat-select")===focusedCat);
+        if(match&&!match.disabled)match.focus?.({preventScroll:true});
+      }
+    };
+    const loadCategoryColors=(keepErr=false)=>{
+      const serial=++catSerial;
+      const work=(async()=>{
+        if(!active())return;
+        const usedSet=new Set();
+        let projectError=null;
+        try{
+          if(this.plugin.store?.list){
+            const {projects}=await this.plugin.store.list();
+            for(const p of projects||[]){
+              const pc=normalizeCategoryKey(p.category);if(pc)usedSet.add(pc);
+              for(const task of p.tasks||[]){const tc=normalizeCategoryKey(task.category);if(tc)usedSet.add(tc);}
+            }
+          }
+        }catch(e){projectError=e;}
+        let state={exists:false,colors:new Map(),error:null,writeError:null,conflicts:[]};
+        try{
+          if(this.plugin.categoryColorsStore?.load)state=await this.plugin.categoryColorsStore.load();
+        }catch(e){state={exists:false,colors:new Map(),error:e,writeError:e,conflicts:[]};}
+        if(!active()||serial!==catSerial)return;
+        renderCatRows(usedSet,{...state,projectError},keepErr);
+      })();
+      this.categoryColorsReady=work;
+      return work;
+    };
+    this._refreshCategoryColors=()=>{if(active()&&!pendingCats.size)return loadCategoryColors(false);};
+    const origSync=sync;
+    const syncAll=()=>{origSync();syncCatLook();};
+    syncAll();
+    loadCategoryColors(false);
+    this._syncCatLook=syncCatLook;
   }
+  refreshCategoryColors(){return this._refreshCategoryColors?.();}
   hide(){
     // The host owns containerEl. Only remove the contents we created.
+    this._refreshCategoryColors=null;this._syncCatLook=null;
     if(this.root){this.root.empty();this.root.remove();this.root=null;}
   }
 }
@@ -3141,6 +3315,280 @@ function replaceBoardOrderField(raw,fm,nextValue){
   if(JSON.stringify(parsed)!==JSON.stringify(expected))throw Error("unexpected YAML change");
   return result;
 }
+// 0.19.0: Vault-synced category colors stored in Project Board Settings/Category Colors.md.
+const SETTINGS_FOLDER="Project Board Settings";
+const CATEGORY_COLORS_PATH=SETTINGS_FOLDER+"/Category Colors.md";
+const CATEGORY_COLORS_MARKER="project-board-category-colors-v1";
+const CATEGORY_COLOR_KEYS=["red","orange","yellow","green","teal","blue","purple","pink"];
+const CATEGORY_COLOR_SET=new Set(CATEGORY_COLOR_KEYS);
+function isSettingsScope(path){return !!path&&(path===SETTINGS_FOLDER||path.startsWith(SETTINGS_FOLDER+"/"));}
+function normalizeCategoryKey(raw){return typeof raw==="string"?raw.trim():"";}
+function categoryColorOptions(lang="zh"){
+  return [
+    ["",t(lang,"colorNone")],
+    ["red",t(lang,"colorRed")],
+    ["orange",t(lang,"colorOrange")],
+    ["yellow",t(lang,"colorYellow")],
+    ["green",t(lang,"colorGreen")],
+    ["teal",t(lang,"colorTeal")],
+    ["blue",t(lang,"colorBlue")],
+    ["purple",t(lang,"colorPurple")],
+    ["pink",t(lang,"colorPink")]
+  ];
+}
+function parseCategoryColorEntries(rawList){
+  const map=new Map();
+  if(!Array.isArray(rawList))return map;
+  for(const item of rawList){
+    if(!item||typeof item!=="object"||Array.isArray(item))continue;
+    const cat=normalizeCategoryKey(item.category);
+    if(!cat||cat.length>60||/[\r\n]/.test(cat))continue;
+    if(typeof item.color!=="string"||!CATEGORY_COLOR_SET.has(item.color))continue;
+    if(map.has(cat))continue;
+    map.set(cat,item.color);
+  }
+  return map;
+}
+function mergeCategoryColorEntries(rawList,category,nextColor){
+  const cat=normalizeCategoryKey(category);
+  const src=Array.isArray(rawList)?rawList:[];
+  const matches=item=>!!item&&typeof item==="object"&&!Array.isArray(item)&&typeof item.category==="string"&&item.category.trim()===cat;
+  if(!nextColor)return src.filter(item=>!matches(item));
+  const out=[];let placed=false;
+  for(const item of src){
+    if(matches(item)){
+      if(!placed){out.push({category:cat,color:nextColor});placed=true;}
+    }else out.push(item);
+  }
+  if(!placed)out.push({category:cat,color:nextColor});
+  return out;
+}
+function hasUnquotedYamlComment(s){
+  let quote="",escaped=false;
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(quote==='"'){if(escaped)escaped=false;else if(c==="\\")escaped=true;else if(c==='"')quote="";continue;}
+    if(quote==="'"){if(c==="'"&&s[i+1]==="'"){i++;continue;}if(c==="'")quote="";continue;}
+    if(c==='"'||c==="'"){quote=c;continue;}
+    if(c==="#"&&(i===0||/\s/.test(s[i-1])))return true;
+  }
+  return false;
+}
+// Partially replace or insert pb_category_colors in YAML or JSON frontmatter while
+// preserving unrelated fields, comments, whitespace, CRLF, and the note body verbatim.
+function replaceCategoryColorsField(raw,fm,nextList){
+  const hasKey=Object.prototype.hasOwnProperty.call(fm,"pb_category_colors");
+  const match=/^(\uFEFF?---[ \t]*\r?\n)([\s\S]*?)(^---[ \t]*(?:\r?\n|$))/m.exec(raw);
+  if(!match||match.index!==0)throw Error("frontmatter boundaries");
+  const header=match[2],offset=match[1].length,body=raw.slice(match[0].length);
+  const eol=match[1].includes("\r\n")?"\r\n":"\n";
+  const edits=[];
+  if(header.trimStart().startsWith("{")){
+    const spans=jsonValueSpans(header);
+    if(hasKey){
+      const span=spans.get("pb_category_colors");if(!span)throw Error("missing JSON key");
+      edits.push({from:span.from,to:span.to,text:JSON.stringify(nextList)});
+    }else{
+      const close=header.lastIndexOf("}");if(close<0)throw Error("JSON object");
+      edits.push({from:close,to:close,text:(spans.size?",":"")+JSON.stringify("pb_category_colors")+":"+JSON.stringify(nextList)});
+    }
+  }else{
+    const lines=Array.from(header.matchAll(/[^\r\n]*(?:\r?\n|$)/g)).filter(m=>m[0].length).map(m=>({from:m.index,raw:m[0],text:m[0].replace(/\r?\n$/,"")}));
+    const significant=lines.filter(l=>l.text.trim()&&!/^\s*#/.test(l.text));
+    if(!significant.length||significant.some(l=>l.text.startsWith("\t")))throw Error("ambiguous YAML indent");
+    const indent=Math.min(...significant.map(l=>l.text.match(/^ */)[0].length));
+    const formatBlock=(items,suffix)=>{
+      if(!items.length)return " []"+suffix;
+      const pad=" ".repeat(indent+2),pad2=" ".repeat(indent+4);
+      const rows=items.map(item=>{
+        if(item&&typeof item==="object"&&!Array.isArray(item)&&typeof item.category==="string"&&typeof item.color==="string"){
+          const keys=Object.keys(item);
+          if(keys.length===2){
+            const colorText=/^[a-z]+$/.test(item.color)?item.color:JSON.stringify(item.color);
+            if(keys[0]==="category"&&keys[1]==="color")return pad+"- category: "+JSON.stringify(item.category)+eol+pad2+"color: "+colorText;
+            if(keys[0]==="color"&&keys[1]==="category")return pad+"- color: "+colorText+eol+pad2+"category: "+JSON.stringify(item.category);
+          }
+        }
+        return pad+"- "+JSON.stringify(item);
+      });
+      return suffix+eol+rows.join(eol);
+    };
+    if(!hasKey){
+      if(lines.some(l=>/^\s*\.\.\.[ \t]*$/.test(l.text)))throw Error("YAML document end");
+      if(header.length&&!header.endsWith("\n"))throw Error("frontmatter newline");
+      edits.push({from:header.length,to:header.length,text:" ".repeat(indent)+"pb_category_colors:"+formatBlock(nextList,"")+eol});
+    }else{
+      const prefix=" ".repeat(indent),pattern=new RegExp("^"+prefix+'(?:pb_category_colors|"pb_category_colors"|\'pb_category_colors\')[ \\t]*:');
+      const indices=lines.map((l,i)=>pattern.test(l.text)?i:-1).filter(i=>i>=0);
+      if(indices.length!==1)throw Error("ambiguous YAML key");
+      const index=indices[0],line=lines[index],at=pattern.exec(line.text)[0].length,rest=line.text.slice(at);
+      let quote="",comment=-1,escaped=false;
+      for(let i=0;i<rest.length;i++){
+        const c=rest[i];
+        if(quote==='"'){if(escaped)escaped=false;else if(c==="\\")escaped=true;else if(c==='"')quote="";continue;}
+        if(quote==="'"){if(c==="'"&&rest[i+1]==="'"){i++;continue;}if(c==="'")quote="";continue;}
+        if(c==='"'||c==="'"){quote=c;continue;}
+        if(c==="#"&&(i===0||/\s/.test(rest[i-1]))){comment=i;break;}
+      }
+      const part=comment<0?rest:rest.slice(0,comment),inline=part.trim();
+      if(/^[|>]/.test(inline))throw Error("multiline YAML value");
+      const suffix=comment<0?"":(part.match(/[ \t]*$/)[0]||" ")+rest.slice(comment);
+      let lastChild=index,sawInnerComment=false;
+      for(let j=index+1;j<lines.length;j++){
+        const text=lines[j].text;
+        if(!text.trim())continue;
+        if(/^\s*#/.test(text)){sawInnerComment=true;continue;}
+        if(text.startsWith("\t"))throw Error("ambiguous YAML continuation");
+        const spaces=text.match(/^ */)[0].length;
+        if(spaces<indent)break;
+        if(spaces===indent&&!text.slice(indent).startsWith("-"))break;
+        if(sawInnerComment||hasUnquotedYamlComment(text))throw Error("YAML comment inside category colors");
+        lastChild=j;
+      }
+      const endPos=lines[lastChild].from+lines[lastChild].text.length;
+      edits.push({from:line.from+at,to:endPos,text:formatBlock(nextList,suffix)});
+    }
+  }
+  let result=raw,last=header.length;
+  for(const edit of edits.sort((a,b)=>b.from-a.from)){
+    if(edit.to>last||edit.from<0||edit.to<edit.from)throw Error("overlapping edit");
+    result=result.slice(0,offset+edit.from)+edit.text+result.slice(offset+edit.to);
+    last=edit.from;
+  }
+  const afterMatch=/^(\uFEFF?---[ \t]*\r?\n)([\s\S]*?)(^---[ \t]*(?:\r?\n|$))/m.exec(result);
+  if(!afterMatch||afterMatch.index!==0||result.slice(afterMatch[0].length)!==body)throw Error("unexpected body change");
+  const parsed=parseFrontmatter(result);
+  const expected={...fm,pb_category_colors:nextList};
+  if(JSON.stringify(parsed)!==JSON.stringify(expected))throw Error("unexpected YAML change");
+  return result;
+}
+class CategoryColorsStore{
+  constructor(app,projects){this.app=app;this.projects=projects;this.cache=new Map();this.cacheGen=new Map();this.clearGen=0;}
+  invalidate(...paths){
+    for(const p of paths){
+      if(!p)continue;
+      if(p===SETTINGS_FOLDER){this.clearCache();return;}
+      this.cache.delete(p);
+      this.cacheGen.set(p,(this.cacheGen.get(p)||0)+1);
+      const prefix=p+"/";
+      for(const key of [...this.cache.keys()])if(key.startsWith(prefix)){this.cache.delete(key);this.cacheGen.set(key,(this.cacheGen.get(key)||0)+1);}
+    }
+  }
+  clearCache(){this.cache.clear();this.clearGen++;}
+  settingsMarkdownFiles(){
+    if(typeof this.app.vault?.getMarkdownFiles!=="function")return [];
+    return this.app.vault.getMarkdownFiles().filter(f=>f.path.startsWith(SETTINGS_FOLDER+"/")&&f.path.endsWith(".md")).sort((a,b)=>a.path.localeCompare(b.path));
+  }
+  async readEntry(file,fresh=false){
+    const key=file.path,stat=fileStatKey(file),gen=this.cacheGen.get(key)||0,cgen=this.clearGen;
+    if(!fresh&&stat){
+      const hit=this.cache.get(key);
+      if(hit&&hit.stat===stat&&hit.gen===gen&&hit.cgen===cgen)return hit;
+    }
+    let raw;
+    try{raw=await this.app.vault.read(file);}
+    catch(_){return {unreadable:true,path:key};}
+    let fm=null,parseErr=null;
+    try{fm=parseFrontmatter(raw);}
+    catch(e){parseErr=e;}
+    const hasMarker=!!fm&&typeof fm==="object"&&!Array.isArray(fm)&&fm.pb_managed===CATEGORY_COLORS_MARKER;
+    const suspectMarker=!hasMarker&&typeof raw==="string"&&raw.includes(CATEGORY_COLORS_MARKER);
+    const entry={unreadable:false,path:key,raw,fm,parseErr,hasMarker,suspectMarker,stat,gen,cgen};
+    const afterStat=fileStatKey(file);
+    if(stat&&afterStat===stat&&(this.cacheGen.get(key)||0)===gen&&this.clearGen===cgen&&this.app.vault.getAbstractFileByPath(key)===file){
+      this.cache.set(key,entry);
+    }
+    return entry;
+  }
+  async inspect({fresh=false}={}){
+    if(typeof this.app.vault?.getAbstractFileByPath!=="function"){
+      return {exists:false,colors:new Map(),rawList:[],file:null,raw:"",fm:null,error:null,writeError:null,conflicts:[]};
+    }
+    const folderNode=this.app.vault.getAbstractFileByPath(SETTINGS_FOLDER);
+    if(folderNode&&!(folderNode instanceof TFolder)){
+      const err=pbError("errCategoryColorsOccupied",{path:SETTINGS_FOLDER});
+      return {exists:false,colors:new Map(),rawList:[],file:null,raw:"",fm:null,error:err,writeError:err,conflicts:[]};
+    }
+    const fixedNode=this.app.vault.getAbstractFileByPath(CATEGORY_COLORS_PATH);
+    const peers=this.settingsMarkdownFiles().filter(f=>f.path!==CATEGORY_COLORS_PATH);
+    const peerEntries=await mapLimit(peers,8,f=>this.readEntry(f,fresh));
+    const conflictPeers=[],unreadablePeers=[];
+    for(const e of peerEntries){
+      if(e.unreadable)unreadablePeers.push(e.path);
+      else if(e.hasMarker||e.suspectMarker)conflictPeers.push(e.path);
+    }
+    if(!fixedNode){
+      const writeError=conflictPeers.length
+        ?pbError("errCategoryColorsConflict",{paths:conflictPeers.slice().sort().join("\n")})
+        :unreadablePeers.length?pbError("errCategoryColorsUnreadable",{path:unreadablePeers[0]}):null;
+      return {exists:false,colors:new Map(),rawList:[],file:null,raw:"",fm:null,error:writeError,writeError,conflicts:conflictPeers};
+    }
+    if(!(fixedNode instanceof TFile)){
+      const err=pbError("errCategoryColorsOccupied",{path:CATEGORY_COLORS_PATH});
+      return {exists:false,colors:new Map(),rawList:[],file:null,raw:"",fm:null,error:err,writeError:err,conflicts:conflictPeers};
+    }
+    const entry=await this.readEntry(fixedNode,fresh);
+    if(entry.unreadable){
+      const err=pbError("errCategoryColorsUnreadable",{path:CATEGORY_COLORS_PATH});
+      return {exists:true,colors:new Map(),rawList:[],file:fixedNode,raw:"",fm:null,error:err,writeError:err,conflicts:conflictPeers};
+    }
+    if(entry.parseErr||!entry.fm||typeof entry.fm!=="object"||Array.isArray(entry.fm)){
+      const err=pbError(entry.raw.trim()===""||entry.suspectMarker?"errCategoryColorsFormat":"errCategoryColorsOccupied",{path:CATEGORY_COLORS_PATH});
+      return {exists:true,colors:new Map(),rawList:[],file:fixedNode,raw:entry.raw,fm:null,error:err,writeError:err,conflicts:conflictPeers};
+    }
+    if(entry.fm.pb_managed!==CATEGORY_COLORS_MARKER){
+      const err=pbError("errCategoryColorsOccupied",{path:CATEGORY_COLORS_PATH});
+      return {exists:true,colors:new Map(),rawList:[],file:fixedNode,raw:entry.raw,fm:entry.fm,error:err,writeError:err,conflicts:conflictPeers};
+    }
+    if(entry.fm.pb_category_colors!==undefined&&entry.fm.pb_category_colors!==null&&!Array.isArray(entry.fm.pb_category_colors)){
+      const err=pbError("errCategoryColorsFormat",{path:CATEGORY_COLORS_PATH});
+      return {exists:true,colors:new Map(),rawList:[],file:fixedNode,raw:entry.raw,fm:entry.fm,error:err,writeError:err,conflicts:conflictPeers};
+    }
+    const rawList=Array.isArray(entry.fm.pb_category_colors)?entry.fm.pb_category_colors:[];
+    const colors=parseCategoryColorEntries(rawList);
+    const writeError=conflictPeers.length
+      ?pbError("errCategoryColorsConflict",{paths:[CATEGORY_COLORS_PATH,...conflictPeers].sort().join("\n")})
+      :unreadablePeers.length?pbError("errCategoryColorsUnreadable",{path:unreadablePeers[0]}):null;
+    return {exists:true,colors,rawList,file:fixedNode,raw:entry.raw,fm:entry.fm,error:null,writeError,conflicts:conflictPeers};
+  }
+  async load(){
+    const res=await this.inspect({fresh:false});
+    return {exists:res.exists,colors:new Map(res.colors),error:res.error,writeError:res.writeError,conflicts:res.conflicts.slice()};
+  }
+  async setColor(category,nextColor,expectedColor="",lang="zh"){
+    const cat=normalizeCategoryKey(category);
+    const next=nextColor==null?"":String(nextColor);
+    const expected=expectedColor==null?"":String(expectedColor);
+    if(!cat||cat.length>60||/[\r\n]/.test(cat)||(next!==""&&!CATEGORY_COLOR_SET.has(next)))throw pbError("errCategoryColorInvalid");
+    return this.projects.writes.run(async()=>{
+      const state=await this.inspect({fresh:true});
+      if(state.writeError)throw state.writeError;
+      const diskColor=state.colors.get(cat)||"";
+      if(diskColor!==expected)throw pbError("errCategoryColorChanged");
+      if(!state.exists){
+        if(!next)return {changed:false,created:false};
+        await this.projects.ensureFolder(SETTINGS_FOLDER);
+        if(this.app.vault.getAbstractFileByPath(CATEGORY_COLORS_PATH))throw pbError("errCategoryColorChanged");
+        const fm={pb_managed:CATEGORY_COLORS_MARKER,pb_category_colors:[{category:cat,color:next}]};
+        const content="---\n"+stringifyYaml(fm).trimEnd()+"\n---\n\n"+t(lang,"categoryColorsNoteBody")+"\n";
+        await this.app.vault.create(CATEGORY_COLORS_PATH,content);
+        this.invalidate(CATEGORY_COLORS_PATH);
+        return {changed:true,created:true};
+      }
+      const nextList=mergeCategoryColorEntries(state.rawList,cat,next);
+      if(JSON.stringify(nextList)===JSON.stringify(state.rawList))return {changed:false,created:false};
+      let nextRaw;
+      try{nextRaw=replaceCategoryColorsField(state.raw,state.fm,nextList);}
+      catch(_){throw pbError("errCategoryColorsUnsafe",{path:CATEGORY_COLORS_PATH});}
+      await this.app.vault.process(state.file,data=>{
+        if(data!==state.raw||state.file.path!==CATEGORY_COLORS_PATH||this.app.vault.getAbstractFileByPath(CATEGORY_COLORS_PATH)!==state.file)throw pbError("errCategoryColorChanged");
+        return nextRaw;
+      });
+      this.invalidate(CATEGORY_COLORS_PATH);
+      return {changed:true,created:false};
+    });
+  }
+}
 // A private, per-rename index built from direct disk reads, never the display
 // cache. Restat and check event generations whenever the write queue is entered;
 // reread changed entries only. No queue lock is held while scanning or waiting.
@@ -3590,7 +4038,7 @@ class CardModal extends Modal{
   constructor(app,view,p){super(app);this.view=view;this.record=p;}
   key(p){
     const ord=this.view.kanbanOrderState(p);
-    return JSON.stringify([this.view.lang(),p,ord?[ord.idx,ord.len,ord.busy]:null,filterTodos(this.view.todos,isTask(p)?p.id:todoScopeIds([p],p.id),"all")]);
+    return JSON.stringify([this.view.lang(),p,this.view.categoryColor(p.category),ord?[ord.idx,ord.len,ord.busy]:null,filterTodos(this.view.todos,isTask(p)?p.id:todoScopeIds([p],p.id),"all")]);
   }
   // Follow file changes while open, so the sheet never shows older numbers than the board.
   refresh(){
@@ -3619,7 +4067,8 @@ class CardModal extends Modal{
   onClose(){if(this.view.sheet===this)this.view.sheet=null;this.contentEl.empty();}
 }
 class BoardView extends ItemView {
-  constructor(leaf, plugin){super(leaf);this.plugin=plugin;this.store=plugin.store;this.filter={query:"",status:"",category:"",archive:"active",priority:""};this.projects=[];this.alive=false;this.serial=0;this.mode="cards";this.columns=plugin.display.columns;this.timelineDays=28;this.timelineStart=dayIndex(localToday())-7;this.pending=new Set();this.lanePending=new Set();this.selectedProject="";this.lane="auto";this.expanded=new Set();this.filtersOpen=false;this.narrow=false;this.timelineLayout=plugin.display.timeline;this.todos=[];this.todoScope="all";this.todoFilter="open";this.todoQuery="";this.calendarMode="month";this.calendarAnchor=dayIndex(localToday());this.calendarSelected=this.calendarAnchor;this.toolsOpen=false;this.noticeState=null;this.loadedEventSeq=-1;this.lastDataSig=null;}
+  constructor(leaf, plugin){super(leaf);this.plugin=plugin;this.store=plugin.store;this.filter={query:"",status:"",category:"",archive:"active",priority:""};this.projects=[];this.categoryColors=new Map();this.alive=false;this.serial=0;this.mode="cards";this.columns=plugin.display.columns;this.timelineDays=28;this.timelineStart=dayIndex(localToday())-7;this.pending=new Set();this.lanePending=new Set();this.selectedProject="";this.lane="auto";this.expanded=new Set();this.filtersOpen=false;this.narrow=false;this.timelineLayout=plugin.display.timeline;this.todos=[];this.todoScope="all";this.todoFilter="open";this.todoQuery="";this.calendarMode="month";this.calendarAnchor=dayIndex(localToday());this.calendarSelected=this.calendarAnchor;this.toolsOpen=false;this.noticeState=null;this.loadedEventSeq=-1;this.lastDataSig=null;}
+  categoryColor(category){const k=normalizeCategoryKey(category);return k?(this.categoryColors?.get(k)||""):"";}
   lang(){return this.plugin.lang();}
   getViewType(){return TYPE;}
   getDisplayText(){return APP_NAME;}
@@ -3874,8 +4323,8 @@ class BoardView extends ItemView {
     }
     return {host:this.grid.createDiv({cls}),mount:()=>{}};
   }
-  dataSignature(projects,todos,state){
-    return JSON.stringify([localToday(),this.lang(),projects,todos,{
+  dataSignature(projects,todos,state,colors){
+    return JSON.stringify([localToday(),this.lang(),projects,todos,Array.from((colors||this.categoryColors||new Map()).entries()),{
       pw:state.projectWarnings||0,pi:state.projectIssues||[],
       tw:state.todoWarnings||0,ti:state.todoIssues||[],
       te:state.todoError?errText(state.todoError,this.lang()):"",
@@ -3887,7 +4336,7 @@ class BoardView extends ItemView {
   edit(p,parent=null){if(this.allowChange(p||parent))new ProjectModal(this.app,this.store,p,()=>this.reload(),this.categories(),parent).open();}
   async reload({clearCache=false,forceRender=false}={}){
     if(!this.alive)return;
-    if(clearCache){this.store.clearCache();this.plugin.todoStore.clearCache();this.lastDataSig=null;}
+    if(clearCache){this.store.clearCache();this.plugin.todoStore.clearCache();this.plugin.categoryColorsStore?.clearCache();this.lastDataSig=null;}
     const serial=++this.serial,seq=this.plugin.vaultEventSeq||0;
     try{
       const {projects,warnings,issues}=await this.store.list();
@@ -3899,9 +4348,18 @@ class BoardView extends ItemView {
         for(const item of todos)if(item.owner_id&&!ownerIds.has(item.owner_id))state.todoIssues.push(issue(item.path,"orphan"));}
       catch(e){todos=[];state.todoError=e;}
       if(!this.alive||serial!==this.serial)return;
+      let colors=new Map();
+      try{
+        if(this.plugin.categoryColorsStore?.load){
+          const colorRes=await this.plugin.categoryColorsStore.load();
+          if(!this.alive||serial!==this.serial)return;
+          colors=colorRes.colors;
+        }
+      }catch(_){colors=new Map();}
+      if(!this.alive||serial!==this.serial)return;
       this.loadedEventSeq=seq;
-      const sig=this.dataSignature(projects,todos,state);
-      this.projects=projects;this.todos=todos;this.noticeState=state;
+      const sig=this.dataSignature(projects,todos,state,colors);
+      this.projects=projects;this.todos=todos;this.noticeState=state;this.categoryColors=colors;
       if(!clearCache&&!forceRender&&this.lastDataSig===sig)return;
       this.lastDataSig=sig;
       const listPosition=this.captureListPosition();
@@ -3956,6 +4414,9 @@ class BoardView extends ItemView {
     }
     const listMode=this.mode==="cards"&&this.columns==="list";
     const {scrollTop:listTop=0,anchors:listAnchors=[]}=listMode?(listPosition||this.captureListPosition()):{};
+    const keepCards=this.mode==="cards"&&!listMode&&this.grid.getAttribute?.("data-mode")==="cards"&&this.grid.getAttribute?.("data-columns")!=="list";
+    const cardsTop=keepCards?this.contentEl.scrollTop:0;
+    const cardsSnap=keepCards?this.captureViewState():null;
     const keepKanban=this.mode==="kanban"&&this.grid.getAttribute?.("data-mode")==="kanban";
     const kanbanTop=keepKanban?this.contentEl.scrollTop:0;
     const kanbanLeft=keepKanban&&this.board?this.board.scrollLeft:0;
@@ -4000,6 +4461,8 @@ class BoardView extends ItemView {
     for(const p of visible){
       if(listMode)this.renderListRow(this.grid,p);else this.renderCard(this.grid,p,false);
     }
+    if(cardsSnap)this.restoreViewState(cardsSnap,true);
+    if(cardsTop)this.contentEl.scrollTop=cardsTop;
     if(listTop){
       const rows=listAnchors.length?new Map(Array.from(this.grid.querySelectorAll(".pb-list-row"),e=>[e.getAttribute("data-project-id"),e])):new Map();
       const anchor=listAnchors.find(a=>rows.get(a.id)?.getAttribute("data-pb-order")===a.order);
@@ -4036,13 +4499,14 @@ class BoardView extends ItemView {
     house.appendChild(svg);
   }
   renderMini(parent,p,kanban){
-    const lang=this.lang(),value=displayProgress(p),next=this.nextDue(p);
+    const lang=this.lang(),value=displayProgress(p),next=this.nextDue(p),catColor=this.categoryColor(p.category);
     const statusParts=[statusLabel(p.status,lang)];
     if(["high","urgent"].includes(p.pb_priority))statusParts.push(priorityLabel(p.pb_priority,lang));
     if(p.pb_archived)statusParts.push(t(lang,"archived"));
     const status=statusParts.join(t(lang,"miniSep"));
-    const aria=next.text?t(lang,"miniAriaWithNext",{title:p.title,status,progress:value,next:next.text}):t(lang,"miniAriaNoNext",{title:p.title,status,progress:value});
-    const card=parent.createDiv({cls:"pb-card pb-mini",attr:{role:"button",tabindex:"0","aria-label":aria,"data-project-id":p.id}});
+    const baseAria=next.text?t(lang,"miniAriaWithNext",{title:p.title,status,progress:value,next:next.text}):t(lang,"miniAriaNoNext",{title:p.title,status,progress:value});
+    const aria=catColor?baseAria+t(lang,"miniSep")+p.category:baseAria;
+    const card=parent.createDiv({cls:catColor?"pb-card pb-mini pb-mini-has-cat":"pb-card pb-mini",attr:{role:"button",tabindex:"0","aria-label":aria,"data-project-id":p.id}});
     decorateStatus(card,p);
     const top=card.createDiv({cls:"pb-mini-status"});top.createEl("span",{text:status});top.createEl("strong",{cls:"pb-mini-value",text:value+"%"});
     if(conflictError(p)){
@@ -4052,6 +4516,10 @@ class BoardView extends ItemView {
     }
     card.createDiv({cls:"pb-mini-next",text:next.text,attr:{"data-tone":next.tone}});
     card.createEl("h3",{text:p.title});
+    if(catColor){
+      const catRow=card.createDiv({cls:"pb-mini-cat"});
+      catRow.createEl("span",{cls:"pb-cat-badge",text:p.category,attr:{"data-pb-cat-color":catColor,title:p.category}});
+    }
     this.renderProgressArt(card,value);
     const open=()=>{if(!this.sheet&&!this.drag&&!this.pending.has(p.id)&&Date.now()-(this.dragEnded||0)>300)new CardModal(this.app,this,p).open();};
     card.addEventListener("click",open);
@@ -4060,12 +4528,13 @@ class BoardView extends ItemView {
   }
   // List rows share the compact card's next-date and accessibility labels, not its artwork.
   renderListRow(parent,p){
-    const lang=this.lang(),value=displayProgress(p),next=this.nextDue(p);
+    const lang=this.lang(),value=displayProgress(p),next=this.nextDue(p),catColor=this.categoryColor(p.category);
     const statusParts=[statusLabel(p.status,lang)];
     if(["high","urgent"].includes(p.pb_priority))statusParts.push(priorityLabel(p.pb_priority,lang));
     if(p.pb_archived)statusParts.push(t(lang,"archived"));
     const status=statusParts.join(t(lang,"miniSep"));
-    const aria=next.text?t(lang,"miniAriaWithNext",{title:p.title,status,progress:value,next:next.text}):t(lang,"miniAriaNoNext",{title:p.title,status,progress:value});
+    const baseAria=next.text?t(lang,"miniAriaWithNext",{title:p.title,status,progress:value,next:next.text}):t(lang,"miniAriaNoNext",{title:p.title,status,progress:value});
+    const aria=catColor?baseAria+t(lang,"miniSep")+p.category:baseAria;
     const row=parent.createDiv({cls:"pb-list-row",attr:{role:"button",tabindex:"0","aria-label":aria,"data-project-id":p.id,"data-pb-order":JSON.stringify(isTask(p)?[p.title]:[p.updated_at,p.title])}});
     decorateStatus(row,p);
     const first=row.createDiv({cls:"pb-list-main"});
@@ -4073,6 +4542,7 @@ class BoardView extends ItemView {
     first.createEl("strong",{cls:"pb-list-percent",text:value+"%"});
     const second=row.createDiv({cls:"pb-list-meta"});
     second.createEl("span",{cls:"pb-list-status",text:status,attr:{title:status}});
+    if(catColor)second.createEl("span",{cls:"pb-list-cat pb-cat-badge",text:p.category,attr:{"data-pb-cat-color":catColor,title:p.category}});
     second.createEl("span",{cls:"pb-list-next",text:next.text,attr:{"data-tone":next.tone,title:next.text}});
     const conflict=conflictError(p);
     if(conflict){
@@ -4148,7 +4618,8 @@ class BoardView extends ItemView {
       const visual=decorateStatus(card,p),conflict=conflictError(p);
       const mode=this.plugin.display.cardMode;
       const top=card.createDiv({cls:"pb-card-top"});
-      top.createEl("span",{cls:"pb-category",text:p.category});
+      const catColor=this.categoryColor(p.category);
+      top.createEl("span",{cls:catColor?"pb-category pb-cat-badge":"pb-category",text:p.category,attr:catColor?(sheet?{"data-pb-cat-color":catColor}:{"data-pb-cat-color":catColor,title:p.category}):undefined});
       if(!sheet)top.createEl("span",{cls:"pb-status",text:statusLabel(p.status,lang)}); // The sheet shows it in the status row.
       overdueBadge(top,visual,lang);
       card.createEl("h3",{text:p.title});
@@ -4969,8 +5440,8 @@ class BoardView extends ItemView {
 class ProjectBoard extends Plugin {
   lang(){return resolveLang(this.display?.lang);}
   onload(){
-    this.unloaded=false;this.relatedRenameBatch=null;this.relatedViewDirty=false;this.display=readDisplay(this.app);this.vaultEventSeq=0;this.queueFirstAt=0;
-    this.store=new ProjectStore(this.app);this.todoStore=new TodoStore(this.app,this.store);
+    this.unloaded=false;this.relatedRenameBatch=null;this.relatedViewDirty=false;this.settingsDirty=false;this.display=readDisplay(this.app);this.vaultEventSeq=0;this.queueFirstAt=0;
+    this.store=new ProjectStore(this.app);this.todoStore=new TodoStore(this.app,this.store);this.categoryColorsStore=new CategoryColorsStore(this.app,this.store);
     this.registerView(TYPE,leaf=>new BoardView(leaf,this));
     const show=()=>this.activate().catch(e=>new Notice(errText(e,this.lang(),"openBoardFailed")));
     this.addRibbonIcon("layout-grid",APP_NAME,show);
@@ -4980,7 +5451,7 @@ class ProjectBoard extends Plugin {
     const isTodoScope=p=>!!p&&(p===TODO_FOLDER||p.startsWith(TODO_FOLDER+"/"));
     const queue=(file,oldPath,event)=>{
       const p=file?.path;
-      const inProject=!!p&&isScope(p)||!!oldPath&&isScope(oldPath),inTodo=isTodoScope(p)||isTodoScope(oldPath);
+      const inProject=!!p&&isScope(p)||!!oldPath&&isScope(oldPath),inTodo=isTodoScope(p)||isTodoScope(oldPath),inSettings=isSettingsScope(p)||isSettingsScope(oldPath);
       if(inProject||inTodo){
         if(inProject)this.store.invalidate(p,oldPath);
         if(inTodo)this.todoStore.invalidate(p,oldPath);
@@ -4988,6 +5459,11 @@ class ProjectBoard extends Plugin {
         this.invalidateReminderCheck();
         if(this.remindTimer)this.planReminder(3000);
       }
+      if(inSettings){
+        this.categoryColorsStore.invalidate(p,oldPath);
+        if(!(inProject||inTodo))this.vaultEventSeq=(this.vaultEventSeq||0)+1;
+      }
+      if(inProject||inSettings)this.settingsDirty=true;
       if(event!=="modify"){
         const affected=path=>[p,oldPath].some(q=>q&&(path===q||path.startsWith(q+"/")));
         for(const leaf of this.app.workspace.getLeavesOfType(TYPE)){
@@ -4995,7 +5471,7 @@ class ProjectBoard extends Plugin {
           if(v instanceof BoardView&&v.alive&&[...v.projects.flatMap(p=>[p,...p.tasks]),...v.todos].some(r=>[...(r.pb_related_notes||[]),r.pb_related_folder||""].some(affected)))this.relatedViewDirty=true;
         }
       }
-      if(inProject||inTodo||this.relatedViewDirty)this.scheduleVaultReload();
+      if(inProject||inTodo||inSettings||this.relatedViewDirty)this.scheduleVaultReload();
     };
     for(const event of ["create","modify","delete","rename"])this.registerEvent(this.app.vault.on(event,(file,oldPath)=>{
       if(event==="rename")this.queueRelatedRename(file,oldPath);
@@ -5016,10 +5492,11 @@ class ProjectBoard extends Plugin {
     const wait=Math.max(0,Math.min(150,this.queueFirstAt+1000-now));
     this.timer=setTimeout(()=>{
       this.timer=null;this.queueFirstAt=0;if(this.unloaded)return;
-      const seq=this.vaultEventSeq,force=this.relatedViewDirty;this.relatedViewDirty=false;
+      const seq=this.vaultEventSeq,force=this.relatedViewDirty,refreshSettings=this.settingsDirty;this.relatedViewDirty=false;this.settingsDirty=false;
       for(const leaf of this.app.workspace.getLeavesOfType(TYPE)){
         if(leaf.view instanceof BoardView&&(force||leaf.view.loadedEventSeq!==seq))leaf.view.reload({forceRender:!!force});
       }
+      if(refreshSettings)this.settingsTab?.refreshCategoryColors?.();
     },wait);
   }
   queueRelatedRename(file,oldPath){
@@ -5133,7 +5610,7 @@ class ProjectBoard extends Plugin {
   }
   onunload(){
     // Leave open boards in place; Obsidian restores them when the plugin is reloaded or updated.
-    clearTimeout(this.timer);this.timer=null;this.queueFirstAt=0;clearTimeout(this.remindTimer);this.remindTimer=null;this.unloaded=true;if(this.store){this.store.renameActive=false;this.store.savedRelatedSeq.clear();this.store.clearCache();}this.todoStore?.clearCache();this.settingsTab?.hide();this.reminder?.hide?.();
+    clearTimeout(this.timer);this.timer=null;this.queueFirstAt=0;clearTimeout(this.remindTimer);this.remindTimer=null;this.unloaded=true;if(this.store){this.store.renameActive=false;this.store.savedRelatedSeq.clear();this.store.clearCache();}this.todoStore?.clearCache();this.categoryColorsStore?.clearCache();this.settingsTab?.hide();this.reminder?.hide?.();
   }
 }
 module.exports=ProjectBoard;
