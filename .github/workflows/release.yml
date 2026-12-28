@@ -1,0 +1,43 @@
+name: 發布新版
+
+# 只能手動執行：Actions → 發布新版 → Run workflow
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 檢查安裝檔、版本號與更新紀錄
+        run: |
+          for f in main.js manifest.json styles.css; do
+            [[ -s "$f" ]] || { echo "::error::缺少 $f"; exit 1; }
+          done
+          node --check main.js
+          [[ "$(jq -er .id manifest.json)" == "project-board" ]] || { echo "::error::外掛 ID 不可改變。"; exit 1; }
+          VERSION=$(jq -er .version manifest.json)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::版本號格式不符：$VERSION"; exit 1; }
+          TAGS=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$VERSION" --jq '.[].ref')
+          if grep -qxF "refs/tags/$VERSION" <<< "$TAGS"; then
+            echo "::error::$VERSION 已發布過。"; exit 1
+          fi
+          HEADING=$(head -n 1 CHANGELOG.md)
+          [[ "$HEADING" == "# V$VERSION — "* ]] || { echo "::error::CHANGELOG.md 第一行必須是「# V$VERSION — 標題」。"; exit 1; }
+          awk 'NR>1 && /^# /{exit} NR>1' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "TITLE=起厝 Khitshu ${HEADING#\# V}" >> "$GITHUB_ENV"
+      - name: 建立 Release 並附上檔案
+        run: |
+          gh release create "$VERSION" main.js manifest.json styles.css \
+            --target "$GITHUB_SHA" --latest --title "$TITLE" --notes-file "$RUNNER_TEMP/notes.md"

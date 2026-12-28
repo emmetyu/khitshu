@@ -1,0 +1,79 @@
+[繁體中文](README.md)
+
+# 起厝 Khitshu
+
+**Khí-tshù** means "building a house" in Taiwanese. Khitshu is an Obsidian plugin for managing projects. Your projects, subtasks and to-dos are all Markdown notes in your own vault.
+
+> **This is a personal project and still in testing.** I built it for my own use and share it as is, with no guarantee that it is free of problems or that updates will continue. **Back up your whole vault before the first install and before every update.**
+
+## What it does
+
+- Seven views: Cards, Board, Gantt, To-dos, Overview, Today and Calendar
+- Projects, one level of subtasks, milestones and project templates
+- Related notes that follow along when you rename them in Obsidian
+- Drag cards on the Board to change their status or reorder them within a column
+- Due reminders, checked when Obsidian is open
+- PDF reports
+- Traditional Chinese and English interface, on desktop, tablet and phone
+
+## Installation
+
+Khitshu is not in the official Obsidian plugin directory. Use one of these two ways to install it.
+
+### With BRAT
+
+BRAT sets the Obsidian version you need: BRAT 2.2.0 requires 1.11.4 or later.
+
+1. Back up your whole vault.
+2. In Obsidian, go to **Settings → Community plugins**, then search for, install and enable BRAT.
+3. Open BRAT's settings, choose **Add beta plugin**, paste `https://github.com/emmetyu/khitshu`, and select **Latest version**.
+4. Choose **Add plugin**, then check that **起厝 Khitshu** is enabled in your community plugins list.
+
+You can check for updates with BRAT from then on. Back up first each time.
+
+### Manually
+
+Requires Obsidian 1.5.0 or later.
+
+1. Back up your whole vault.
+2. Download `main.js`, `manifest.json` and `styles.css` of the same version from [Releases](https://github.com/emmetyu/khitshu/releases/latest).
+3. Put them in `.obsidian/plugins/project-board/` in your vault. Create the folder if it does not exist.
+4. Restart Obsidian and enable **起厝 Khitshu** under **Settings → Community plugins**.
+
+A manual install does not update itself. Replace the three files to update.
+
+## Where your data is stored
+
+Everything is a Markdown file in your vault and still opens if you disable or remove the plugin.
+
+| Folder | Contents |
+| --- | --- |
+| `Project Board Projects/` | Projects and subtasks |
+| `Project Board To-do/` | To-dos |
+| `Project Board Templates/` | Your own templates |
+| `Project Board Exports/` | Exported PDFs |
+
+The folder names are fixed for now. Khitshu needs no account, makes no connection to outside servers and collects no usage data.
+
+## Backup and sync
+
+- Copy the whole vault to a place outside the vault. A copy kept inside it is treated as duplicate files.
+- Khitshu does not sync anything itself and relies on the sync method you already use. Avoid editing the same item on two devices at once, and keep Khitshu on the same version across your devices.
+- When duplicate files are found, Khitshu stops changing the affected items. It never merges or deletes them for you. Back up, open and compare the listed files, move the copies you don't want out of the vault, then refresh.
+- To go back to an older version, back up, then replace the three plugin files with the older ones from Releases. Leave your notes as they are.
+
+## Current limitations
+
+- Subtasks are one level deep.
+- Custom order applies to the Board only. Other views and PDFs keep their usual order.
+- There are no reminders while Obsidian is closed.
+- PDF pages are images, so their text cannot be selected or searched.
+- Appearance and reminder settings are stored per device and do not sync.
+
+## License
+
+Author: emmetyu
+
+Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may use, share and adapt it for free, but you must credit the author, you may not use it commercially, and adapted versions you share must note the changes and keep the same license. See [LICENSE](LICENSE) for the full terms.
+
+Khitshu is a third-party plugin and is not affiliated with Obsidian.
