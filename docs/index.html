@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>起厝 Khitshu</title>
+<meta name="description" content="起厝是 Obsidian 的專案管理外掛。專案、子任務和待辦都是 Vault 裡的 Markdown 筆記。">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#000);--soft:light-dark(#eef2ff,#0a1420);--ink:light-dark(#0f2a6b,#eaf5ff);--mute:light-dark(#4a5f94,#9fbdd8);
+--line:light-dark(#8ea6df,#35587a);--pen:light-dark(#1540a8,#7fd0ff);
+--field:light-dark(#1540a8,#071627);--grid:light-dark(#ffffff17,#7fd0ff14);--on:#fff;--onmute:light-dark(#d5e0ff,#a9c8e2);--draw:light-dark(#fff,#7fd0ff);--plan:light-dark(#86a3ec,#3f6a90);--sun:#ffd84d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,7vw,92px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+h1{font-size:clamp(68px,13vw,136px);line-height:1;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.25;font-weight:800;text-wrap:balance}
+h3{font-size:20px;line-height:1.4}
+p{max-width:36em;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.note{background:var(--sun);color:#1c1600;font-size:15px;padding:8px max(5vw,16px);text-align:center}
+.note p{max-width:none}
+
+.hero{background:var(--field) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--on);padding-top:22px;padding-bottom:clamp(36px,5vw,64px)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:flex-end;font-size:16px}
+nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(12px,3vw,40px)}
+h1.latin{font-size:clamp(60px,9vw,108px)}
+nav .lang{border:1px solid currentColor;padding:4px 14px;margin:6px 0}
+[lang=en]{line-height:1.6}[lang=en] h1{line-height:1}[lang=en] h2{line-height:1.2}
+.say{font-size:19px;color:var(--onmute);margin-top:14px}
+.lead{font-size:clamp(20px,2.3vw,25px);line-height:1.6;font-weight:600;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:28px;background:var(--sun);color:#1c1600;font-weight:700;text-decoration:none}
+.btn:hover{background:#ffe27a}
+.ver{font-size:15px;color:var(--onmute);margin-top:16px}
+.house svg{display:block;width:100%;height:auto;fill:none;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+.house path{stroke:var(--draw);transition:stroke .25s}
+.house path.off{stroke:var(--plan);stroke-dasharray:1.8 2.2;stroke-width:.7}
+.house label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:18px;font-weight:600;margin-top:10px}
+.house output{font-size:34px;font-weight:800;color:var(--sun);font-variant-numeric:tabular-nums;line-height:1.2}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--draw) var(--v),var(--plan) 0)}
+input[type=range]::-moz-range-track{height:4px;background:linear-gradient(90deg,var(--draw) var(--v),var(--plan) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;background:var(--field);border:3px solid var(--sun)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--field);border:3px solid var(--sun)}
+.house small{display:block;font-size:15px;color:var(--onmute)}
+
+figure img{display:block;width:100%;height:auto;border:1px solid var(--pen)}
+figcaption{font-size:16px;margin-top:10px;color:var(--mute);text-wrap:pretty}
+figcaption b{color:var(--ink)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(18px,2.5vw,32px);align-items:start;margin-top:24px}
+.look{margin-top:clamp(40px,5vw,60px)}
+.path{border:1px solid var(--pen);background:var(--soft);padding:12px 18px;font-weight:600;max-width:none;width:fit-content}
+.fake{color:var(--mute);font-size:15px;margin-top:10px}
+.head{display:grid;gap:12px;margin-bottom:28px}
+.head p,.look p,.txt p{max-width:44em}
+.view{margin-top:clamp(48px,7vw,88px)}
+.txt{display:grid;gap:12px}
+.phones{grid-template-columns:repeat(4,minmax(0,1fr))}
+.phones img{border-radius:26px;border-width:2px}
+
+.soft{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.two .txt+*,.two>div{min-width:0}
+pre{margin:0;overflow-x:auto;background:var(--bg);border:1px solid var(--pen);padding:20px;font:15px/1.85 ui-monospace,Menlo,Consolas,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre span{color:var(--mute)}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,52px);margin-top:28px}
+.more div{border-top:2px solid var(--pen);padding:16px 0 28px}
+.more dt{font-weight:700;font-size:19px}.more dd{color:var(--mute);font-size:16px}
+ol{list-style:none;counter-reset:s;display:grid;gap:22px}
+ol li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px}
+ol li:before{content:counter(s);width:40px;height:40px;border:2px solid var(--pen);border-radius:50%;display:grid;place-items:center;font-weight:700;line-height:1}
+ol p{padding-top:5px}
+.url{display:block;border:1px dashed var(--pen);padding:8px 14px;margin-top:10px;font-weight:600}
+.limits{list-style:none;columns:2;column-gap:clamp(28px,5vw,72px);margin-top:28px}
+.limits li{break-inside:avoid;border-top:1px solid var(--line);padding:14px 0 18px}
+.limits b{display:block}
+.warn{background:var(--sun);color:#1c1600;padding:20px 24px;margin-top:28px}.warn p{max-width:none}
+footer{background:var(--field);color:var(--on);font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+@media(max-width:820px){.top,.two{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.more{grid-template-columns:repeat(2,minmax(0,1fr))}.limits{columns:1}}
+@media(max-width:520px){.pair:not(.phones){grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:minmax(0,1fr)}.phones img{border-radius:16px}nav{justify-content:flex-start;gap:0 20px}pre{font-size:13px;padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.house path{transition:none}}
+</style>
+</head>
+<body>
+<div id="zh">
+
+<header class="hero band"><div class="in">
+<nav aria-label="頁面導覽"><a href="#looks">外觀</a><a href="#views">畫面</a><a href="#notes">筆記</a><a href="#install">安裝</a><a href="#limits">使用前須知</a><a href="#license">授權</a><a class="lang" href="#en" lang="en" hreflang="en">English</a></nav>
+<div class="top">
+<div>
+<h1>起厝</h1>
+<p class="say">Khí-tshù，台語「蓋房子」的意思</p>
+<p class="lead">在 Obsidian 裡管理專案的外掛。專案、子任務和待辦，都是你 Vault 裡的 Markdown 筆記。</p>
+<a class="btn" href="#install">看安裝方式</a>
+<p class="ver">0.18.0 測試版，繁體中文與英文介面</p>
+</div>
+<div class="house">
+<svg viewBox="0 2 104 78" role="img" aria-label="依進度蓋起來的房屋線稿">
+<path data-from="1" d="M4 78H100"/><path data-from="20" d="M20 78V40M84 78V40M44 78V56H60V78"/><path data-from="40" d="M20 40H84M28 62V50H38V62ZM66 62V50H76V62Z"/><path data-from="70" d="M8 40C24 37 40 26 52 14C64 26 80 37 96 40Z"/><path data-from="100" d="M2 34C6 38 10 40 14 40M102 34C98 38 94 40 90 40M52 14V6M34 30V40M52 14V40M70 30V40"/></svg>
+<label for="progress"><span class="stage">蓋好屋頂</span><output for="progress">75%</output></label>
+<input type="range" id="progress" min="0" max="100" value="75" style="--v:75%">
+<small>拖動看看。切換成藍圖外觀、使用深色模式時，每個專案的進度就是這樣一間厝。</small>
+</div>
+</div>
+</div></header>
+
+<main>
+<section class="band" id="looks"><div class="in">
+<div class="head"><h2>外觀有兩種，剛裝好是「原本」</h2>
+<p>「原本」和「藍圖」都有淺色和深色，會跟著 Obsidian 的深淺色模式切換。換外觀不會改動筆記，每台裝置可以各選各的。想換成藍圖，到這裡選：</p>
+<p class="path">設定 → 第三方外掛 → 起厝 Khitshu → 外觀 → 藍圖</p></div>
+
+<h3>原本（預設）</h3>
+<p>配色跟著你的 Obsidian 佈景主題，所以你看到的顏色可能和這裡不同。搜尋、篩選和 PDF 按鈕直接列在上方，卡片會顯示日期、說明和進度條。</p>
+<div class="pair"><figure><img loading="lazy" width="2160" height="1660" src="images/look-classic-light.webp" alt="原本外觀淺色的卡片檢視：白底、灰色卡片與進度條"><figcaption><b>原本外觀，淺色</b>：白底，按鈕用主題的強調色。</figcaption></figure><figure><img loading="lazy" width="2160" height="1660" src="images/look-classic-dark.webp" alt="原本外觀深色的卡片檢視：深灰底、卡片與進度條"><figcaption><b>原本外觀，深色</b>：深灰底，版面和淺色相同。</figcaption></figure></div>
+
+<div class="look"><h3>藍圖</h3>
+<p>用起厝自己的配色。卡片比較精簡，點開才看完整內容，搜尋、篩選和 PDF 收在「工具」裡。淺色和深色的進度畫法不一樣。</p>
+<div class="pair"><figure><img loading="lazy" width="1600" height="1040" src="images/look-blueprint-light.webp" alt="藍圖外觀淺色的卡片檢視：白底藍線，圓圈標示進度"><figcaption><b>藍圖外觀，淺色</b>：白底藍線。進度是一條軸線，圓圈走到哪裡，就完成到哪裡。</figcaption></figure><figure><img loading="lazy" width="1600" height="1040" src="images/look-blueprint-dark.webp" alt="藍圖外觀深色的卡片檢視：黑底，進度畫成蓋到一半的房屋"><figcaption><b>藍圖外觀，深色</b>：黑底青線。進度是一間厝，從地基、牆面、門窗到屋頂慢慢蓋起來。</figcaption></figure></div></div>
+<p class="fake">本頁畫面由 0.18.0 在瀏覽器模擬產生，專案都是示範資料，實際顯示會因裝置和佈景主題略有不同。</p>
+</div></section>
+
+<section class="band soft" id="views"><div class="in">
+<div class="head"><h2>同一批專案，換個角度看</h2>
+<p>卡片、看板、甘特圖、待辦、總覽、今日、日曆，七種檢視共用同一份筆記。改了一處，其他檢視跟著變。下面的畫面都用藍圖外觀，「原本」外觀也有一樣的檢視。</p></div>
+
+<div class="txt"><h3>拖到別欄換狀態，同一欄裡排先後</h3><p>看板分成規劃中、進行中、待審查和已完成。電腦用滑鼠拖，手機長按再拖。在同一欄裡拖，會出現一條線標示要放的位置。</p><p>不想用拖的，也可以點開卡片，在裡面換狀態，或按「上移」「下移」「移到最上面」。排過的欄位隨時能恢復預設順序。</p></div>
+<div class="pair"><figure><img loading="lazy" width="2480" height="1080" src="images/kanban-light.webp" alt="看板檢視的四個狀態欄，一張卡片正拖到同欄最上面，藍圖外觀淺色"><figcaption><b>藍圖外觀，淺色</b></figcaption></figure><figure><img loading="lazy" width="2480" height="1080" src="images/kanban-dark.webp" alt="看板檢視的四個狀態欄，一張卡片正拖到同欄最上面，藍圖外觀深色"><figcaption><b>藍圖外觀，深色</b></figcaption></figure></div>
+
+<div class="view"><div class="txt"><h3>時間排得開不開，看甘特圖</h3><p>展開專案就看得到子任務的起訖日期，菱形是里程碑。範圍可以選 2、4、12 或 26 週。專案的進度取子任務的平均，日期也可以跟著子任務自動彙整。</p></div>
+<div class="pair"><figure><img loading="lazy" width="2160" height="1764" src="images/gantt-light.webp" alt="甘特圖，一個專案、三個子任務與兩個里程碑，藍圖外觀淺色"><figcaption><b>藍圖外觀，淺色</b></figcaption></figure><figure><img loading="lazy" width="2160" height="1764" src="images/gantt-dark.webp" alt="甘特圖，一個專案、三個子任務與兩個里程碑，藍圖外觀深色"><figcaption><b>藍圖外觀，深色</b></figcaption></figure></div></div>
+
+<div class="view"><div class="txt"><h3>手機上先看今天</h3><p>「今日」把今天到期、已經逾期和自己排進今天的待辦放在一起。打開 Obsidian 時，有項目快到期也會提醒，每台裝置每天最多自動提醒一次，可以關掉。</p></div>
+<div class="pair phones"><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-light.webp" alt="手機寬度的卡片檢視，藍圖外觀淺色"><figcaption><b>卡片，藍圖淺色</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-dark.webp" alt="手機寬度的卡片檢視，藍圖外觀深色"><figcaption><b>卡片，藍圖深色</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-light.webp" alt="手機寬度的今日檢視，藍圖外觀淺色"><figcaption><b>今日，藍圖淺色</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-dark.webp" alt="手機寬度的今日檢視，藍圖外觀深色"><figcaption><b>今日，藍圖深色</b></figcaption></figure></div></div>
+</div></section>
+
+<section class="band" id="notes"><div class="in">
+<div class="two"><div class="txt"><h2>不用起厝，筆記也還在</h2>
+<p>每個專案是一個資料夾，每個子任務和待辦是一份 Markdown 檔。狀態、日期和進度寫在筆記開頭的屬性裡，正文隨你寫。</p>
+<p>停用外掛後，檔案照樣能打開、搜尋、同步和備份。起厝不需要帳號，程式也不會連到外部伺服器。</p></div>
+<pre tabindex="0" aria-label="資料夾結構範例">Project Board Projects/
+  巷口小書店改裝/
+    巷口小書店改裝.md   <span>專案</span>
+    Tasks/
+      丈量與畫圖.md     <span>子任務</span>
+      木作書架.md
+Project Board To-do/
+  訂購層板木料.md       <span>待辦</span>
+Project Board Exports/  <span>匯出的 PDF</span></pre></div>
+<dl class="more">
+<div><dt>關聯筆記</dt><dd>專案、子任務和待辦都能連到其他筆記，各最多 30 則。在 Obsidian 裡改名，關聯會跟著更新。</dd></div>
+<div><dt>里程碑</dt><dd>記下關鍵日期，在甘特圖、日曆和總覽都看得到。</dd></div>
+<div><dt>專案範本</dt><dd>內建研討會論文和期刊論文兩種，也可以存成筆記改成自己的。</dd></div>
+<div><dt>條列檢視</dt><dd>專案多的時候，一個專案只佔一列，手機和電腦都適用。</dd></div>
+<div><dt>PDF 報告</dt><dd>匯出專案報告或目前的檢視，在自己的裝置上產生。</dd></div>
+<div><dt>重複檔案保護</dt><dd>同步產生重複檔案時會標示出來，並暫停修改相關項目，不會自動合併或刪除。</dd></div>
+</dl>
+</div></section>
+
+<section class="band soft" id="install"><div class="in">
+<div class="head"><h2>用 BRAT 安裝</h2><p>這是個人作品，沒有放在 Obsidian 的官方外掛商店。BRAT 是可以從 GitHub 安裝外掛的外掛，之後更新也由它處理。</p></div>
+<div class="two">
+<ol>
+<li><p>先備份整個 Vault。</p></li>
+<li><p>在 Obsidian 的第三方外掛裡搜尋並安裝 BRAT，然後啟用。</p></li>
+<li><div><p>打開 BRAT 的設定，按「Add beta plugin」，貼上起厝的儲存庫網址，版本選「Latest version」。</p><span class="url"><code>https://github.com/emmetyu/khitshu</code></span></div></li>
+<li><p>按「Add plugin」，再到第三方外掛清單確認「起厝 Khitshu」已啟用。</p></li>
+</ol>
+<div class="txt"><h3>不用 BRAT，手動安裝</h3>
+<p>從 <a href="https://github.com/emmetyu/khitshu/releases/latest">Releases</a> 下載同一版的 <code>main.js</code>、<code>manifest.json</code>、<code>styles.css</code>，放進 Vault 的這個資料夾，再到第三方外掛啟用。</p>
+<pre tabindex="0">.obsidian/plugins/project-board/</pre>
+<p>手動安裝不會自動更新，新版要自己換檔案。</p>
+<h3>需要的 Obsidian 版本</h3>
+<p>起厝需要 1.5.0 以上。用 BRAT 安裝的話，目前的 BRAT 2.2.0 需要 1.11.4 以上。</p></div>
+</div></div></section>
+
+<section class="band" id="limits"><div class="in">
+<h2>使用前須知</h2>
+<div class="warn"><p><b>這是測試版。</b>第一次安裝和每次更新前，請先備份整個 Vault。</p></div>
+<ul class="limits">
+<li><b>避免兩台裝置同時改同一筆</b>起厝不處理同步，靠你原本的同步方式。同時編輯可能產生重複檔案。</li>
+<li><b>Obsidian 沒開就不會提醒</b>沒有背景推播，打開或切回 Obsidian 時才檢查。</li>
+<li><b>子任務只有一層</b>子任務底下不能再分子任務。</li>
+<li><b>自訂順序只用在看板</b>卡片、甘特圖、今日等其他檢視和 PDF，仍照原本的順序。</li>
+<li><b>PDF 不能選字或搜尋</b>匯出的頁面是圖片，適合閱讀和列印。</li>
+<li><b>外觀設定各裝置分開</b>字級、外觀和提醒設定存在各自的裝置，不會同步。</li>
+</ul>
+</div></section>
+
+<section class="band soft" id="license"><div class="in two">
+<div class="txt"><h2>可以用、可以改，不能商用</h2></div>
+<div class="txt"><p>你可以免費使用、分享和修改起厝，但要標示原作者，也不能用於商業用途。改過的版本如果再分享出去，要註明改了什麼，並沿用同樣的授權。</p>
+<p>授權採用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant">CC BY-NC-SA 4.0（姓名標示─非商業性─相同方式分享）</a>，完整條件以授權條款為準。</p>
+<p><b>原作者：emmetyu</b></p></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in"><p>起厝 Khitshu 0.18.0</p><p>授權：<a href="#license">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>與 Obsidian 官方無關的第三方外掛</p></div></footer>
+</div>
+
+<div id="en" lang="en" hidden>
+<header class="hero band"><div class="in">
+<nav aria-label="Page sections"><a href="#looks-en">Looks</a><a href="#views-en">Views</a><a href="#notes-en">Notes</a><a href="#install-en">Install</a><a href="#limits-en">Before you start</a><a href="#license-en">License</a><a class="lang" href="#zh" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文</a></nav>
+<div class="top">
+<div>
+<h1 class="latin">Khitshu</h1>
+<p class="say"><span lang="zh-Hant-TW">起厝</span> (Khí-tshù) means “building a house” in Taiwanese</p>
+<p class="lead">An Obsidian plugin for managing projects. Your projects, subtasks and to-dos are all Markdown notes in your own vault.</p>
+<a class="btn" href="#install-en">See how to install</a>
+<p class="ver">Version 0.18.0, in testing. Interface in Traditional Chinese and English</p>
+</div>
+<div class="house">
+<svg viewBox="0 2 104 78" role="img" aria-label="Line drawing of a house that is built up as progress grows">
+<path data-from="1" d="M4 78H100"/><path data-from="20" d="M20 78V40M84 78V40M44 78V56H60V78"/><path data-from="40" d="M20 40H84M28 62V50H38V62ZM66 62V50H76V62Z"/><path data-from="70" d="M8 40C24 37 40 26 52 14C64 26 80 37 96 40Z"/><path data-from="100" d="M2 34C6 38 10 40 14 40M102 34C98 38 94 40 90 40M52 14V6M34 30V40M52 14V40M70 30V40"/></svg>
+<label for="progress-en"><span class="stage">Roof on</span><output for="progress-en">75%</output></label>
+<input type="range" id="progress-en" min="0" max="100" value="75" style="--v:75%">
+<small>Drag to build. With the Blueprint look in dark mode, every project shows its progress as a house like this.</small>
+</div>
+</div>
+</div></header>
+
+<main>
+<section class="band" id="looks-en"><div class="in">
+<div class="head"><h2>Two looks, and you start with Classic</h2>
+<p>Classic and Blueprint each have a light and a dark version, and follow the light or dark mode you use in Obsidian. Switching looks never changes your notes, and each device can use its own. To switch to Blueprint, go to:</p>
+<p class="path">Settings → Community plugins → 起厝 Khitshu → Look → Blueprint</p></div>
+
+<h3>Classic (default)</h3>
+<p>Colors come from your Obsidian theme, so yours may differ from these pictures. Search, filters and PDF buttons sit at the top, and cards show dates, a description and a progress bar.</p>
+<div class="pair"><figure><img loading="lazy" width="2160" height="1660" src="images/look-classic-light-en.webp" alt="Cards view in the Classic look, light: gray cards with progress bars on white"><figcaption><b>Classic, light</b>: a white page, with buttons in your theme’s accent color.</figcaption></figure><figure><img loading="lazy" width="2160" height="1660" src="images/look-classic-dark-en.webp" alt="Cards view in the Classic look, dark: cards with progress bars on dark gray"><figcaption><b>Classic, dark</b>: dark gray, with the same layout as light.</figcaption></figure></div>
+
+<div class="look"><h3>Blueprint</h3>
+<p>Uses Khitshu’s own colors. Cards are shorter and open to show full details. Search, filters and PDF are under Tools. Light and dark draw progress in different ways.</p>
+<div class="pair"><figure><img loading="lazy" width="1600" height="1040" src="images/look-blueprint-light-en.webp" alt="Cards view in the Blueprint look, light: blue lines on white, with circles marking progress"><figcaption><b>Blueprint, light</b>: blue lines on white. A circle moves along a line to show how far you are.</figcaption></figure><figure><img loading="lazy" width="1600" height="1040" src="images/look-blueprint-dark-en.webp" alt="Cards view in the Blueprint look, dark: progress drawn as partly built houses on black"><figcaption><b>Blueprint, dark</b>: light blue lines on black. A house goes up in stages: foundation, walls, doors and windows, then the roof.</figcaption></figure></div></div>
+<p class="fake">All pictures were made with 0.18.0 in a simulated browser setup, using sample projects. What you see may vary slightly with your device and theme.</p>
+</div></section>
+
+<section class="band soft" id="views-en"><div class="in">
+<div class="head"><h2>One set of projects, seven views</h2>
+<p>Cards, Board, Gantt, To-dos, Overview, Today and Calendar all read the same notes, so a change in one shows up in the others. The pictures below use Blueprint. Classic has the same views.</p></div>
+
+<div class="txt"><h3>Drag between columns to change status, or within one to set the order</h3><p>The Board has four columns: Planned, Active, In review and Done. Drag with a mouse, or press and hold on a phone. Within a column, a line shows where the card will land.</p><p>If you’d rather not drag, open a card to change its status or use Move up, Move down and Move to top. You can reset a column to its default order at any time.</p></div>
+<div class="pair"><figure><img loading="lazy" width="2480" height="1080" src="images/kanban-light-en.webp" alt="Board view with four status columns and a card being dragged to the top of its column, Blueprint light"><figcaption><b>Blueprint, light</b></figcaption></figure><figure><img loading="lazy" width="2480" height="1080" src="images/kanban-dark-en.webp" alt="Board view with four status columns and a card being dragged to the top of its column, Blueprint dark"><figcaption><b>Blueprint, dark</b></figcaption></figure></div>
+
+<div class="view"><div class="txt"><h3>See whether the schedule fits</h3><p>Expand a project in Gantt to see the dates of its subtasks. Diamonds are milestones. Show 2, 4, 12 or 26 weeks at a time. A project’s progress is the average of its subtasks, and its dates can follow them too.</p></div>
+<div class="pair"><figure><img loading="lazy" width="2160" height="1764" src="images/gantt-light-en.webp" alt="Gantt view of one project with three subtasks and two milestones, Blueprint light"><figcaption><b>Blueprint, light</b></figcaption></figure><figure><img loading="lazy" width="2160" height="1764" src="images/gantt-dark-en.webp" alt="Gantt view of one project with three subtasks and two milestones, Blueprint dark"><figcaption><b>Blueprint, dark</b></figcaption></figure></div></div>
+
+<div class="view"><div class="txt"><h3>Start with Today on your phone</h3><p>Today gathers what is due, what is overdue and the to-dos you planned for the day. Khitshu can also remind you of upcoming dates when you open Obsidian, automatically at most once a day on each device. You can turn this off.</p></div>
+<div class="pair phones"><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-light-en.webp" alt="Cards view at phone width, Blueprint light"><figcaption><b>Cards, Blueprint light</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-dark-en.webp" alt="Cards view at phone width, Blueprint dark"><figcaption><b>Cards, Blueprint dark</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-light-en.webp" alt="Today view at phone width, Blueprint light"><figcaption><b>Today, Blueprint light</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-dark-en.webp" alt="Today view at phone width, Blueprint dark"><figcaption><b>Today, Blueprint dark</b></figcaption></figure></div></div>
+</div></section>
+
+<section class="band" id="notes-en"><div class="in">
+<div class="two"><div class="txt"><h2>Your notes stay, with or without Khitshu</h2>
+<p>Each project is a folder, and each subtask or to-do is one Markdown file. Status, dates and progress are kept in the note’s properties. The rest of the note is yours to write.</p>
+<p>If you turn the plugin off, you can still open, search, sync and back up every file. Khitshu needs no account and makes no connection to outside servers.</p></div>
+<pre tabindex="0" aria-label="Example folder structure">Project Board Projects/
+  Corner bookshop refit/
+    Corner bookshop refit.md  <span>project</span>
+    Tasks/
+      Measure and draw.md     <span>subtask</span>
+      Build shelves.md
+Project Board To-do/
+  Order shelf boards.md       <span>to-do</span>
+Project Board Exports/        <span>exported PDFs</span></pre></div>
+<dl class="more">
+<div><dt>Related notes</dt><dd>Link projects, subtasks and to-dos to other notes, up to 30 each. Rename a note in Obsidian and the link is updated.</dd></div>
+<div><dt>Milestones</dt><dd>Record key dates and see them in Gantt, Calendar and Overview.</dd></div>
+<div><dt>Project templates</dt><dd>Two are built in, for a conference paper and a journal article. Save one as a note to make your own version.</dd></div>
+<div><dt>List layout</dt><dd>When you have many projects, show one per row, on a phone or a computer.</dd></div>
+<div><dt>PDF reports</dt><dd>Export a project report or the current view. The file is made on your own device.</dd></div>
+<div><dt>Duplicate file protection</dt><dd>If syncing creates duplicate files, Khitshu marks them and stops changing the affected items. It never merges or deletes them for you.</dd></div>
+</dl>
+</div></section>
+
+<section class="band soft" id="install-en"><div class="in">
+<div class="head"><h2>Install with BRAT</h2><p>This is a personal project and is not in the official Obsidian plugin directory. BRAT is a plugin that installs other plugins from GitHub and handles their updates.</p></div>
+<div class="two">
+<ol>
+<li><p>Back up your whole vault.</p></li>
+<li><p>In Obsidian’s community plugins, search for BRAT, install it and enable it.</p></li>
+<li><div><p>Open BRAT’s settings, choose “Add beta plugin”, paste Khitshu’s repository URL and select “Latest version”.</p><span class="url"><code>https://github.com/emmetyu/khitshu</code></span></div></li>
+<li><p>Choose “Add plugin”, then check that 起厝 Khitshu is enabled in your community plugins list.</p></li>
+</ol>
+<div class="txt"><h3>Install manually, without BRAT</h3>
+<p>Download <code>main.js</code>, <code>manifest.json</code> and <code>styles.css</code> of the same version from <a href="https://github.com/emmetyu/khitshu/releases/latest">Releases</a>, put them in this folder in your vault, then enable the plugin under community plugins.</p>
+<pre tabindex="0">.obsidian/plugins/project-board/</pre>
+<p>A manual install does not update itself. Replace the three files to update.</p>
+<h3>Obsidian version</h3>
+<p>Khitshu needs 1.5.0 or later. If you install with BRAT, the current BRAT 2.2.0 needs 1.11.4 or later.</p></div>
+</div></div></section>
+
+<section class="band" id="limits-en"><div class="in">
+<h2>Before you start</h2>
+<div class="warn"><p><b>This is a test version.</b> Back up your whole vault before the first install and before every update.</p></div>
+<ul class="limits">
+<li><b>Don’t edit the same item on two devices at once</b>Khitshu does not sync anything itself and relies on the sync method you already use. Editing at the same time can create duplicate files.</li>
+<li><b>No reminders while Obsidian is closed</b>Khitshu checks only when you open Obsidian or return to it.</li>
+<li><b>Subtasks are one level deep</b>A subtask cannot have subtasks of its own.</li>
+<li><b>Custom order applies to the Board only</b>Cards, Gantt, Today and the other views, as well as PDFs, keep their usual order.</li>
+<li><b>PDF text cannot be selected or searched</b>Exported pages are images, made for reading and printing.</li>
+<li><b>Settings are separate on each device</b>Text size, look and reminder settings do not sync.</li>
+</ul>
+</div></section>
+
+<section class="band soft" id="license-en"><div class="in two">
+<div class="txt"><h2>Free to use and adapt, not for commercial use</h2></div>
+<div class="txt"><p>You may use, share and adapt Khitshu for free, but you must credit the author and may not use it commercially. If you share an adapted version, note what you changed and keep the same license.</p>
+<p>Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike)</a>. The license text has the full terms.</p>
+<p><b>Author: emmetyu</b></p></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in"><p>起厝 Khitshu 0.18.0</p><p>License: <a href="#license-en">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>A third-party plugin, not affiliated with Obsidian</p></div></footer>
+</div>
+
+<script>
+{
+// Language: #en or any id ending in -en shows English, any other id shows Chinese. With no hash, follow the browser.
+const show=()=>{
+  const h=location.hash.slice(1),en=h?h==="en"||h.endsWith("-en"):!(navigator.language||"zh").toLowerCase().startsWith("zh");
+  document.getElementById("zh").hidden=en;document.getElementById("en").hidden=!en;
+  document.documentElement.lang=en?"en":"zh-Hant-TW";
+  if(h)document.getElementById(h)?.scrollIntoView();
+};
+addEventListener("hashchange",show);show();
+const names={zh:[[100,"完成"],[70,"蓋好屋頂"],[40,"裝上門窗和樑"],[20,"立起牆面"],[1,"打好地基"],[0,"還沒動工"]],
+  en:[[100,"Finished"],[70,"Roof on"],[40,"Doors, windows and beam in"],[20,"Walls up"],[1,"Foundation laid"],[0,"Not started"]]};
+for(const lang of ["zh","en"]){
+  const box=document.querySelector("#"+lang+" .house"),r=box.querySelector("input");
+  const draw=()=>{const v=+r.value,n=names[lang].find(x=>v>=x[0])[1];box.querySelector("output").textContent=v+"%";box.querySelector(".stage").textContent=n;r.style.setProperty("--v",v+"%");r.setAttribute("aria-valuetext",v+"%, "+n);for(const p of box.querySelectorAll("path"))p.classList.toggle("off",v<+p.dataset.from);};
+  r.addEventListener("input",draw);draw();
+}
+}
+</script>
+</body>
+</html>
