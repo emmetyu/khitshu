@@ -94,14 +94,14 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
 <div id="zh">
 
 <header class="hero band"><div class="in">
-<nav aria-label="頁面導覽"><a href="#looks">外觀</a><a href="#views">畫面</a><a href="#notes">筆記</a><a href="#install">安裝</a><a href="#limits">使用前須知</a><a href="#license">授權</a><a class="lang" href="#en" lang="en" hreflang="en">English</a></nav>
+<nav aria-label="頁面導覽"><a href="#looks">外觀</a><a href="#views">畫面</a><a href="#notes">筆記</a><a href="#install">安裝</a><a href="#limits">使用前須知</a><a href="#changes">更新紀錄</a><a href="#license">授權</a><a class="lang" href="#en" lang="en" hreflang="en">English</a></nav>
 <div class="top">
 <div>
 <h1>起厝</h1>
 <p class="say">Khí-tshù，台語「蓋房子」的意思</p>
 <p class="lead">在 Obsidian 裡管理專案的外掛。專案、子任務和待辦，都是你 Vault 裡的 Markdown 筆記。</p>
 <a class="btn" href="#install">看安裝方式</a>
-<p class="ver">0.18.0 測試版，繁體中文與英文介面</p>
+<p class="ver">0.19.0 測試版，繁體中文與英文介面</p>
 </div>
 <div class="house">
 <svg viewBox="0 2 104 78" role="img" aria-label="依進度蓋起來的房屋線稿">
@@ -126,7 +126,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
 <div class="look"><h3>藍圖</h3>
 <p>用起厝自己的配色。卡片比較精簡，點開才看完整內容，搜尋、篩選和 PDF 收在「工具」裡。淺色和深色的進度畫法不一樣。</p>
 <div class="pair"><figure><img loading="lazy" width="1600" height="1040" src="images/look-blueprint-light.webp" alt="藍圖外觀淺色的卡片檢視：白底藍線，圓圈標示進度"><figcaption><b>藍圖外觀，淺色</b>：白底藍線。進度是一條軸線，圓圈走到哪裡，就完成到哪裡。</figcaption></figure><figure><img loading="lazy" width="1600" height="1040" src="images/look-blueprint-dark.webp" alt="藍圖外觀深色的卡片檢視：黑底，進度畫成蓋到一半的房屋"><figcaption><b>藍圖外觀，深色</b>：黑底青線。進度是一間厝，從地基、牆面、門窗到屋頂慢慢蓋起來。</figcaption></figure></div></div>
-<p class="fake">本頁畫面由 0.18.0 在瀏覽器模擬產生，專案都是示範資料，實際顯示會因裝置和佈景主題略有不同。</p>
+<div class="look" id="colors"><h3>替分類選顏色</h3>
+<p>每個分類可以選一種顏色，共有 8 種。同一個分類的專案和子任務會自動加上色標，在卡片、條列、看板和內容頁都看得到。兩種外觀都能用，沒選顏色就維持原樣。</p>
+<p class="path">設定 → 第三方外掛 → 起厝 Khitshu → 分類顏色</p>
+<div class="pair"><figure><img loading="lazy" width="2160" height="1188" src="images/color-classic-light.webp" alt="原本外觀淺色的卡片，分類名稱有橘、綠、紫、藍、青的底色"><figcaption><b>原本外觀，淺色</b></figcaption></figure><figure><img loading="lazy" width="1600" height="880" src="images/color-blueprint-dark.webp" alt="藍圖外觀深色的卡片，標題下方有不同顏色的分類色標"><figcaption><b>藍圖外觀，深色</b></figcaption></figure></div></div>
+<p class="fake">本頁畫面在瀏覽器模擬產生，專案都是示範資料，實際顯示會因裝置和佈景主題略有不同。</p>
 </div></section>
 
 <section class="band soft" id="views"><div class="in">
@@ -155,6 +159,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
       木作書架.md
 Project Board To-do/
   訂購層板木料.md       <span>待辦</span>
+Project Board Settings/ <span>分類顏色</span>
 Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <dl class="more">
 <div><dt>關聯筆記</dt><dd>專案、子任務和待辦都能連到其他筆記，各最多 30 則。在 Obsidian 裡改名，關聯會跟著更新。</dd></div>
@@ -205,11 +210,19 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <li><b>子任務只有一層</b>子任務底下不能再分子任務。</li>
 <li><b>自訂順序只用在看板</b>卡片、甘特圖、今日等其他檢視和 PDF，仍照原本的順序。</li>
 <li><b>PDF 不能選字或搜尋</b>匯出的頁面是圖片，適合閱讀和列印。</li>
-<li><b>外觀設定各裝置分開</b>字級、外觀和提醒設定存在各自的裝置，不會同步。</li>
+<li><b>外觀設定各裝置分開</b>字級、外觀和提醒設定存在各自的裝置，不會同步。分類顏色會跟著 Vault 同步。</li>
 </ul>
 </div></section>
 
-<section class="band soft" id="license"><div class="in two">
+<section class="band soft" id="changes"><div class="in">
+<div class="head"><h2>更新紀錄</h2><p>完整內容請看 <a href="https://github.com/emmetyu/khitshu/releases">Releases</a>，每一版的安裝檔也在那裡。</p></div>
+<dl class="more">
+<div><dt>0.19.0</dt><dd>可以替分類選顏色，卡片、條列、看板和內容頁會顯示色標。</dd></div>
+<div><dt>0.18.0</dt><dd>第一個公開版本。看板可以在同一欄裡排順序。</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="license"><div class="in two">
 <div class="txt"><h2>可以用、可以改，不能商用</h2></div>
 <div class="txt"><p>你可以免費使用、分享和修改起厝，但要標示原作者，也不能用於商業用途。改過的版本如果再分享出去，要註明改了什麼，並沿用同樣的授權。</p>
 <p>授權採用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant">CC BY-NC-SA 4.0（姓名標示─非商業性─相同方式分享）</a>，完整條件以授權條款為準。</p>
@@ -217,19 +230,19 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 </div></section>
 </main>
 
-<footer class="band"><div class="in"><p>起厝 Khitshu 0.18.0</p><p>授權：<a href="#license">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>與 Obsidian 官方無關的第三方外掛</p></div></footer>
+<footer class="band"><div class="in"><p>起厝 Khitshu 0.19.0</p><p>授權：<a href="#license">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>與 Obsidian 官方無關的第三方外掛</p></div></footer>
 </div>
 
 <div id="en" lang="en" hidden>
 <header class="hero band"><div class="in">
-<nav aria-label="Page sections"><a href="#looks-en">Looks</a><a href="#views-en">Views</a><a href="#notes-en">Notes</a><a href="#install-en">Install</a><a href="#limits-en">Before you start</a><a href="#license-en">License</a><a class="lang" href="#zh" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文</a></nav>
+<nav aria-label="Page sections"><a href="#looks-en">Looks</a><a href="#views-en">Views</a><a href="#notes-en">Notes</a><a href="#install-en">Install</a><a href="#limits-en">Before you start</a><a href="#changes-en">What’s new</a><a href="#license-en">License</a><a class="lang" href="#zh" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文</a></nav>
 <div class="top">
 <div>
 <h1 class="latin">Khitshu</h1>
 <p class="say"><span lang="zh-Hant-TW">起厝</span> (Khí-tshù) means “building a house” in Taiwanese</p>
 <p class="lead">An Obsidian plugin for managing projects. Your projects, subtasks and to-dos are all Markdown notes in your own vault.</p>
 <a class="btn" href="#install-en">See how to install</a>
-<p class="ver">Version 0.18.0, in testing. Interface in Traditional Chinese and English</p>
+<p class="ver">Version 0.19.0, in testing. Interface in Traditional Chinese and English</p>
 </div>
 <div class="house">
 <svg viewBox="0 2 104 78" role="img" aria-label="Line drawing of a house that is built up as progress grows">
@@ -254,7 +267,11 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <div class="look"><h3>Blueprint</h3>
 <p>Uses Khitshu’s own colors. Cards are shorter and open to show full details. Search, filters and PDF are under Tools. Light and dark draw progress in different ways.</p>
 <div class="pair"><figure><img loading="lazy" width="1600" height="1040" src="images/look-blueprint-light-en.webp" alt="Cards view in the Blueprint look, light: blue lines on white, with circles marking progress"><figcaption><b>Blueprint, light</b>: blue lines on white. A circle moves along a line to show how far you are.</figcaption></figure><figure><img loading="lazy" width="1600" height="1040" src="images/look-blueprint-dark-en.webp" alt="Cards view in the Blueprint look, dark: progress drawn as partly built houses on black"><figcaption><b>Blueprint, dark</b>: light blue lines on black. A house goes up in stages: foundation, walls, doors and windows, then the roof.</figcaption></figure></div></div>
-<p class="fake">All pictures were made with 0.18.0 in a simulated browser setup, using sample projects. What you see may vary slightly with your device and theme.</p>
+<div class="look" id="colors-en"><h3>Give each category a color</h3>
+<p>Choose one of 8 colors for each category. Projects and subtasks in that category get a color badge in Cards, List, Board and the detail sheet. It works in both looks, and nothing changes if you choose no colors.</p>
+<p class="path">Settings → Community plugins → 起厝 Khitshu → Category colors</p>
+<div class="pair"><figure><img loading="lazy" width="2160" height="1188" src="images/color-classic-light-en.webp" alt="Cards in the Classic look, light, with orange, green, purple, blue and teal category badges"><figcaption><b>Classic, light</b></figcaption></figure><figure><img loading="lazy" width="1600" height="880" src="images/color-blueprint-dark-en.webp" alt="Cards in the Blueprint look, dark, with colored category badges below the titles"><figcaption><b>Blueprint, dark</b></figcaption></figure></div></div>
+<p class="fake">All pictures were made in a simulated browser setup, using sample projects. What you see may vary slightly with your device and theme.</p>
 </div></section>
 
 <section class="band soft" id="views-en"><div class="in">
@@ -283,6 +300,7 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
       Build shelves.md
 Project Board To-do/
   Order shelf boards.md       <span>to-do</span>
+Project Board Settings/       <span>category colors</span>
 Project Board Exports/        <span>exported PDFs</span></pre></div>
 <dl class="more">
 <div><dt>Related notes</dt><dd>Link projects, subtasks and to-dos to other notes, up to 30 each. Rename a note in Obsidian and the link is updated.</dd></div>
@@ -333,11 +351,19 @@ Project Board Exports/        <span>exported PDFs</span></pre></div>
 <li><b>Subtasks are one level deep</b>A subtask cannot have subtasks of its own.</li>
 <li><b>Custom order applies to the Board only</b>Cards, Gantt, Today and the other views, as well as PDFs, keep their usual order.</li>
 <li><b>PDF text cannot be selected or searched</b>Exported pages are images, made for reading and printing.</li>
-<li><b>Settings are separate on each device</b>Text size, look and reminder settings do not sync.</li>
+<li><b>Settings are separate on each device</b>Text size, look and reminder settings do not sync. Category colors do sync with your vault.</li>
 </ul>
 </div></section>
 
-<section class="band soft" id="license-en"><div class="in two">
+<section class="band soft" id="changes-en"><div class="in">
+<div class="head"><h2>What’s new</h2><p>See <a href="https://github.com/emmetyu/khitshu/releases">Releases</a> for full notes and the files for each version.</p></div>
+<dl class="more">
+<div><dt>0.19.0</dt><dd>Give categories their own colors, shown as badges in Cards, List, Board and the detail sheet.</dd></div>
+<div><dt>0.18.0</dt><dd>First public version. Reorder Board cards within a column.</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="license-en"><div class="in two">
 <div class="txt"><h2>Free to use and adapt, not for commercial use</h2></div>
 <div class="txt"><p>You may use, share and adapt Khitshu for free, but you must credit the author and may not use it commercially. If you share an adapted version, note what you changed and keep the same license.</p>
 <p>Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike)</a>. The license text has the full terms.</p>
@@ -345,7 +371,7 @@ Project Board Exports/        <span>exported PDFs</span></pre></div>
 </div></section>
 </main>
 
-<footer class="band"><div class="in"><p>起厝 Khitshu 0.18.0</p><p>License: <a href="#license-en">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>A third-party plugin, not affiliated with Obsidian</p></div></footer>
+<footer class="band"><div class="in"><p>起厝 Khitshu 0.19.0</p><p>License: <a href="#license-en">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>A third-party plugin, not affiliated with Obsidian</p></div></footer>
 </div>
 
 <script>

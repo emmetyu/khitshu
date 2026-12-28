@@ -12,6 +12,7 @@
 - Projects, one level of subtasks, milestones and project templates
 - Related notes that follow along when you rename them in Obsidian
 - Drag cards on the Board to change their status or reorder them within a column
+- Category colors, so projects and subtasks in the same category share a color badge
 - Due reminders, checked when Obsidian is open
 - PDF reports
 - Traditional Chinese and English interface, on desktop, tablet and phone
@@ -42,6 +43,8 @@ Requires Obsidian 1.5.0 or later.
 
 A manual install does not update itself. Replace the three files to update.
 
+See the [changelog](CHANGELOG.md) for what changed in each version.
+
 ## First step after installing
 
 The board does not open by itself. To open it:
@@ -65,6 +68,7 @@ Everything is a Markdown file in your vault and still opens if you disable or re
 | `Project Board Projects/` | Projects and subtasks |
 | `Project Board To-do/` | To-dos |
 | `Project Board Templates/` | Your own templates |
+| `Project Board Settings/` | Category colors, created when you first choose one |
 | `Project Board Exports/` | Exported PDFs |
 
 The folder names are fixed for now. Khitshu needs no account, makes no connection to outside servers and collects no usage data.
@@ -82,7 +86,8 @@ The folder names are fixed for now. Khitshu needs no account, makes no connectio
 - Custom order applies to the Board only. Other views and PDFs keep their usual order.
 - There are no reminders while Obsidian is closed.
 - PDF pages are images, so their text cannot be selected or searched.
-- Appearance and reminder settings are stored per device and do not sync.
+- Appearance and reminder settings are stored per device and do not sync. Category colors are stored in a note and sync with your vault.
+- If you rename a category, choose its color again.
 
 ## License
 
