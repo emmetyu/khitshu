@@ -42,6 +42,20 @@ Requires Obsidian 1.5.0 or later.
 
 A manual install does not update itself. Replace the three files to update.
 
+## First step after installing
+
+The board does not open by itself. To open it:
+
+1. Open the command palette.
+   - Desktop: press `Ctrl + P`, or `Cmd + P` on a Mac.
+   - Phone and tablet: open any note and pull down from the top.
+2. Type **Open project board** and select the 起厝 Khitshu entry.
+3. When the board opens, choose **New project** to create your first project.
+
+On desktop you can also click the grid icon in the ribbon on the left. New vaults hide the ribbon by default, so you may not see it.
+
+If the command is missing, check that **起厝 Khitshu** is enabled under **Settings → Community plugins**.
+
 ## Where your data is stored
 
 Everything is a Markdown file in your vault and still opens if you disable or remove the plugin.
