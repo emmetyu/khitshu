@@ -101,7 +101,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
 <p class="say">Khí-tshù，台語「蓋房子」的意思</p>
 <p class="lead">在 Obsidian 裡管理專案的外掛。專案、子任務和待辦，都是你 Vault 裡的 Markdown 筆記。</p>
 <a class="btn" href="#install">看安裝方式</a>
-<p class="ver">0.19.0 測試版，繁體中文與英文介面</p>
+<p class="ver">0.22.0 測試版，繁體中文與英文介面</p>
 </div>
 <div class="house">
 <svg viewBox="0 2 104 78" role="img" aria-label="依進度蓋起來的房屋線稿">
@@ -145,6 +145,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
 
 <div class="view"><div class="txt"><h3>手機上先看今天</h3><p>「今日」把今天到期、已經逾期和自己排進今天的待辦放在一起。打開 Obsidian 時，有項目快到期也會提醒，每台裝置每天最多自動提醒一次，可以關掉。</p></div>
 <div class="pair phones"><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-light.webp" alt="手機寬度的卡片檢視，藍圖外觀淺色"><figcaption><b>卡片，藍圖淺色</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-dark.webp" alt="手機寬度的卡片檢視，藍圖外觀深色"><figcaption><b>卡片，藍圖深色</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-light.webp" alt="手機寬度的今日檢視，藍圖外觀淺色"><figcaption><b>今日，藍圖淺色</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-dark.webp" alt="手機寬度的今日檢視，藍圖外觀深色"><figcaption><b>今日，藍圖深色</b></figcaption></figure></div></div>
+<div class="view" id="templates"><div class="txt"><h3>常做的專案，存成範本</h3><p>把固定會做的子任務和里程碑存成範本，下次新增專案時直接帶入。範本在畫面裡就能新增和編輯，不必改筆記屬性。</p><p>替項目填上第幾天，起厝就能從開始日往後排，或從截止日往回推。日期可以先看過、改過再建立專案。</p></div>
+<div class="pair"><figure><img loading="lazy" width="1280" height="1768" src="images/template-dates.webp" alt="新增專案的範本區，選了從截止日往回推，下方列出各子任務推算出的開始日和到期日"><figcaption><b>從截止日往回推</b>，選好活動日期，前面的日期就排好了</figcaption></figure><figure><img loading="lazy" width="1280" height="1692" src="images/template-edit.webp" alt="編輯範本的畫面，可以改分類、說明，以及每個子任務的名稱、順序和天數"><figcaption><b>編輯範本</b>，改名稱、順序和天數</figcaption></figure></div></div>
 </div></section>
 
 <section class="band" id="notes"><div class="in">
@@ -159,12 +161,13 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
       木作書架.md
 Project Board To-do/
   訂購層板木料.md       <span>待辦</span>
+Project Board Templates/ <span>自訂範本</span>
 Project Board Settings/ <span>分類顏色</span>
 Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <dl class="more">
 <div><dt>關聯筆記</dt><dd>專案、子任務和待辦都能連到其他筆記，各最多 30 則。在 Obsidian 裡改名，關聯會跟著更新。</dd></div>
 <div><dt>里程碑</dt><dd>記下關鍵日期，在甘特圖、日曆和總覽都看得到。</dd></div>
-<div><dt>專案範本</dt><dd>內建研討會論文和期刊論文兩種，也可以存成筆記改成自己的。</dd></div>
+<div><dt>專案範本</dt><dd>內建研討會論文和期刊論文兩種，也可以<a href="#templates">自己新增</a>，並自動推算日期。</dd></div>
 <div><dt>條列檢視</dt><dd>專案多的時候，一個專案只佔一列，手機和電腦都適用。</dd></div>
 <div><dt>PDF 報告</dt><dd>匯出專案報告或目前的檢視，在自己的裝置上產生。</dd></div>
 <div><dt>重複檔案保護</dt><dd>同步產生重複檔案時會標示出來，並暫停修改相關項目，不會自動合併或刪除。</dd></div>
@@ -217,6 +220,9 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <section class="band soft" id="changes"><div class="in">
 <div class="head"><h2>更新紀錄</h2><p>完整內容請看 <a href="https://github.com/emmetyu/khitshu/releases">Releases</a>，每一版的安裝檔也在那裡。</p></div>
 <dl class="more">
+<div><dt>0.22.0</dt><dd>在畫面裡新增和編輯範本，不必改筆記屬性。</dd></div>
+<div><dt>0.21.0</dt><dd>在畫面裡替範本的每個項目填天數。隨 0.22.0 一起公開。</dd></div>
+<div><dt>0.20.0</dt><dd>用範本建立專案時，可以從開始日或截止日推算日期。隨 0.22.0 一起公開。</dd></div>
 <div><dt>0.19.0</dt><dd>可以替分類選顏色，卡片、條列、看板和內容頁會顯示色標。</dd></div>
 <div><dt>0.18.0</dt><dd>第一個公開版本。看板可以在同一欄裡排順序。</dd></div>
 </dl>
@@ -230,7 +236,7 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 </div></section>
 </main>
 
-<footer class="band"><div class="in"><p>起厝 Khitshu 0.19.0</p><p>授權：<a href="#license">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>與 Obsidian 官方無關的第三方外掛</p></div></footer>
+<footer class="band"><div class="in"><p>起厝 Khitshu 0.22.0</p><p>授權：<a href="#license">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>與 Obsidian 官方無關的第三方外掛</p></div></footer>
 </div>
 
 <div id="en" lang="en" hidden>
@@ -242,7 +248,7 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <p class="say"><span lang="zh-Hant-TW">起厝</span> (Khí-tshù) means “building a house” in Taiwanese</p>
 <p class="lead">An Obsidian plugin for managing projects. Your projects, subtasks and to-dos are all Markdown notes in your own vault.</p>
 <a class="btn" href="#install-en">See how to install</a>
-<p class="ver">Version 0.19.0, in testing. Interface in Traditional Chinese and English</p>
+<p class="ver">Version 0.22.0, in testing. Interface in Traditional Chinese and English</p>
 </div>
 <div class="house">
 <svg viewBox="0 2 104 78" role="img" aria-label="Line drawing of a house that is built up as progress grows">
@@ -286,6 +292,8 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 
 <div class="view"><div class="txt"><h3>Start with Today on your phone</h3><p>Today gathers what is due, what is overdue and the to-dos you planned for the day. Khitshu can also remind you of upcoming dates when you open Obsidian, automatically at most once a day on each device. You can turn this off.</p></div>
 <div class="pair phones"><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-light-en.webp" alt="Cards view at phone width, Blueprint light"><figcaption><b>Cards, Blueprint light</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-dark-en.webp" alt="Cards view at phone width, Blueprint dark"><figcaption><b>Cards, Blueprint dark</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-light-en.webp" alt="Today view at phone width, Blueprint light"><figcaption><b>Today, Blueprint light</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-dark-en.webp" alt="Today view at phone width, Blueprint dark"><figcaption><b>Today, Blueprint dark</b></figcaption></figure></div></div>
+<div class="view" id="templates-en"><div class="txt"><h3>Turn repeat projects into templates</h3><p>Save the subtasks and milestones you always need as a template, then fill them in when you create a project. You can create and edit templates on screen, without touching note properties.</p><p>Give each item a day number, and Khitshu works out the dates forward from a start date or back from a deadline. Check and change them before you create the project.</p></div>
+<div class="pair"><figure><img loading="lazy" width="1280" height="1768" src="images/template-dates-en.webp" alt="The template area when creating a project, set to Back from deadline, with calculated start and due dates for each subtask"><figcaption><b>Back from deadline</b>: pick the event date and the earlier dates are filled in</figcaption></figure><figure><img loading="lazy" width="1280" height="1692" src="images/template-edit-en.webp" alt="The Edit template screen, with the category, description, and each subtask’s title, order and days"><figcaption><b>Edit template</b>: change titles, order and days</figcaption></figure></div></div>
 </div></section>
 
 <section class="band" id="notes-en"><div class="in">
@@ -300,12 +308,13 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
       Build shelves.md
 Project Board To-do/
   Order shelf boards.md       <span>to-do</span>
+Project Board Templates/      <span>your templates</span>
 Project Board Settings/       <span>category colors</span>
 Project Board Exports/        <span>exported PDFs</span></pre></div>
 <dl class="more">
 <div><dt>Related notes</dt><dd>Link projects, subtasks and to-dos to other notes, up to 30 each. Rename a note in Obsidian and the link is updated.</dd></div>
 <div><dt>Milestones</dt><dd>Record key dates and see them in Gantt, Calendar and Overview.</dd></div>
-<div><dt>Project templates</dt><dd>Two are built in, for a conference paper and a journal article. Save one as a note to make your own version.</dd></div>
+<div><dt>Project templates</dt><dd>Two are built in, for a conference paper and a journal article. You can also <a href="#templates-en">create your own</a> and have dates calculated.</dd></div>
 <div><dt>List layout</dt><dd>When you have many projects, show one per row, on a phone or a computer.</dd></div>
 <div><dt>PDF reports</dt><dd>Export a project report or the current view. The file is made on your own device.</dd></div>
 <div><dt>Duplicate file protection</dt><dd>If syncing creates duplicate files, Khitshu marks them and stops changing the affected items. It never merges or deletes them for you.</dd></div>
@@ -358,6 +367,9 @@ Project Board Exports/        <span>exported PDFs</span></pre></div>
 <section class="band soft" id="changes-en"><div class="in">
 <div class="head"><h2>What’s new</h2><p>See <a href="https://github.com/emmetyu/khitshu/releases">Releases</a> for full notes and the files for each version.</p></div>
 <dl class="more">
+<div><dt>0.22.0</dt><dd>Create and edit templates on screen, without changing note properties.</dd></div>
+<div><dt>0.21.0</dt><dd>Set the days for each template item on screen. Released together with 0.22.0.</dd></div>
+<div><dt>0.20.0</dt><dd>Calculate dates from a start date or a deadline when you use a template. Released together with 0.22.0.</dd></div>
 <div><dt>0.19.0</dt><dd>Give categories their own colors, shown as badges in Cards, List, Board and the detail sheet.</dd></div>
 <div><dt>0.18.0</dt><dd>First public version. Reorder Board cards within a column.</dd></div>
 </dl>
@@ -371,7 +383,7 @@ Project Board Exports/        <span>exported PDFs</span></pre></div>
 </div></section>
 </main>
 
-<footer class="band"><div class="in"><p>起厝 Khitshu 0.19.0</p><p>License: <a href="#license-en">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>A third-party plugin, not affiliated with Obsidian</p></div></footer>
+<footer class="band"><div class="in"><p>起厝 Khitshu 0.22.0</p><p>License: <a href="#license-en">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>A third-party plugin, not affiliated with Obsidian</p></div></footer>
 </div>
 
 <script>

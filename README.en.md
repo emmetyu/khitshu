@@ -9,7 +9,8 @@
 ## What it does
 
 - Seven views: Cards, Board, Gantt, To-dos, Overview, Today and Calendar
-- Projects, one level of subtasks, milestones and project templates
+- Projects, one level of subtasks, and milestones
+- Project templates you can create and edit on screen, with dates calculated from a start date or a deadline
 - Related notes that follow along when you rename them in Obsidian
 - Drag cards on the Board to change their status or reorder them within a column
 - Category colors, so projects and subtasks in the same category share a color badge
@@ -59,6 +60,18 @@ On desktop you can also click the grid icon in the ribbon on the left. New vault
 
 If the command is missing, check that **起厝 Khitshu** is enabled under **Settings → Community plugins**.
 
+## Creating a project from a template
+
+When you create a project, choose one under **Project template** to fill in the category, description, subtasks and milestones. Two are built in: a conference paper and a journal article.
+
+- **New template**: start from a blank template or from a copy of the selected one.
+- **Edit template**: change the category, description, subtasks, milestones and days, and reorder items.
+- **Set days**: fill in only the day numbers. Day 1 is the project start date. Days are calendar days, and items left blank get no calculated date.
+
+If a template has days, choose **Forward from start date** or **Back from deadline**. You can change or clear the calculated dates before you save the project. The built-in templates have no days until you add them.
+
+Editing a template does not change projects you have already created. To rename or delete a template, use Obsidian's file explorer on the notes in `Project Board Templates/`.
+
 ## Where your data is stored
 
 Everything is a Markdown file in your vault and still opens if you disable or remove the plugin.
@@ -67,7 +80,7 @@ Everything is a Markdown file in your vault and still opens if you disable or re
 | --- | --- |
 | `Project Board Projects/` | Projects and subtasks |
 | `Project Board To-do/` | To-dos |
-| `Project Board Templates/` | Your own templates |
+| `Project Board Templates/` | Your own templates, created when you first save one |
 | `Project Board Settings/` | Category colors, created when you first choose one |
 | `Project Board Exports/` | Exported PDFs |
 
@@ -88,6 +101,9 @@ The folder names are fixed for now. Khitshu needs no account, makes no connectio
 - PDF pages are images, so their text cannot be selected or searched.
 - Appearance and reminder settings are stored per device and do not sync. Category colors are stored in a note and sync with your vault.
 - If you rename a category, choose its color again.
+- Calculated template dates include weekends and holidays.
+- If a new template has the same name as a built-in one, and you had already entered dates in that built-in template and then switched to another, those unsaved dates are not kept. Enter them again.
+- If another device adds an item with a duplicate name to a template before you edit it, an item you unchecked may be checked again. Look over the checkboxes before you create the project.
 
 ## License
 

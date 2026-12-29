@@ -1,3 +1,37 @@
+# V0.22.0 — 在畫面裡做範本，自動推算日期
+
+更新前請先備份整個 Vault。這一版包含沒有另外公開的 0.20.0 和 0.21.0。
+
+**0.22.0 在畫面裡新增和編輯範本**
+
+- 新增專案時，範本區有「新增範本」和「編輯範本」。可以改分類、說明、子任務、里程碑和天數，也能調整順序，不必再手動改筆記屬性。
+- 新範本可以從空白開始，或從目前選的範本複製。儲存後會自動選用。
+- 刪除的項目在儲存前可以復原。還沒儲存就離開時會先問你。
+- 修改範本不會影響已經建立的專案。範本改名或刪除，請在 Obsidian 的檔案清單處理。
+
+**0.21.0 在畫面裡設定範本天數**
+
+- 按「設定天數」，替每個子任務和里程碑填數字就好。內建範本也能用，儲存時會在 `Project Board Templates` 建立同名的範本筆記。
+
+**0.20.0 範本自動推算日期**
+
+- 範本有天數時，可以從開始日往後排，或從任一里程碑或子任務的截止日往回推。
+- 建立專案前可以先看日期，修改或清空都行。建立後各日期互不影響。
+- 天數按日曆天計算，包含週末和假日。內建範本沒有預設天數。
+- 修正分類顏色同步時，設定頁可能漏更新或選單停用的問題。
+
+**已知問題**
+
+- 新範本和內建範本同名時，如果你先前在那個內建範本填過日期、又切到別的範本，那些還沒儲存的日期不會保留，要重新填。
+- 編輯範本前，如果另一台裝置在同一份範本加了同名項目，原本取消勾選的項目可能會恢復勾選。
+
+**English:** This version also includes 0.20.0 and 0.21.0, which were not released here. Back up your whole vault before updating.
+
+- **0.22.0:** Create and edit templates on screen with New template and Edit template when you create a project. Change the category, description, subtasks, milestones, days and order. Existing projects are not affected. Rename or delete templates in Obsidian's file explorer.
+- **0.21.0:** Set days lets you enter day numbers for each subtask and milestone. For a built-in template, saving creates a template note with the same name in `Project Board Templates`.
+- **0.20.0:** Templates with days can calculate dates forward from a start date, or back from the deadline of any milestone or subtask. Check, change or clear the dates before you create the project. Days are calendar days, and the built-in templates have none by default. Also fixes cases where category color settings did not refresh or were disabled during sync.
+- **Known issues:** If a new template replaces a built-in one of the same name, unsaved dates you entered in that built-in template before switching to another are not kept. If another device adds an item with a duplicate name to a template before you edit it, an unchecked item may be checked again.
+
 # V0.19.0 — 分類顏色
 
 更新前請先備份整個 Vault。
