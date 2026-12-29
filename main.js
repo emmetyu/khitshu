@@ -436,7 +436,157 @@ const I18N = Object.freeze({
     errTodoFolderUpdated: "待辦資料夾已由其他操作更新，請重新整理。",
     errTodoOwnerNotFound: "找不到關聯專案。",
     errPdfCanvas: "此裝置無法建立 PDF 繪圖。",
-    templateCopyHelp: "# {name}\n\n這是起厝的專案範本，檔名就是範本名稱。修改上方屬性即可：\n\n- category：分類\n- description：專案說明\n- pb_template_tasks：子任務名稱，一項一個\n- pb_template_milestones：里程碑名稱，日期在新增專案時填\n\n複製這份筆記並改檔名，就是新的範本。修改範本不影響已建立的專案。\n",
+    daysList: "屬性必須是清單",
+    daysFormat: "請填「名稱 | 天數」或「名稱 | 開始天數-到期天數」",
+    daysMissing: "找不到完全相同的名稱",
+    daysDuplicate: "重複設定天數",
+    daysAmbiguous: "範本中有同名項目",
+    daysSingle: "里程碑只能填一個整數",
+    daysRange: "天數須為 1–3650，開始不可晚於到期",
+    daysMode: "排法",
+    daysForward: "從開始日往後排",
+    daysBackward: "從截止日往回推",
+    daysTarget: "截止項目",
+    daysStart: "開始日",
+    daysDue: "到期日",
+    daysDeadline: "截止日",
+    daysTask: "子任務",
+    daysMark: "里程碑",
+    daysOption: "{kind} · 第 {day} 天 · {name}",
+    daysHint: "請填{date}以推算日期。",
+    daysReset: "全部重新推算",
+    daysPast: "有 {n} 項早於今天，最早是 {date}。",
+    daysLate: "有 {n} 項晚於專案到期日，最早是 {date}。",
+    daysInvalid: "{name}：請填完整日期（0001–9999 年）或清空。",
+    daysOverflow: "{name}：推算日期超出範圍（0001–9999 年）。",
+    setTemplateDaysBtn: "設定天數",
+    templateIssuesFixHint: "可以按「設定天數」修正天數問題或移除多餘的行。",
+    daysIncompleteBeforeEdit: "{name}：日期尚未填完，請先填完或清空，再開啟設定天數。",
+    daysModalTitle: "設定範本天數：{name}",
+    daysModalIntro: "第 1 天是專案開始日，按日曆天計算（1–3650）；留空就不推算。",
+    daysModalBuiltinNote: "這是內建範本。儲存後會在「{path}」建立同名範本筆記，之後改用那份筆記；按取消不會建立檔案。",
+    daysModalLoading: "讀取範本筆記中…",
+    daysModalTasksHeading: "子任務",
+    daysModalMilestonesHeading: "里程碑",
+    daysFieldStart: "第幾天開始（選填）",
+    daysFieldDue: "第幾天到期",
+    daysFieldDay: "第幾天",
+    daysItemDuplicate: "範本中有同名項目，無法判斷天數屬於哪一個，因此停用。",
+    daysItemOriginal: "原本內容：{raw}（{reason}）",
+    daysItemClearBtn: "清除原設定",
+    daysItemUndoBtn: "復原",
+    daysItemClearedHint: "儲存後將清空為沒有天數。",
+    daysUnmatchedHeading: "對不到項目的設定行",
+    daysUnmatchedIntro: "以下內容對不到目前的子任務或里程碑；未按移除會原樣保留。",
+    daysUnmatchedRemoveBtn: "移除",
+    daysUnmatchedUndoBtn: "復原",
+    daysMissingAfterReloadHeading: "以下曾修改的項目在最新範本中已無法套用",
+    daysMissingAfterReloadNote: "{kind}「{name}」已不存在（原本輸入：{value}）。",
+    daysMissingDuplicateNote: "{kind}「{name}」在最新範本中有同名項目，無法套用（原本輸入：{value}）。",
+    daysReloadBtn: "重新讀取",
+    daysReloadedNotice: "已重新讀取最新範本內容；你修改過的項目已保留輸入。",
+    daysSaveBtn: "儲存天數",
+    daysSavedNotice: "已儲存範本天數：{path}",
+    daysCreatedNotice: "已建立範本筆記並儲存天數：{path}",
+    daysNoChangesNotice: "沒有修改天數，未寫入檔案。",
+    daysConfirmDiscardMsg: "尚有未儲存的修改，確定要放棄嗎？",
+    daysConfirmDiscardKeepBtn: "繼續編輯",
+    daysConfirmDiscardBtn: "放棄修改",
+    daysConfirmLostDatesMsg: "儲存後以下手動填寫的日期將因欄位不再存在而清除，確定要繼續嗎？\n{items}",
+    daysConfirmLostDatesBackBtn: "返回修改",
+    daysConfirmLostDatesSaveBtn: "確定儲存",
+    daysTargetFallbackNotice: "原本選的截止項目「{old}」已沒有天數，已改用預設的截止項目「{next}」。",
+    daysTargetFallbackWithDateNotice: "原本選的截止項目「{old}」已沒有天數，已改用預設的截止項目「{next}」，並沿用原截止日（{date}）。",
+    daysTargetFallbackKeptManualNotice: "原本選的截止項目「{old}」已沒有天數，已改用預設的截止項目「{next}」（原截止日 {date} 已保留於「{old}」）。",
+    daysTargetFallbackUseExistingNotice: "原本選的截止項目「{old}」已沒有天數，已改用預設的截止項目「{next}」，並沿用它原本的手動日期（{date}）。",
+    daysErrInt: "請填 1–3650 的整數。",
+    daysErrNeedDue: "填了「第幾天開始」時，也請填「第幾天到期」。",
+    daysErrOrder: "第幾天開始不可大於第幾天到期。",
+    errTemplateDaysNotFound: "找不到範本筆記，未寫入：{path}",
+    errTemplateDaysDeleted: "範本筆記已被刪除，未寫入：{path}",
+    errTemplateDaysMoved: "範本筆記已改名或搬移，未寫入：{path}",
+    errTemplateDaysReplaced: "範本筆記已被其他檔案取代，未寫入：{path}",
+    errTemplateDaysChanged: "範本筆記內容已在其他地方變更，未寫入：{path}",
+    errTemplateDaysUnreadable: "無法讀取範本筆記，未寫入：{path}",
+    errTemplateDaysInvalid: "範本筆記格式錯誤，未寫入：{path}",
+    errTemplateDaysNotTemplate: "檔案已不再是起厝範本筆記，未寫入：{path}",
+    errTemplateDaysNotList: "天數屬性不是清單，無法安全改寫，未寫入：{path}",
+    errTemplateDaysUnsafe: "無法在不影響註解或其他內容的情況下安全改寫 YAML，未寫入：{path}",
+    errTemplateDaysUnloaded: "外掛已停用，已取消寫入。",
+    errTemplateDaysSaveFailed: "無法儲存範本天數：{message}",
+    newTemplateBtn: "新增範本",
+    editTemplateBtn: "編輯範本",
+    tplIncompleteBeforeEdit: "{name}：日期尚未填完，請先填完或清空，再開啟範本畫面。",
+    tplModalNewTitle: "新增範本",
+    tplModalEditTitle: "編輯範本：{name}",
+    tplModalNewIntro: "設定範本名稱、分類、說明、子任務、里程碑與天數（第 1 天是專案開始日，1–3650，留空就不推算）。",
+    tplModalEditIntro: "修改分類、說明、子任務、里程碑與天數（第 1 天是專案開始日，1–3650，留空就不推算）。只改寫有變動的屬性。",
+    tplFieldName: "範本名稱（檔名）",
+    tplFieldNamePlaceholder: "輸入範本名稱",
+    tplFieldStartFrom: "起點",
+    tplStartBlank: "空白範本",
+    tplStartCurrent: "從目前範本複製：{name}",
+    tplStartSwitchConfirm: "切換起點會取代目前編輯中的分類、說明與項目（範本名稱會保留），確定要切換嗎？",
+    tplStartSwitchConfirmBtn: "確定切換",
+    tplStartSwitchCancelBtn: "保留目前內容",
+    tplNameBuiltinOverride: "與內建範本「{builtin}」同名。儲存後會建立「{path}」，並取代選單裡的內建範本。",
+    tplSourceLoadFailed: "無法讀取原範本「{path}」，已改用空白範本開始。",
+    tplFieldCategory: "分類",
+    tplFieldDesc: "說明（選填）",
+    tplTasksHeading: "子任務（{n} / 30）",
+    tplMilestonesHeading: "里程碑（{n} / 30）",
+    tplAddTaskBtn: "新增子任務",
+    tplAddMilestoneBtn: "新增里程碑",
+    tplLimitReached: "已達 30 個上限。",
+    tplItemNameLabel: "名稱",
+    tplItemNamePlaceholder: "輸入項目名稱",
+    tplItemUpBtn: "上移",
+    tplItemDownBtn: "下移",
+    tplItemDeleteBtn: "刪除",
+    tplItemUndoDeleteBtn: "復原",
+    tplItemDeletedLabel: "已標記刪除：{name}",
+    tplItemBlankLabel: "（未命名項目）",
+    tplSaveBtn: "儲存範本",
+    tplSavedNotice: "已儲存範本：{path}",
+    tplCreatedNotice: "已建立範本：{path}",
+    tplNoChangesNotice: "沒有修改範本，未寫入檔案。",
+    tplReloadedNotice: "已重新讀取最新範本內容；你的修改已保留。",
+    tplReloadHeading: "以下修改與最新範本無法自動對應或有衝突，請確認",
+    tplReloadCategoryConflict: "分類保留你的輸入「{mine}」（另一端改為「{other}」）。",
+    tplReloadDescConflict: "說明保留你的輸入（另一端已改為其他內容）。",
+    tplReloadMissingItem: "{kind}「{name}」在最新範本中已不存在，未套用你的修改（{detail}）。",
+    tplReloadDupItem: "{kind}「{name}」在最新範本中有同名項目，無法自動對應（{detail}）。",
+    tplReloadAddedLimit: "新增的{kind}「{name}」因最新範本已達 30 個上限，未能加入（{detail}）。",
+    tplReloadAddedExists: "新增的{kind}「{name}」與最新範本中已存在的項目同名，已保留你的輸入供確認。",
+    tplReloadPosition: "{kind}「{name}」無法確定原本的插入位置（第 {n} 位），請確認順序。",
+    tplDropDuplicateDays: "原本名為「{name}」的項目都已改名或刪除。儲存時會移除以下天數行：{lines}",
+    tplReloadReview: "已重新讀取，請確認下列變動。",
+    tplReloadOrderConflict: "{kind}順序在另一端也有變動，已保留你的調整。",
+    tplReloadRenamedDetail: "改名為「{name}」",
+    tplReloadDaysDetail: "天數：{value}",
+    tplReloadDeletedDetail: "已刪除",
+    tplTargetDeletedNotice: "原本選的截止項目「{old}」已移除，已改用預設的截止項目「{next}」。",
+    tplTargetDeletedWithDateNotice: "原本選的截止項目「{old}」已移除，已改用預設的截止項目「{next}」，並沿用原截止日（{date}）。",
+    tplTargetDeletedUseExistingNotice: "原本選的截止項目「{old}」已移除，已改用預設的截止項目「{next}」，並沿用它原本的手動日期（{date}）。",
+    tplErrNameBlank: "請輸入範本名稱。",
+    tplErrNameChars: "名稱不可包含檔名不能用的字元（如 / \\ : * ? \" < > | # ^ [ ] 或換行）。",
+    tplErrNameEdge: "名稱開頭或結尾不可有空白或句點。",
+    tplErrNameLength: "範本名稱最多 75 個字元。",
+    tplErrNameReserved: "這是系統保留檔名，請換一個名稱。",
+    tplErrCategoryBlank: "請輸入分類。",
+    tplErrCategoryFormat: "分類須為 1–60 字且不可換行。",
+    tplErrDescLength: "說明最多 1,000 字。",
+    tplErrNeedItem: "至少要有一個子任務或里程碑。",
+    tplErrItemLimit: "最多 30 個項目。",
+    tplErrItemNameBlank: "請輸入項目名稱。",
+    tplErrItemNameLength: "項目名稱須為 1–120 字且不可換行。",
+    tplErrItemDuplicate: "同一清單中已有同名項目，請換一個名稱。",
+    tplErrMatchUnmatched: "下方「對不到項目的設定行」已有同名設定「{raw}」。為避免默默套用舊天數，請先按「移除」再儲存。",
+    tplErrUndoDuplicate: "清單中已有同名項目「{name}」，請先改名或刪除再復原。",
+    tplErrUndoLimit: "已達 30 個上限，請先刪除其他項目再復原。",
+    errTemplatePropNotList: "項目清單屬性不是清單，無法安全改寫，未寫入：{path}",
+    errTemplateEditSaveFailed: "無法儲存範本：{message}",
+    templateCopyHelp: "# {name}\n\n這是起厝的專案範本，檔名就是範本名稱。修改上方屬性即可（也可以在新增專案時按「設定天數」）：\n\n- category：分類\n- description：專案說明\n- pb_template_tasks：子任務名稱，一項一個\n- pb_template_milestones：里程碑名稱，日期在新增專案時填\n- pb_template_task_days：名稱 | 開始日數-到期日數（如 1. 摘要 | 1-7）或只有到期日數（如 6. 簡報 | 60）\n- pb_template_milestone_days：名稱 | 天數（如 摘要截止 | 7）\n\n名稱要完全相同。開始日算第 1 天，按日曆天計算（1–3650），直線後留空就不推算。新增專案時可從開始日往後排，或指定一項截止日往回推。\n\n複製這份筆記並改檔名，就是新的範本。修改範本不影響已建立的專案。\n",
     defaultCategoryNew: "一般",
     modalTabBasic: "基本資料",
     modalTabTiming: "進度與時程",
@@ -1020,7 +1170,157 @@ const I18N = Object.freeze({
     errTodoFolderUpdated: "To-do folder was updated elsewhere. Please refresh.",
     errTodoOwnerNotFound: "Linked project not found.",
     errPdfCanvas: "This device cannot create a PDF canvas.",
-    templateCopyHelp: "# {name}\n\nThis is a Khitshu project template. The filename is the template name. Edit the properties above:\n\n- category: Category\n- description: Project description\n- pb_template_tasks: Subtask titles, one per item\n- pb_template_milestones: Milestone titles (fill in dates when creating a project)\n\nDuplicate and rename this note to create a new template. Editing a template does not affect existing projects.\n",
+    daysList: "Expected a list",
+    daysFormat: "Use title | day or title | start-end",
+    daysMissing: "No matching title",
+    daysDuplicate: "Repeated day setting",
+    daysAmbiguous: "Multiple items have this title",
+    daysSingle: "Milestones require a single integer",
+    daysRange: "Use days 1–3650 with start no later than due",
+    daysMode: "Scheduling",
+    daysForward: "Forward from start date",
+    daysBackward: "Back from deadline",
+    daysTarget: "Deadline item",
+    daysStart: "Start date",
+    daysDue: "Due date",
+    daysDeadline: "Deadline",
+    daysTask: "Subtask",
+    daysMark: "Milestone",
+    daysOption: "{kind} · Day {day} · {name}",
+    daysHint: "Enter a date in “{date}” to calculate dates.",
+    daysReset: "Recalculate all dates",
+    daysPast: "{n} item(s) before today. Earliest date: {date}.",
+    daysLate: "{n} item(s) after the project due date. Earliest date: {date}.",
+    daysInvalid: "{name}: Enter a complete date (years 0001–9999) or clear it.",
+    daysOverflow: "{name}: Calculated date outside years 0001–9999.",
+    setTemplateDaysBtn: "Set days",
+    templateIssuesFixHint: "Click “Set days” to fix day settings or remove unmatched lines.",
+    daysIncompleteBeforeEdit: "{name}: Date is incomplete. Finish or clear it before opening Set days.",
+    daysModalTitle: "Set template days: {name}",
+    daysModalIntro: "Day 1 is the project start date, counted in calendar days (1–3650). Leave blank to skip calculation.",
+    daysModalBuiltinNote: "This is a built-in template. Saving creates a template note at “{path}” and switches to it. Cancelling creates no file.",
+    daysModalLoading: "Loading template note…",
+    daysModalTasksHeading: "Subtasks",
+    daysModalMilestonesHeading: "Milestones",
+    daysFieldStart: "Start day (optional)",
+    daysFieldDue: "Due day",
+    daysFieldDay: "Day",
+    daysItemDuplicate: "Multiple items in this template share this title, so days cannot be assigned.",
+    daysItemOriginal: "Current line: {raw} ({reason})",
+    daysItemClearBtn: "Clear line",
+    daysItemUndoBtn: "Undo",
+    daysItemClearedHint: "Will be cleared to no day setting when saved.",
+    daysUnmatchedHeading: "Unmatched lines",
+    daysUnmatchedIntro: "These entries do not match any current subtask or milestone. Unless removed, they will be kept as-is.",
+    daysUnmatchedRemoveBtn: "Remove",
+    daysUnmatchedUndoBtn: "Undo",
+    daysMissingAfterReloadHeading: "Edited items that could not be applied to the latest template",
+    daysMissingAfterReloadNote: "{kind} “{name}” no longer exists (your input: {value}).",
+    daysMissingDuplicateNote: "{kind} “{name}” now has duplicate titles and cannot be applied (your input: {value}).",
+    daysReloadBtn: "Reload latest",
+    daysReloadedNotice: "Reloaded the latest template note. Your edited items were kept.",
+    daysSaveBtn: "Save days",
+    daysSavedNotice: "Saved template days: {path}",
+    daysCreatedNotice: "Created template note with days: {path}",
+    daysNoChangesNotice: "No day changes to save.",
+    daysConfirmDiscardMsg: "You have unsaved changes. Discard them?",
+    daysConfirmDiscardKeepBtn: "Keep editing",
+    daysConfirmDiscardBtn: "Discard changes",
+    daysConfirmLostDatesMsg: "Saving will remove the fields for these manually entered dates. Continue?\n{items}",
+    daysConfirmLostDatesBackBtn: "Back to editing",
+    daysConfirmLostDatesSaveBtn: "Save anyway",
+    daysTargetFallbackNotice: "The previous deadline item “{old}” no longer has days. Switched to the default deadline item “{next}”.",
+    daysTargetFallbackWithDateNotice: "The previous deadline item “{old}” no longer has days. Switched to the default deadline item “{next}” and kept the deadline ({date}).",
+    daysTargetFallbackKeptManualNotice: "The previous deadline item “{old}” no longer has days. Switched to the default deadline item “{next}” (the previous deadline {date} remains on “{old}”).",
+    daysTargetFallbackUseExistingNotice: "The previous deadline item “{old}” no longer has days. Switched to the default deadline item “{next}” using its existing manual date ({date}).",
+    daysErrInt: "Enter a whole number from 1 to 3650.",
+    daysErrNeedDue: "Enter a due day when a start day is set.",
+    daysErrOrder: "Start day cannot be greater than due day.",
+    errTemplateDaysNotFound: "Template note not found; nothing written: {path}",
+    errTemplateDaysDeleted: "Template note was deleted; nothing written: {path}",
+    errTemplateDaysMoved: "Template note was renamed or moved; nothing written: {path}",
+    errTemplateDaysReplaced: "Template note was replaced by another file; nothing written: {path}",
+    errTemplateDaysChanged: "Template note changed elsewhere; nothing written: {path}",
+    errTemplateDaysUnreadable: "Could not read template note; nothing written: {path}",
+    errTemplateDaysInvalid: "Template note has an invalid format; nothing written: {path}",
+    errTemplateDaysNotTemplate: "File is no longer a Khitshu template note; nothing written: {path}",
+    errTemplateDaysNotList: "Day property is not a list and cannot be rewritten safely; nothing written: {path}",
+    errTemplateDaysUnsafe: "Cannot safely rewrite YAML without affecting comments or other content; nothing written: {path}",
+    errTemplateDaysUnloaded: "Plugin was disabled; write cancelled.",
+    errTemplateDaysSaveFailed: "Could not save template days: {message}",
+    newTemplateBtn: "New template",
+    editTemplateBtn: "Edit template",
+    tplIncompleteBeforeEdit: "{name}: Date is incomplete. Finish or clear it before opening the template screen.",
+    tplModalNewTitle: "New template",
+    tplModalEditTitle: "Edit template: {name}",
+    tplModalNewIntro: "Set template name, category, description, subtasks, milestones, and days (day 1 is the project start date, 1–3650; leave blank to skip calculation).",
+    tplModalEditIntro: "Edit category, description, subtasks, milestones, and days (day 1 is the project start date, 1–3650; leave blank to skip calculation). Only changed properties are rewritten.",
+    tplFieldName: "Template name (filename)",
+    tplFieldNamePlaceholder: "Enter template name",
+    tplFieldStartFrom: "Start from",
+    tplStartBlank: "Blank template",
+    tplStartCurrent: "Copy from current template: {name}",
+    tplStartSwitchConfirm: "Switching the starting point will replace the category, description, and items you are editing (the template name stays). Continue?",
+    tplStartSwitchConfirmBtn: "Switch anyway",
+    tplStartSwitchCancelBtn: "Keep current edits",
+    tplNameBuiltinOverride: "Matches built-in template “{builtin}”. Saving creates “{path}” and replaces the built-in template in the menu.",
+    tplSourceLoadFailed: "Could not read source template “{path}”. Started with a blank template instead.",
+    tplFieldCategory: "Category",
+    tplFieldDesc: "Description (optional)",
+    tplTasksHeading: "Subtasks ({n} / 30)",
+    tplMilestonesHeading: "Milestones ({n} / 30)",
+    tplAddTaskBtn: "Add subtask",
+    tplAddMilestoneBtn: "Add milestone",
+    tplLimitReached: "Maximum of 30 items reached.",
+    tplItemNameLabel: "Title",
+    tplItemNamePlaceholder: "Enter item title",
+    tplItemUpBtn: "Move up",
+    tplItemDownBtn: "Move down",
+    tplItemDeleteBtn: "Delete",
+    tplItemUndoDeleteBtn: "Undo",
+    tplItemDeletedLabel: "Marked for deletion: {name}",
+    tplItemBlankLabel: "(Untitled item)",
+    tplSaveBtn: "Save template",
+    tplSavedNotice: "Saved template: {path}",
+    tplCreatedNotice: "Created template: {path}",
+    tplNoChangesNotice: "No template changes to save.",
+    tplReloadedNotice: "Reloaded the latest template note. Your edits were kept.",
+    tplReloadHeading: "These edits could not be matched automatically or conflicted with the latest template",
+    tplReloadCategoryConflict: "Kept your category “{mine}” (changed elsewhere to “{other}”).",
+    tplReloadDescConflict: "Kept your description (changed elsewhere to different text).",
+    tplReloadMissingItem: "{kind} “{name}” no longer exists in the latest template; your edit was not applied ({detail}).",
+    tplReloadDupItem: "{kind} “{name}” now has duplicate titles in the latest template and could not be matched ({detail}).",
+    tplReloadAddedLimit: "Added {kind} “{name}” could not be included because the latest template already has 30 items ({detail}).",
+    tplReloadAddedExists: "Added {kind} “{name}” matches an item added elsewhere; your row was kept for review.",
+    tplReloadPosition: "Could not confirm the original position ({n}) of {kind} “{name}”. Check the order before saving.",
+    tplDropDuplicateDays: "None of the original items still has the name “{name}”. Saving will remove these day entries: {lines}",
+    tplReloadReview: "Reloaded the template. Please review the changes below.",
+    tplReloadOrderConflict: "{kind} order also changed elsewhere; your order was kept.",
+    tplReloadRenamedDetail: "renamed to “{name}”",
+    tplReloadDaysDetail: "days: {value}",
+    tplReloadDeletedDetail: "deleted",
+    tplTargetDeletedNotice: "The previous deadline item “{old}” was removed. Switched to the default deadline item “{next}”.",
+    tplTargetDeletedWithDateNotice: "The previous deadline item “{old}” was removed. Switched to the default deadline item “{next}” and kept the deadline ({date}).",
+    tplTargetDeletedUseExistingNotice: "The previous deadline item “{old}” was removed. Switched to the default deadline item “{next}” using its existing manual date ({date}).",
+    tplErrNameBlank: "Please enter a template name.",
+    tplErrNameChars: "Name cannot contain characters disallowed in filenames (such as / \\ : * ? \" < > | # ^ [ ] or line breaks).",
+    tplErrNameEdge: "Name cannot start or end with a space or period.",
+    tplErrNameLength: "Template name can be at most 75 characters.",
+    tplErrNameReserved: "This is a reserved filename. Please choose another name.",
+    tplErrCategoryBlank: "Please enter a category.",
+    tplErrCategoryFormat: "Category must be 1–60 characters with no line breaks.",
+    tplErrDescLength: "Description can be at most 1,000 characters.",
+    tplErrNeedItem: "Add at least one subtask or milestone.",
+    tplErrItemLimit: "Maximum of 30 items.",
+    tplErrItemNameBlank: "Please enter an item title.",
+    tplErrItemNameLength: "Item title must be 1–120 characters with no line breaks.",
+    tplErrItemDuplicate: "Another item in this list already has this title.",
+    tplErrMatchUnmatched: "Unmatched line “{raw}” below has the same title. Click “Remove” on that line before saving so old days are not applied silently.",
+    tplErrUndoDuplicate: "An item named “{name}” already exists in this list. Rename or delete it before undoing.",
+    tplErrUndoLimit: "Maximum of 30 items reached. Delete another item before undoing.",
+    errTemplatePropNotList: "Item list property is not a list and cannot be rewritten safely; nothing written: {path}",
+    errTemplateEditSaveFailed: "Could not save template: {message}",
+    templateCopyHelp: "# {name}\n\nThis is a Khitshu project template. The filename is the template name. Edit the properties above (you can also click \"Set days\" when creating a project):\n\n- category: Category\n- description: Project description\n- pb_template_tasks: Subtask titles, one per item\n- pb_template_milestones: Milestone titles (fill in dates when creating a project)\n- pb_template_task_days: title | start-end (e.g. 1. Abstract | 1-7) or due day only (e.g. 6. Presentation | 60)\n- pb_template_milestone_days: title | day (e.g. Abstract due | 7)\n\nMatch titles exactly. The start date is day 1. Use calendar days 1–3650 or leave the day blank. Schedule forward from the start or back from one deadline when creating the project.\n\nDuplicate and rename this note to create a new template. Editing a template does not affect existing projects.\n",
     defaultCategoryNew: "General",
     modalTabBasic: "Basics",
     modalTabTiming: "Schedule",
@@ -1693,7 +1993,7 @@ async function renameWithLinks(app,file,target){
   if(file.path!==target||app.vault.getAbstractFileByPath(target)!==file)throw pbError("errRenamePartial",{path:file.path});
 }
 class ProjectStore {
-  constructor(app) { this.app = app;this.pendingWrites=new Set();this.writes=new WriteQueue();this.cache=new Map();this.cacheGen=new Map();this.clearGen=0;this.renameSeq=0;this.renameActive=false;this.savedRelatedSeq=new Map();this.savedRelatedRev=0; }
+  constructor(app) { this.app = app;this.pendingWrites=new Set();this.writes=new WriteQueue();this.cache=new Map();this.cacheGen=new Map();this.clearGen=0;this.renameSeq=0;this.renameActive=false;this.savedRelatedSeq=new Map();this.savedRelatedRev=0;this.unloaded=false;this.activeDaysModals=new Set(); }
   recordSavedRelated(kind,id,prevNotes,nextNotes,prevFolder="",nextFolder=""){
     if(!this.renameActive||!this.renameSeq)return;
     const seq=this.renameSeq,key=kind+":"+id,prevSet=new Set(prevNotes||[]),nextSet=new Set(nextNotes||[]);
@@ -2307,7 +2607,7 @@ class BoardSettingTab extends PluginSettingTab{
     const catErr=catSection.createEl("p",{cls:"pb-error pb-cat-settings-error",attr:{"aria-live":"assertive"}});
     const catList=catSection.createDiv({cls:"pb-cat-color-list"});
     const pendingCats=new Set();
-    let catSerial=0,currentColors=new Map(),catSig="",needsUnusedRefresh=false;
+    let catSerial=0,currentColors=new Map(),catSig="",refreshPending=false;
     const syncCatLook=()=>{
       catSection.setAttribute("data-pb-look",this.plugin.display.look);
       catSection.style?.setProperty("--pb-scale",String(this.plugin.display.font/100));
@@ -2360,7 +2660,7 @@ class BoardSettingTab extends PluginSettingTab{
                 if(leaf.view instanceof BoardView&&leaf.view.alive)leaf.view.reload();
               }
             }
-            if(unused&&!nextColor)needsUnusedRefresh=true;
+            if(unused&&!nextColor)refreshPending=true;
             else catSig=JSON.stringify([cur,allCats.map(c=>[c,currentColors.get(c)||"",usedSet.has(c)]),state.error?errText(state.error,cur):"",state.writeError?errText(state.writeError,cur):"",state.projectError?errText(state.projectError,cur):""]);
           }catch(e){
             if(!active())return;
@@ -2379,8 +2679,8 @@ class BoardSettingTab extends PluginSettingTab{
           }finally{
             pendingCats.delete(cat);
             if(active()&&sel.isConnected!==false&&!blocked)sel.disabled=false;
-            if(active()&&needsUnusedRefresh&&!pendingCats.size){
-              needsUnusedRefresh=false;
+            if(active()&&refreshPending&&!pendingCats.size){
+              refreshPending=false;
               loadCategoryColors(false);
             }
           }
@@ -2411,12 +2711,17 @@ class BoardSettingTab extends PluginSettingTab{
           if(this.plugin.categoryColorsStore?.load)state=await this.plugin.categoryColorsStore.load();
         }catch(e){state={exists:false,colors:new Map(),error:e,writeError:e,conflicts:[]};}
         if(!active()||serial!==catSerial)return;
+        if(pendingCats.size){refreshPending=true;return;}
         renderCatRows(usedSet,{...state,projectError},keepErr);
       })();
       this.categoryColorsReady=work;
       return work;
     };
-    this._refreshCategoryColors=()=>{if(active()&&!pendingCats.size)return loadCategoryColors(false);};
+    this._refreshCategoryColors=()=>{
+      if(!active())return;
+      if(pendingCats.size){refreshPending=true;return;}
+      return loadCategoryColors(false);
+    };
     const origSync=sync;
     const syncAll=()=>{origSync();syncCatLook();};
     syncAll();
@@ -2464,44 +2769,375 @@ function templateNames(raw,kind){
   if(names.length>30)throw pbError(isM?"errTemplateMilestonesLimit":"errTemplateTasksLimit");
   return names;
 }
+// Keep the title lists authoritative. Invalid entries never change a title
+// or disqualify the other names, even if the same key occurs a third time.
+function templateDays(raw,names,milestone,issues){
+  const days=new Map(),seen=new Set();
+  const key=milestone?"pb_template_milestone_days":"pb_template_task_days";
+  const report=(value,reason)=>issues.push({key,value:typeof value==="string"?value:JSON.stringify(value),reason});
+  if(raw===undefined)return days;
+  if(!Array.isArray(raw)){report(raw,"daysList");return days;}
+  for(const line of raw){
+    if(typeof line!=="string"){report(line,"daysFormat");continue;}
+    const bar=Math.max(line.lastIndexOf("|"),line.lastIndexOf("｜"));
+    const name=(bar<0?line:line.slice(0,bar)).trim();
+    const duplicate=seen.has(name);
+    seen.add(name);
+    if(duplicate)days.delete(name);
+    if(bar<0||!name||/[\r\n]/.test(line)){report(line,"daysFormat");continue;}
+    if(!names.includes(name)){report(line,"daysMissing");continue;}
+    if(names.indexOf(name)!==names.lastIndexOf(name)){report(line,"daysAmbiguous");continue;}
+    if(duplicate){report(line,"daysDuplicate");continue;}
+    const text=line.slice(bar+1).trim().replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296));
+    if(!text)continue;
+    const match=/^(\d+)(?:\s*[-－–~～]\s*(\d+))?$/.exec(text);
+    if(!match||milestone&&match[2]){report(line,milestone?"daysSingle":"daysFormat");continue;}
+    const start=match[2]?Number(match[1]):null,end=Number(match[2]||match[1]);
+    if(end<1||end>3650||start!==null&&(start<1||start>end)){report(line,"daysRange");continue;}
+    days.set(name,{start,end});
+  }
+  return days;
+}
 function readTemplate(path,fm){
   if(!fm||fm.pb_managed!==TEMPLATE_MARKER)return null;
   const category=fm.category??"一般",description=fm.description??"";
   if(typeof category!=="string"||!category.trim()||category.trim().length>60||/[\r\n]/.test(category.trim()))throw pbError("errTemplateCategoryFormat");
   if(typeof description!=="string"||description.trim().length>1000)throw pbError("errTemplateDescFormat");
+  const tasks=templateNames(fm.pb_template_tasks,"subtask"),milestones=templateNames(fm.pb_template_milestones,"milestone"),issues=[];
+  const taskDays=templateDays(fm.pb_template_task_days,tasks,false,issues);
+  const milestoneDays=templateDays(fm.pb_template_milestone_days,milestones,true,issues);
   return {name:path.split("/").pop().replace(/\.md$/i,""),path,category:category.trim(),description:description.trim(),
-    tasks:templateNames(fm.pb_template_tasks,"subtask"),milestones:templateNames(fm.pb_template_milestones,"milestone")};
+    tasks,milestones,taskDays,milestoneDays,issues};
+}
+function normalizeDayInput(raw){
+  return String(raw??"").trim().replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296));
+}
+function parseTemplateDayInt(s){
+  if(!/^\d+$/.test(s))return null;
+  const n=Number(s);
+  return Number.isSafeInteger(n)&&n>=1&&n<=3650?n:null;
+}
+function isValidTemplateDaysProp(raw){
+  return raw===undefined||raw===null||raw===""||Array.isArray(raw);
+}
+function formatTemplateDayLine(name,start,end){
+  if(end===null||end===undefined)return name+" | ";
+  return start!==null&&start!==undefined?name+" | "+start+"-"+end:name+" | "+end;
+}
+function inspectTemplateDaysList(raw,names,milestone){
+  const list=Array.isArray(raw)?raw:[];
+  const counts=new Map();
+  for(const name of names)counts.set(name,(counts.get(name)||0)+1);
+  const byName=new Map(),unmatched=[],seen=new Set();
+  for(let i=0;i<list.length;i++){
+    const entry=list[i];
+    if(typeof entry!=="string"){
+      unmatched.push({index:i,raw:entry,displayText:JSON.stringify(entry),reason:"daysFormat"});
+      continue;
+    }
+    const bar=Math.max(entry.lastIndexOf("|"),entry.lastIndexOf("｜"));
+    const name=(bar<0?entry:entry.slice(0,bar)).trim();
+    if(!name||!counts.has(name)){
+      const reason=bar<0||!name||/[\r\n]/.test(entry)?"daysFormat":"daysMissing";
+      unmatched.push({index:i,raw:entry,displayText:entry,reason});
+      continue;
+    }
+    const dupLine=seen.has(name);
+    seen.add(name);
+    let reason=null,days=null;
+    if(bar<0||/[\r\n]/.test(entry))reason="daysFormat";
+    else if(counts.get(name)>1)reason="daysAmbiguous";
+    else if(dupLine)reason="daysDuplicate";
+    else{
+      const text=entry.slice(bar+1).trim().replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296));
+      if(text){
+        const match=/^(\d+)(?:\s*[-－–~～]\s*(\d+))?$/.exec(text);
+        if(!match||milestone&&match[2])reason=milestone?"daysSingle":"daysFormat";
+        else{
+          const start=match[2]?Number(match[1]):null,end=Number(match[2]||match[1]);
+          if(end<1||end>3650||start!==null&&(start<1||start>end))reason="daysRange";
+          else days={start,end};
+        }
+      }
+    }
+    if(!byName.has(name))byName.set(name,[]);
+    byName.get(name).push({index:i,raw:entry,reason,days});
+  }
+  const items=names.map((name,index)=>{
+    const disabled=counts.get(name)>1;
+    const lines=byName.get(name)||[];
+    const dupLines=lines.length>1;
+    const validDays=!disabled&&!dupLines&&lines.length===1?lines[0].days:null;
+    const problemLines=!disabled?(dupLines?lines.map(l=>({raw:l.raw,reason:l.reason||"daysDuplicate"})):lines.filter(l=>l.reason).map(l=>({raw:l.raw,reason:l.reason}))):[];
+    return {name,index,disabled,lines,validDays,hasProblem:problemLines.length>0,problemLines};
+  });
+  return {list,items,unmatched};
+}
+function buildNextTemplateDaysList(rawList,items,itemEdits,removedIndices){
+  const indexToName=new Map();
+  for(const item of items){
+    if(item.disabled)continue;
+    for(const l of item.lines)indexToName.set(l.index,item.name);
+  }
+  const out=[],placed=new Set();
+  for(let i=0;i<rawList.length;i++){
+    if(removedIndices.has(i))continue;
+    const name=indexToName.get(i);
+    if(name!==undefined&&itemEdits.has(name)){
+      if(!placed.has(name)){out.push(itemEdits.get(name));placed.add(name);}
+      continue;
+    }
+    out.push(rawList[i]);
+  }
+  for(const item of items){
+    if(item.disabled)continue;
+    if(itemEdits.has(item.name)&&!placed.has(item.name)){
+      out.push(itemEdits.get(item.name));
+      placed.add(item.name);
+    }
+  }
+  return out;
+}
+const TEMPLATE_NAME_MAX=75;
+const TEMPLATE_NAME_BAD_CHARS=/[<>:"/\\|?*#^\[\]\u0000-\u001f\u007f]/;
+const TEMPLATE_NAME_RESERVED=/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i;
+function validateTemplateName(raw){
+  const text=String(raw??"");
+  if(!text.trim())return "tplErrNameBlank";
+  if(/[\r\n]/.test(text)||TEMPLATE_NAME_BAD_CHARS.test(text))return "tplErrNameChars";
+  if(/^[.\s]|[.\s]$/.test(text))return "tplErrNameEdge";
+  const nfc=text.normalize("NFC");
+  if(nfc.length>TEMPLATE_NAME_MAX||/[\uD800-\uDBFF]$/.test(nfc))return "tplErrNameLength";
+  if(TEMPLATE_NAME_RESERVED.test(nfc))return "tplErrNameReserved";
+  return null;
+}
+function matchingBuiltinTemplate(name,lang="zh"){
+  const k=String(name??"").normalize("NFC").toLowerCase();
+  if(!k)return null;
+  const l=lang==="en"?"en":"zh";
+  for(const def of TEMPLATES_DATA){
+    if([def.zh.name,def.en.name].some(a=>a.normalize("NFC").toLowerCase()===k))return def[l].name;
+  }
+  return null;
+}
+function renameRawDayLine(rawLine,newName){
+  if(typeof rawLine!=="string")return rawLine;
+  const bar=Math.max(rawLine.lastIndexOf("|"),rawLine.lastIndexOf("｜"));
+  if(bar<0)return newName;
+  const before=rawLine.slice(0,bar),trail=before.match(/[ \t]*$/)[0];
+  return newName+trail+rawLine.slice(bar);
+}
+function unmatchedDayLineName(rawLine){
+  if(typeof rawLine!=="string")return "";
+  const bar=Math.max(rawLine.lastIndexOf("|"),rawLine.lastIndexOf("｜"));
+  return (bar<0?rawLine:rawLine.slice(0,bar)).trim();
+}
+function templateNameEntries(raw){
+  const list=raw===undefined||raw===null?[]:Array.isArray(raw)?raw:[raw];
+  const out=[];
+  for(const item of list){
+    if(item===null||item==="")continue;
+    if(typeof item!=="string"&&typeof item!=="number")continue;
+    const name=String(item).trim();
+    if(!name)continue;
+    out.push({name,raw:item});
+  }
+  return out;
 }
 class TemplateStore{
   constructor(app,projects){this.app=app;this.projects=projects;}
+  findExistingPath(name){
+    const clean=String(name??"").normalize("NFC");
+    if(!clean)return null;
+    const target=TEMPLATE_FOLDER+"/"+clean+".md";
+    const direct=this.app.vault.getAbstractFileByPath(target);
+    if(direct)return direct.path;
+    const key=target.normalize("NFC").toLowerCase();
+    for(const f of this.app.vault.getAllLoadedFiles()){
+      if(f.path.normalize("NFC").toLowerCase()===key)return f.path;
+    }
+    return null;
+  }
   // A note with the same name (in either zh or en) replaces the built-in template. Unreadable notes are reported, never changed.
   async list(lang="zh"){
     const own=[],warnings=[],key=n=>n.normalize("NFC").toLowerCase();
     for(const f of this.app.vault.getMarkdownFiles()){
       const parts=f.path.split("/");if(parts.length!==2||parts[0]!==TEMPLATE_FOLDER)continue;
-      try{const tpl=readTemplate(f.path,parseFrontmatter(await this.app.vault.read(f)));if(tpl)own.push(tpl);}catch(_){warnings.push(f.path);}
+      try{
+        const path=f.path,raw=await this.app.vault.read(f),tpl=readTemplate(path,parseFrontmatter(raw));
+        if(tpl)own.push(tpl);
+      }catch(_){warnings.push(f.path);}
     }
     own.sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"));
     const names=new Set(own.map(tpl=>key(tpl.name)));
     return {templates:[...builtinTemplates(lang).filter(tpl=>!tpl.aliases.some(a=>names.has(key(a)))),...own],warnings};
   }
+  async readRaw(path){
+    const file=this.app.vault.getAbstractFileByPath(path);
+    if(!(file instanceof TFile))throw pbError("errTemplateDaysNotFound",{path});
+    let raw;
+    try{raw=await this.app.vault.read(file);}
+    catch(_){throw pbError("errTemplateDaysUnreadable",{path});}
+    let fm;
+    try{fm=parseFrontmatter(raw);}
+    catch(_){throw pbError("errTemplateDaysInvalid",{path});}
+    if(!fm||typeof fm!=="object"||Array.isArray(fm)||fm.pb_managed!==TEMPLATE_MARKER)throw pbError("errTemplateDaysNotTemplate",{path});
+    let tpl;
+    try{tpl=readTemplate(path,fm);}
+    catch(_){throw pbError("errTemplateDaysInvalid",{path});}
+    if(!tpl)throw pbError("errTemplateDaysNotTemplate",{path});
+    const nonListError=(!isValidTemplateDaysProp(fm.pb_template_task_days)||!isValidTemplateDaysProp(fm.pb_template_milestone_days))
+      ?pbError("errTemplateDaysNotList",{path}):null;
+    const nonListNamesError=(!isValidTemplateDaysProp(fm.pb_template_tasks)||!isValidTemplateDaysProp(fm.pb_template_milestones))
+      ?pbError("errTemplatePropNotList",{path}):null;
+    return {file,path,raw,fm,tpl,nonListError,nonListNamesError};
+  }
+  async saveDays(base,patch){
+    return this.projects.writes.run(async()=>{
+      if(this.projects.unloaded)throw pbError("errTemplateDaysUnloaded");
+      const path=base.path;
+      if(base.file.path!==path&&this.app.vault.getAbstractFileByPath(base.file.path)===base.file)throw pbError("errTemplateDaysMoved",{path});
+      const current=this.app.vault.getAbstractFileByPath(path);
+      if(!current)throw pbError("errTemplateDaysDeleted",{path});
+      if(!(current instanceof TFile)||current!==base.file)throw pbError("errTemplateDaysReplaced",{path});
+      let diskRaw;
+      try{diskRaw=await this.app.vault.read(current);}
+      catch(_){throw pbError("errTemplateDaysUnreadable",{path});}
+      if(this.projects.unloaded)throw pbError("errTemplateDaysUnloaded");
+      if(diskRaw!==base.raw)throw pbError("errTemplateDaysChanged",{path});
+      let diskFm;
+      try{diskFm=parseFrontmatter(diskRaw);}
+      catch(_){throw pbError("errTemplateDaysInvalid",{path});}
+      if(!diskFm||typeof diskFm!=="object"||Array.isArray(diskFm)||diskFm.pb_managed!==TEMPLATE_MARKER)throw pbError("errTemplateDaysNotTemplate",{path});
+      let diskTpl;
+      try{diskTpl=readTemplate(path,diskFm);}
+      catch(_){throw pbError("errTemplateDaysInvalid",{path});}
+      if(!diskTpl)throw pbError("errTemplateDaysNotTemplate",{path});
+      if(!isValidTemplateDaysProp(diskFm.pb_template_task_days)||!isValidTemplateDaysProp(diskFm.pb_template_milestone_days))throw pbError("errTemplateDaysNotList",{path});
+      let nextRaw;
+      try{nextRaw=replaceTemplateDaysFields(diskRaw,diskFm,patch);}
+      catch(_){throw pbError("errTemplateDaysUnsafe",{path});}
+      let savedTpl;
+      try{savedTpl=readTemplate(path,parseFrontmatter(nextRaw));}
+      catch(_){throw pbError("errTemplateDaysUnsafe",{path});}
+      if(!savedTpl)throw pbError("errTemplateDaysUnsafe",{path});
+      await this.app.vault.process(current,data=>{
+        if(this.projects.unloaded)throw pbError("errTemplateDaysUnloaded");
+        if(current.path!==path||this.app.vault.getAbstractFileByPath(path)!==current)throw pbError("errTemplateDaysMoved",{path});
+        if(data!==base.raw)throw pbError("errTemplateDaysChanged",{path});
+        return nextRaw;
+      });
+      return {path,tpl:savedTpl,raw:nextRaw};
+    });
+  }
+  async saveTemplate(base,patch){
+    return this.projects.writes.run(async()=>{
+      if(this.projects.unloaded)throw pbError("errTemplateDaysUnloaded");
+      const path=base.path;
+      if(base.file.path!==path&&this.app.vault.getAbstractFileByPath(base.file.path)===base.file)throw pbError("errTemplateDaysMoved",{path});
+      const current=this.app.vault.getAbstractFileByPath(path);
+      if(!current)throw pbError("errTemplateDaysDeleted",{path});
+      if(!(current instanceof TFile)||current!==base.file)throw pbError("errTemplateDaysReplaced",{path});
+      let diskRaw;
+      try{diskRaw=await this.app.vault.read(current);}
+      catch(_){throw pbError("errTemplateDaysUnreadable",{path});}
+      if(this.projects.unloaded)throw pbError("errTemplateDaysUnloaded");
+      if(diskRaw!==base.raw)throw pbError("errTemplateDaysChanged",{path});
+      let diskFm;
+      try{diskFm=parseFrontmatter(diskRaw);}
+      catch(_){throw pbError("errTemplateDaysInvalid",{path});}
+      if(!diskFm||typeof diskFm!=="object"||Array.isArray(diskFm)||diskFm.pb_managed!==TEMPLATE_MARKER)throw pbError("errTemplateDaysNotTemplate",{path});
+      let diskTpl;
+      try{diskTpl=readTemplate(path,diskFm);}
+      catch(_){throw pbError("errTemplateDaysInvalid",{path});}
+      if(!diskTpl)throw pbError("errTemplateDaysNotTemplate",{path});
+      if(!Object.keys(patch).length)return {path,tpl:diskTpl,raw:diskRaw};
+      for(const k of TEMPLATE_LIST_KEYS){
+        if(Object.prototype.hasOwnProperty.call(patch,k)&&!isValidTemplateDaysProp(diskFm[k])){
+          throw pbError(TEMPLATE_DAYS_KEYS.includes(k)?"errTemplateDaysNotList":"errTemplatePropNotList",{path});
+        }
+      }
+      let nextRaw;
+      try{nextRaw=replaceTemplateFields(diskRaw,diskFm,patch);}
+      catch(_){throw pbError("errTemplateDaysUnsafe",{path});}
+      let savedTpl;
+      try{savedTpl=readTemplate(path,parseFrontmatter(nextRaw));}
+      catch(_){throw pbError("errTemplateDaysUnsafe",{path});}
+      if(!savedTpl)throw pbError("errTemplateDaysUnsafe",{path});
+      await this.app.vault.process(current,data=>{
+        if(this.projects.unloaded)throw pbError("errTemplateDaysUnloaded");
+        if(current.path!==path||this.app.vault.getAbstractFileByPath(path)!==current)throw pbError("errTemplateDaysMoved",{path});
+        if(data!==base.raw)throw pbError("errTemplateDaysChanged",{path});
+        return nextRaw;
+      });
+      return {path,tpl:savedTpl,raw:nextRaw};
+    });
+  }
+  async createTemplate(tpl,taskDaysList,milestoneDaysList,lang="zh"){
+    return this.projects.writes.run(async()=>{
+      if(this.projects.unloaded)throw pbError("errTemplateDaysUnloaded");
+      const nameErr=validateTemplateName(tpl.name);
+      if(nameErr)throw pbError(nameErr);
+      const cleanName=String(tpl.name).normalize("NFC");
+      const path=TEMPLATE_FOLDER+"/"+cleanName+".md";
+      const existing=this.findExistingPath(cleanName);
+      if(existing)throw pbError("errTemplateExists",{path:existing});
+      await this.projects.ensureFolder(TEMPLATE_FOLDER);
+      if(this.projects.unloaded)throw pbError("errTemplateDaysUnloaded");
+      const existingAfter=this.findExistingPath(cleanName);
+      if(existingAfter)throw pbError("errTemplateExists",{path:existingAfter});
+      const fm={pb_managed:TEMPLATE_MARKER,category:tpl.category,description:tpl.description,pb_template_tasks:tpl.tasks,pb_template_milestones:tpl.milestones,
+        pb_template_task_days:taskDaysList,pb_template_milestone_days:milestoneDaysList};
+      const help=t(lang,"templateCopyHelp",{name:cleanName});
+      const content="---\n"+stringifyYaml(fm).trimEnd()+"\n---\n\n"+help;
+      const savedTpl=readTemplate(path,parseFrontmatter(content));
+      await this.app.vault.create(path,content);
+      return {path,tpl:savedTpl,raw:content};
+    });
+  }
+  async createWithDays(tpl,taskDaysList,milestoneDaysList,lang="zh"){
+    return this.projects.writes.run(async()=>{
+      if(this.projects.unloaded)throw pbError("errTemplateDaysUnloaded");
+      const base=TEMPLATE_FOLDER+"/"+safeName(tpl.name,lang),path=base+".md";
+      if(this.app.vault.getAbstractFileByPath(path)||this.projects.freeName(base,".md")!==path)throw pbError("errTemplateExists",{path});
+      await this.projects.ensureFolder(TEMPLATE_FOLDER);
+      if(this.projects.unloaded)throw pbError("errTemplateDaysUnloaded");
+      if(this.app.vault.getAbstractFileByPath(path)||this.projects.freeName(base,".md")!==path)throw pbError("errTemplateExists",{path});
+      const fm={pb_managed:TEMPLATE_MARKER,category:tpl.category,description:tpl.description,pb_template_tasks:tpl.tasks,pb_template_milestones:tpl.milestones,
+        pb_template_task_days:taskDaysList,pb_template_milestone_days:milestoneDaysList};
+      const help=t(lang,"templateCopyHelp",{name:tpl.name});
+      const content="---\n"+stringifyYaml(fm).trimEnd()+"\n---\n\n"+help;
+      const savedTpl=readTemplate(path,parseFrontmatter(content));
+      await this.app.vault.create(path,content);
+      return {path,tpl:savedTpl,raw:content};
+    });
+  }
   async saveCopy(tpl,lang="zh"){
     await this.projects.ensureFolder(TEMPLATE_FOLDER);
     const path=TEMPLATE_FOLDER+"/"+safeName(tpl.name,lang)+".md";
     if(this.projects.freeName(TEMPLATE_FOLDER+"/"+safeName(tpl.name,lang),".md")!==path)throw pbError("errTemplateExists",{path});
-    const fm={pb_managed:TEMPLATE_MARKER,category:tpl.category,description:tpl.description,pb_template_tasks:tpl.tasks,pb_template_milestones:tpl.milestones};
+    const fm={pb_managed:TEMPLATE_MARKER,category:tpl.category,description:tpl.description,pb_template_tasks:tpl.tasks,pb_template_milestones:tpl.milestones,
+      pb_template_task_days:tpl.tasks.map(name=>name+" | "),pb_template_milestone_days:tpl.milestones.map(name=>name+" | ")};
     const help=t(lang,"templateCopyHelp",{name:tpl.name});
     await this.app.vault.create(path,"---\n"+stringifyYaml(fm).trimEnd()+"\n---\n\n"+help);
     return path;
   }
   // The project comes first; if a subtask fails, everything already created stays and the count is reported.
   async createProject(data,tasks,lang="zh"){
-    const names=templateNames(tasks,"subtask"),values=normalize(data);
+    const values=normalize(data);
+    const rows=Array.isArray(tasks)?tasks:[tasks];
+    const names=templateNames(rows.map(row=>row?.title??row),"subtask");
+    const drafts=rows.map(row=>{
+      const [title]=templateNames(row?.title??row,"subtask");
+      if(!title)return null;
+      return normalize({title,category:values.category,status:"planned",progress:0,description:"",
+        pb_start_date:row?.pb_start_date,pb_due_date:row?.pb_due_date});
+    }).filter(Boolean);
     if(names.length&&values.status==="done")throw pbError("errTemplateDoneWithTasks");
     const project=await this.projects.create(values,null,lang);
     let count=0;
     try{
-      for(const title of names){await this.projects.create({title,category:values.category,status:"planned",progress:0,description:""},project,lang);count++;}
+      for(const draft of drafts){await this.projects.create(draft,project,lang);count++;}
     }catch(e){return {project,count,total:names.length,error:e};}
     return {project,count,total:names.length,error:null};
   }
@@ -2638,9 +3274,1772 @@ function relatedNotePicker(root,app,lang,initial=[]){
     related.addEventListener("input",searchNotes);updateLinks();searchNotes();
   return {get:()=>{const before=selected.join("\0"),paths=followAdded();if(before!==paths.join("\0")){updateLinks();searchNotes();}return paths;},set:paths=>{followAdded();selected=paths.slice();for(const key of added.keys())if(!selected.includes(key))added.delete(key);updateLinks();searchNotes();}};
 }
+// Date inputs cannot represent ISO year zero or expanded years. Keep overflow
+// distinct from an intentional blank, including when a task is unchecked.
+function templateDate(anchor,sourceDay,day){
+  const index=dayIndex(anchor)+day-sourceDay;
+  return index<dayIndex("0001-01-01")||index>dayIndex("9999-12-31")?null:dayText(index);
+}
+function watchDate(el,handler){
+  el.addEventListener("input",handler);
+  el.addEventListener("change",handler);
+}
+function incompleteDate(el){
+  return el.validity?.badInput||!!el.value&&(!validDate(el.value)||el.value<"0001-01-01");
+}
+function templateSchedule(root,tpl,tasks,marks,start,due,lang,rememberStart,prevState=null){
+  const label=key=>t(lang,key);
+  const mode=field(root,label("daysMode"),"select");
+  addOption(mode,"forward",label("daysForward"));
+  addOption(mode,"backward",label("daysBackward"));
+  mode.value="forward";
+  const choices=root.createDiv();
+  const target=field(choices,label("daysTarget"),"select");
+  const anchor=field(root,label("daysStart"),"input",{type:"date"});
+  const reset=root.createEl("button",{text:label("daysReset"),attr:{type:"button"}});
+  const hint=root.createEl("p",{cls:"pb-muted",attr:{"aria-live":"polite"}});
+  const timing=label("modalTabTiming");
+  const first={el:start,day:1,name:timing+" · "+label("daysStart")};
+  const fields=[first],options=[];
+  const byEl=new Map([[start,first]]);
+  function bind(el,day,row,kind){
+    const item={el,day,row,name:label(row.box?"daysTask":"daysMark")+" · "+row.name+" · "+label(kind)};
+    fields.push(item);byEl.set(el,item);
+    watchDate(el,()=>edit(item));
+    return item;
+  }
+  // Milestones come first so equal offsets default to the milestone.
+  for(const row of marks){
+    const days=tpl.milestoneDays.get(row.name);
+    if(days)options.push(bind(row.date,days.end,row,"daysDeadline"));
+    else watchDate(row.date,refresh);
+  }
+  for(const row of tasks){
+    if(!row.due)continue;
+    const days=tpl.taskDays.get(row.name);
+    bind(row.start,days.start,row,"daysStart");
+    options.push(bind(row.due,days.end,row,"daysDue"));
+    row.box.addEventListener("change",refresh);
+  }
+  let latest=0;
+  options.forEach(({row,day},i)=>{
+    if(day>options[latest].day)latest=i;
+    addOption(target,String(i),t(lang,"daysOption",{kind:label(row.box?"daysTask":"daysMark"),day,name:row.name}));
+  });
+  target.value=String(latest);
+  let source=first;
+  const included=item=>!item.row?.box||item.row.box.checked;
+  function refresh(){
+    const lines=[],today=localToday(),past=new Map(),late=new Map();
+    if(!anchor.value)lines.push(t(lang,"daysHint",{date:label(source===first?"daysStart":"daysDeadline")}));
+    const record=(map,key,value)=>{if(!map.has(key)||map.get(key)>value)map.set(key,value);};
+    for(const item of fields){
+      if(!included(item))continue;
+      if(item.overflow)lines.push(t(lang,"daysOverflow",{name:item.name}));
+      const value=item.el.value;
+      if(value&&!item.manual&&value<today)record(past,item.row||first,value);
+    }
+    for(const row of [...tasks,...marks]){
+      if(row.box&&!row.box.checked)continue;
+      for(const value of [row.start?.value,row.due?.value,row.date?.value]){
+        if(due.value&&value>due.value)record(late,row,value);
+      }
+    }
+    for(const [map,key] of [[past,"daysPast"],[late,"daysLate"]]){
+      if(map.size)lines.push(t(lang,key,{n:map.size,date:[...map.values()].sort()[0]}));
+    }
+    hint.textContent=lines.join("\n");
+    reset.disabled=!anchor.value||incompleteDate(anchor);
+  }
+  function calculate(all=false){
+    if(incompleteDate(anchor)){refresh();return;}
+    for(const item of fields){
+      if(item===source||item.manual&&!all)continue;
+      const value=anchor.value&&item.day?templateDate(anchor.value,source.day,item.day):"";
+      item.overflow=value===null;
+      item.manual=false;
+      item.el.value=value||"";
+    }
+    refresh();
+  }
+  function edit(item){
+    item.overflow=false;
+    item.manual=item!==source||!!incompleteDate(item.el);
+    if(item!==source||incompleteDate(item.el)){refresh();return;}
+    anchor.value=item.el.value;
+    calculate();
+  }
+  function switchSource(){
+    // A half-entered native date has no serializable value. Do not replace
+    // it with the next reference date and silently turn it into a blank.
+    if(incompleteDate(anchor)){
+      mode.value=source===first?"forward":"backward";
+      if(source!==first)target.value=String(options.indexOf(source));
+      hint.textContent=t(lang,"daysInvalid",{name:label(source===first?"daysStart":"daysDeadline")});
+      return;
+    }
+    const forward=mode.value==="forward";
+    choices.hidden=forward;
+    source=forward?first:options[Number(target.value)];
+    setFieldLabel(anchor,label(forward?"daysStart":"daysDeadline"));
+    anchor.value=source.el.value;
+    if(source.manual&&anchor.value)calculate();
+    else refresh();
+  }
+  mode.addEventListener("change",switchSource);
+  target.addEventListener("change",switchSource);
+  watchDate(anchor,()=>{
+    if(incompleteDate(anchor)){refresh();return;}
+    source.el.value=anchor.value;
+    if(source===first)rememberStart();
+    source.manual=source.overflow=false;
+    calculate();
+  });
+  reset.addEventListener("click",()=>{
+    if(reset.disabled)return;
+    source.manual=false;
+    calculate(true);
+  });
+  function validate(){
+    const check=(el,name)=>{if(incompleteDate(el))throw pbError("daysInvalid",{name});};
+    check(anchor,source.name);
+    check(due,timing+" · "+label("daysDue"));
+    for(const item of fields){
+      if(!included(item))continue;
+      if(item.overflow)throw pbError("daysOverflow",{name:item.name});
+      check(item.el,item.name);
+    }
+    for(const row of tasks){
+      if(row.box.checked&&row.start?.value&&row.due.value&&row.start.value>row.due.value)
+        throw Error(label("daysTask")+" · "+row.name+" — "+label("errDateOrder"));
+    }
+    if(start.value&&due.value&&start.value>due.value)throw Error(timing+" — "+label("errDateOrder"));
+  }
+  function incompleteField(){
+    if(incompleteDate(anchor))return {el:anchor,name:source.name};
+    if(incompleteDate(due))return {el:due,name:timing+" · "+label("daysDue")};
+    for(const item of fields)if(incompleteDate(item.el))return {el:item.el,name:item.name};
+    for(const row of marks)if(incompleteDate(row.date))return {el:row.date,name:label("daysMark")+" · "+row.name};
+    return null;
+  }
+  function snapshot(){
+    const taskDates=new Map(),markDates=new Map();
+    for(const row of tasks){
+      if(!row.due)continue;
+      const sItem=byEl.get(row.start),dItem=byEl.get(row.due);
+      taskDates.set(row.name,{start:{value:row.start.value,manual:!!sItem?.manual},due:{value:row.due.value,manual:!!dItem?.manual}});
+    }
+    for(const row of marks){
+      const item=byEl.get(row.date);
+      const entry=item?{value:row.date.value,manual:!!item.manual}:{value:row.date.value,manual:!!row.date.value};
+      if(!markDates.has(row.name))markDates.set(row.name,[]);
+      markDates.get(row.name).push(entry);
+    }
+    const sourceInfo=source===first?{kind:"start"}:{kind:source.row.box?"task":"milestone",name:source.row.name};
+    return {mode:source===first?"forward":"backward",anchorValue:anchor.value,sourceInfo,startManual:!!first.manual,startValue:start.value,taskDates,markDates};
+  }
+  let targetFallback=null;
+  if(prevState){
+    for(const row of tasks){
+      if(!row.due)continue;
+      const old=prevState.taskDates.get(row.name);
+      if(old?.start.manual){row.start.value=old.start.value;byEl.get(row.start).manual=true;}
+      if(old?.due.manual){row.due.value=old.due.value;byEl.get(row.due).manual=true;}
+    }
+    const markQueues=new Map();
+    for(const [k,arr] of prevState.markDates.entries())markQueues.set(k,[...arr]);
+    for(const row of marks){
+      const q=markQueues.get(row.name),old=q&&q.length?q.shift():null;
+      if(old?.manual){
+        row.date.value=old.value;
+        const item=byEl.get(row.date);
+        if(item)item.manual=true;
+      }
+    }
+    if(prevState.mode==="backward"){
+      if(prevState.startManual){start.value=prevState.startValue;first.manual=true;}
+      else first.manual=false;
+      const idx=prevState.sourceInfo.deleted?-1:options.findIndex(o=>(o.row.box?"task":"milestone")===prevState.sourceInfo.kind&&o.row.name===prevState.sourceInfo.name);
+      mode.value="backward";choices.hidden=false;setFieldLabel(anchor,label("daysDeadline"));
+      if(idx>=0){
+        target.value=String(idx);source=options[idx];
+        source.manual=source.overflow=false;
+        source.el.value=prevState.anchorValue;anchor.value=prevState.anchorValue;
+        calculate();
+      }else{
+        target.value=String(latest);source=options[latest];
+        const oldName=prevState.sourceInfo.name,nextName=source.row.name,prevAnchor=prevState.anchorValue,wasDeleted=!!prevState.sourceInfo.deleted;
+        const hasManualTarget=!!(source.manual&&source.el.value);
+        if(hasManualTarget){
+          anchor.value=source.el.value;source.manual=source.overflow=false;
+          let keptOld=false;
+          if(!wasDeleted&&prevAnchor&&prevState.sourceInfo.kind==="milestone"){
+            const oldRow=marks.find(m=>m.name===oldName);
+            if(oldRow){oldRow.date.value=prevAnchor;keptOld=true;}
+          }
+          calculate();
+          targetFallback=keptOld
+            ?t(lang,"daysTargetFallbackKeptManualNotice",{old:oldName,next:nextName,date:prevAnchor})
+            :t(lang,wasDeleted?"tplTargetDeletedUseExistingNotice":"daysTargetFallbackUseExistingNotice",{old:oldName,next:nextName,date:anchor.value});
+        }else{
+          source.manual=source.overflow=false;
+          source.el.value=prevAnchor;anchor.value=prevAnchor;
+          calculate();
+          targetFallback=prevAnchor
+            ?t(lang,wasDeleted?"tplTargetDeletedWithDateNotice":"daysTargetFallbackWithDateNotice",{old:oldName,next:nextName,date:prevAnchor})
+            :t(lang,wasDeleted?"tplTargetDeletedNotice":"daysTargetFallbackNotice",{old:oldName,next:nextName});
+        }
+      }
+    }else{
+      mode.value="forward";choices.hidden=true;source=first;
+      setFieldLabel(anchor,label("daysStart"));
+      start.value=prevState.startValue;anchor.value=prevState.anchorValue;
+      first.manual=first.overflow=false;
+      calculate();
+    }
+  }else{
+    switchSource();
+    if(anchor.value)calculate();
+  }
+  function resume(savedStart,editedElsewhere){
+    // A newer project start drives a forward plan but only overrides day 1
+    // in a backward plan. Otherwise keep the existing preview intact.
+    const useSharedStart=source===first&&start.value&&start.value!==savedStart;
+    if(editedElsewhere||useSharedStart)edit(first);
+    else{start.value=savedStart;refresh();}
+  }
+  return {resume,refresh,validate,editStart:()=>edit(first),snapshot,incompleteField,targetFallback};
+}
+
+const TEMPLATE_DAYS_CONFLICT_KEYS=new Set(["errTemplateDaysChanged","errTemplateDaysDeleted","errTemplateDaysMoved","errTemplateDaysReplaced","errTemplateDaysNotFound","errTemplateDaysNotTemplate","errTemplateDaysInvalid","errTemplateDaysNotList","errTemplatePropNotList","errTemplateExists"]);
+
+class TemplateDaysModal extends Modal {
+  constructor(app,store,templates,tpl,lang,{onSaved,onClosed,getLostManualDates}={}){
+    super(app);
+    this.displayApp=app;this.store=store;this.templates=templates;this.initialTpl=tpl;this.lang=lang;
+    this.onSaved=onSaved;this.onClosed=onClosed;this.getLostManualDates=getLostManualDates;
+    this.busy=false;this.closed=false;this.base=null;this.builtin=!tpl.path;this.nonListBlocked=false;
+    this.taskRows=[];this.milestoneRows=[];this.unmatchedRows=[];this.confirmMode=null;this._confirmJustOpened=false;this._confirmTimer=null;this.ready=null;
+  }
+  alive(){return !this.closed&&!this.store?.unloaded;}
+  isRowModified(row){
+    if(row.disabled)return false;
+    const end=normalizeDayInput(row.endEl.value);
+    const start=row.startEl?normalizeDayInput(row.startEl.value):"";
+    if(start!==row.initial.start||end!==row.initial.end)return true;
+    return !!(row.hasProblem&&row.clearProblem);
+  }
+  hasChanges(){
+    for(const r of this.taskRows)if(this.isRowModified(r))return true;
+    for(const r of this.milestoneRows)if(this.isRowModified(r))return true;
+    for(const u of this.unmatchedRows)if(u.removed)return true;
+    return false;
+  }
+  close(force=false){
+    const forced=force===true;
+    if(!forced&&!this.closed&&this.busy)return;
+    if(!forced&&!this.closed&&this.hasChanges()){
+      this.showDiscardConfirm();
+      return;
+    }
+    super.close();
+  }
+  clearConfirmGuard(){
+    this._confirmJustOpened=false;
+    if(this._confirmTimer){clearTimeout(this._confirmTimer);this._confirmTimer=null;}
+  }
+  hideConfirm(){
+    this.confirmMode=null;this.clearConfirmGuard();
+    if(this.confirmPanel){this.confirmPanel.hidden=true;this.confirmPanel.empty();}
+  }
+  showDiscardConfirm(){
+    if(this.closed||this.confirmMode==="discard")return;
+    this.confirmMode="discard";
+    this.clearConfirmGuard();
+    this._confirmJustOpened=true;
+    this._confirmTimer=setTimeout(()=>{this._confirmTimer=null;this._confirmJustOpened=false;},0);
+    this.confirmPanel.empty();
+    this.confirmPanel.hidden=false;
+    this.confirmPanel.createEl("p",{text:t(this.lang,"daysConfirmDiscardMsg")});
+    const btns=this.confirmPanel.createDiv({cls:"pb-days-confirm-actions"});
+    const keep=btns.createEl("button",{text:t(this.lang,"daysConfirmDiscardKeepBtn"),attr:{type:"button"}});
+    const discard=btns.createEl("button",{text:t(this.lang,"daysConfirmDiscardBtn"),cls:"mod-warning",attr:{type:"button"}});
+    keep.addEventListener("click",()=>{this.hideConfirm();this.cancelBtn?.focus?.();});
+    discard.addEventListener("click",()=>{this.hideConfirm();this.close(true);});
+    keep.focus?.();
+    this.confirmPanel.scrollIntoView?.({block:"nearest"});
+  }
+  showLostDatesConfirm(lost){
+    if(this.closed)return;
+    this.confirmMode="lostDates";
+    this.confirmPanel.empty();
+    this.confirmPanel.hidden=false;
+    this.confirmPanel.createEl("p",{cls:"pb-days-confirm-text",text:t(this.lang,"daysConfirmLostDatesMsg",{items:lost.map(x=>"• "+x).join("\n")})});
+    const btns=this.confirmPanel.createDiv({cls:"pb-days-confirm-actions"});
+    const back=btns.createEl("button",{text:t(this.lang,"daysConfirmLostDatesBackBtn"),attr:{type:"button"}});
+    const go=btns.createEl("button",{text:t(this.lang,"daysConfirmLostDatesSaveBtn"),cls:"mod-cta",attr:{type:"button"}});
+    back.addEventListener("click",()=>{this.hideConfirm();this.saveBtn?.focus?.();});
+    go.addEventListener("click",()=>{this.hideConfirm();return this.save(true);});
+    back.focus?.();
+    this.confirmPanel.scrollIntoView?.({block:"nearest"});
+  }
+  renderItems(tpl,fm){
+    const lang=this.lang;
+    this.bodyEl.empty();
+    this.taskRows=[];this.milestoneRows=[];this.unmatchedRows=[];
+    const taskInfo=inspectTemplateDaysList(fm.pb_template_task_days,tpl.tasks,false);
+    const markInfo=inspectTemplateDaysList(fm.pb_template_milestone_days,tpl.milestones,true);
+    this.taskInfo=taskInfo;this.markInfo=markInfo;
+    const renderGroup=(headingKey,items,milestone,bucket)=>{
+      if(!items.length)return;
+      const section=this.bodyEl.createDiv({cls:"pb-days-section"});
+      section.createEl("h3",{text:t(lang,headingKey)});
+      for(const item of items){
+        const rowEl=section.createDiv({cls:"pb-days-row"+(item.disabled?" pb-days-row-disabled":"")});
+        rowEl.createEl("div",{cls:"pb-days-item-title",text:item.name});
+        const initial={
+          start:item.validDays&&item.validDays.start!==null?String(item.validDays.start):"",
+          end:item.validDays?String(item.validDays.end):""
+        };
+        const row={name:item.name,milestone,disabled:item.disabled,hasProblem:item.hasProblem,clearProblem:false,initial,startEl:null,endEl:null,errEl:null,clearBtn:null,clearedHint:null};
+        if(item.disabled){
+          rowEl.createEl("p",{cls:"pb-muted pb-days-item-note",text:t(lang,"daysItemDuplicate")});
+          for(const line of item.lines){
+            rowEl.createEl("p",{cls:"pb-muted pb-days-problem-line",text:t(lang,"daysItemOriginal",{raw:line.raw,reason:t(lang,"daysAmbiguous")})});
+          }
+        }
+        const inputs=rowEl.createDiv({cls:"pb-days-inputs"});
+        const onInput=()=>{
+          if(row.errEl){row.errEl.textContent="";row.errEl.hidden=true;}
+          if(row.clearProblem&&((row.startEl&&normalizeDayInput(row.startEl.value))||normalizeDayInput(row.endEl.value))){
+            row.clearProblem=false;
+            if(row.clearBtn)row.clearBtn.textContent=t(lang,"daysItemClearBtn");
+            if(row.clearedHint)row.clearedHint.hidden=true;
+          }
+          if(this.confirmMode)this.hideConfirm();
+        };
+        if(!milestone){
+          row.startEl=field(inputs,t(lang,"daysFieldStart"),"input",{type:"text",inputmode:"numeric",autocomplete:"off",spellcheck:"false","aria-label":item.name+" · "+t(lang,"daysFieldStart")});
+          row.startEl.value=initial.start;
+          row.startEl.disabled=item.disabled;
+          row.startEl.addEventListener("input",onInput);
+          row.endEl=field(inputs,t(lang,"daysFieldDue"),"input",{type:"text",inputmode:"numeric",autocomplete:"off",spellcheck:"false","aria-label":item.name+" · "+t(lang,"daysFieldDue")});
+          row.endEl.value=initial.end;
+          row.endEl.disabled=item.disabled;
+          row.endEl.addEventListener("input",onInput);
+        }else{
+          row.endEl=field(inputs,t(lang,"daysFieldDay"),"input",{type:"text",inputmode:"numeric",autocomplete:"off",spellcheck:"false","aria-label":item.name+" · "+t(lang,"daysFieldDay")});
+          row.endEl.value=initial.end;
+          row.endEl.disabled=item.disabled;
+          row.endEl.addEventListener("input",onInput);
+        }
+        if(item.hasProblem){
+          const prob=rowEl.createDiv({cls:"pb-days-problem"});
+          for(const pl of item.problemLines){
+            prob.createEl("p",{cls:"pb-error pb-days-problem-line",text:t(lang,"daysItemOriginal",{raw:pl.raw,reason:t(lang,pl.reason)})});
+          }
+          const hintEl=prob.createEl("p",{cls:"pb-muted pb-days-cleared-hint",text:t(lang,"daysItemClearedHint")});
+          hintEl.hidden=true;
+          const clearBtn=prob.createEl("button",{cls:"pb-days-clear-btn",text:t(lang,"daysItemClearBtn"),attr:{type:"button"}});
+          row.clearBtn=clearBtn;row.clearedHint=hintEl;
+          clearBtn.addEventListener("click",()=>{
+            row.clearProblem=!row.clearProblem;
+            clearBtn.textContent=t(lang,row.clearProblem?"daysItemUndoBtn":"daysItemClearBtn");
+            hintEl.hidden=!row.clearProblem;
+            if(this.confirmMode)this.hideConfirm();
+          });
+        }
+        const errEl=rowEl.createEl("p",{cls:"pb-error pb-days-item-error",attr:{role:"alert"}});
+        errEl.hidden=true;
+        row.errEl=errEl;
+        bucket.push(row);
+      }
+    };
+    renderGroup("daysModalTasksHeading",taskInfo.items,false,this.taskRows);
+    renderGroup("daysModalMilestonesHeading",markInfo.items,true,this.milestoneRows);
+    const allUnmatched=[
+      ...taskInfo.unmatched.map(u=>({...u,prop:"pb_template_task_days"})),
+      ...markInfo.unmatched.map(u=>({...u,prop:"pb_template_milestone_days"}))
+    ];
+    if(allUnmatched.length){
+      const sec=this.bodyEl.createDiv({cls:"pb-days-section pb-days-unmatched"});
+      sec.createEl("h3",{text:t(lang,"daysUnmatchedHeading")});
+      sec.createEl("p",{cls:"pb-muted",text:t(lang,"daysUnmatchedIntro")});
+      for(const u of allUnmatched){
+        const rowEl=sec.createDiv({cls:"pb-days-unmatched-row"});
+        const textEl=rowEl.createEl("span",{cls:"pb-days-unmatched-text",text:u.prop+" · "+u.displayText});
+        const btn=rowEl.createEl("button",{cls:"pb-days-remove-btn",text:t(lang,"daysUnmatchedRemoveBtn"),attr:{type:"button"}});
+        const rec={...u,removed:false,rowEl,textEl,btn};
+        btn.addEventListener("click",()=>{
+          rec.removed=!rec.removed;
+          btn.textContent=t(lang,rec.removed?"daysUnmatchedUndoBtn":"daysUnmatchedRemoveBtn");
+          rowEl.setAttribute("data-removed",String(rec.removed));
+          if(this.confirmMode)this.hideConfirm();
+        });
+        this.unmatchedRows.push(rec);
+      }
+    }
+  }
+  async loadFromDisk({initial=false,preserveEdits=false}={}){
+    const lang=this.lang;
+    const path=this.builtin?TEMPLATE_FOLDER+"/"+safeName(this.initialTpl.name,lang)+".md":(this.base?.path||this.initialTpl.path);
+    const editedTasks=new Map(),editedMarks=new Map();
+    const removedUnmatched=new Map();
+    if(preserveEdits){
+      for(const r of this.taskRows){
+        if(this.isRowModified(r))editedTasks.set(r.name,{start:r.startEl.value,end:r.endEl.value,clearProblem:r.clearProblem});
+      }
+      for(const r of this.milestoneRows){
+        if(this.isRowModified(r))editedMarks.set(r.name,{end:r.endEl.value,clearProblem:r.clearProblem});
+      }
+      for(const u of this.unmatchedRows){
+        if(!u.removed)continue;
+        const k=u.prop+"\0"+JSON.stringify(u.raw);
+        removedUnmatched.set(k,(removedUnmatched.get(k)||0)+1);
+      }
+    }
+    this.loading=true;
+    if(this.saveBtn)this.saveBtn.disabled=true;
+    if(this.reloadBtn)this.reloadBtn.disabled=true;
+    try{
+      const disk=await this.templates.readRaw(path);
+      if(!this.alive())return false;
+      this.builtin=false;
+      if(this.builtinNote)this.builtinNote.hidden=true;
+      this.base=disk;
+      this.renderItems(disk.tpl,disk.fm);
+      this.missingPanel.empty();this.missingPanel.hidden=true;
+      if(preserveEdits){
+        const missing=[];
+        const blank=t(lang,"revisionBlank");
+        const fmtVal=(s,e,isMark)=>isMark?(e||blank):(s?s+"-"+e:(e||blank));
+        const applyGroup=(edited,rows,isMark)=>{
+          const byName=new Map();
+          for(const r of rows){
+            if(!byName.has(r.name))byName.set(r.name,[]);
+            byName.get(r.name).push(r);
+          }
+          for(const [name,vals] of edited.entries()){
+            const matches=byName.get(name);
+            const kind=t(lang,isMark?"daysMark":"daysTask");
+            const valText=fmtVal(vals.start,vals.end,isMark);
+            if(!matches){
+              missing.push(t(lang,"daysMissingAfterReloadNote",{kind,name,value:valText}));
+            }else if(matches[0].disabled){
+              missing.push(t(lang,"daysMissingDuplicateNote",{kind,name,value:valText}));
+            }else{
+              const target=matches[0];
+              if(!isMark)target.startEl.value=vals.start;
+              target.endEl.value=vals.end;
+              if(vals.clearProblem&&target.hasProblem){
+                target.clearProblem=true;
+                if(target.clearBtn)target.clearBtn.textContent=t(lang,"daysItemUndoBtn");
+                if(target.clearedHint)target.clearedHint.hidden=false;
+              }
+            }
+          }
+        };
+        applyGroup(editedTasks,this.taskRows,false);
+        applyGroup(editedMarks,this.milestoneRows,true);
+        for(const u of this.unmatchedRows){
+          const k=u.prop+"\0"+JSON.stringify(u.raw);
+          const count=removedUnmatched.get(k)||0;
+          if(count>0){
+            removedUnmatched.set(k,count-1);
+            u.removed=true;
+            u.btn.textContent=t(lang,"daysUnmatchedUndoBtn");
+            u.rowEl.setAttribute("data-removed","true");
+          }
+        }
+        if(missing.length){
+          this.missingPanel.hidden=false;
+          this.missingPanel.createEl("p",{cls:"pb-days-missing-title",text:t(lang,"daysMissingAfterReloadHeading")});
+          for(const line of missing)this.missingPanel.createEl("p",{cls:"pb-muted",text:line});
+        }
+        this.statusEl.textContent=t(lang,"daysReloadedNotice");
+        this.statusEl.hidden=false;
+      }
+      if(disk.nonListError){
+        this.nonListBlocked=true;
+        this.errorEl.textContent=errText(disk.nonListError,lang);
+        this.reloadPanel.hidden=false;
+        this.saveBtn.disabled=true;
+      }else{
+        this.nonListBlocked=false;
+        this.errorEl.textContent="";
+        this.reloadPanel.hidden=true;
+        this.saveBtn.disabled=false;
+      }
+      return true;
+    }catch(e){
+      if(!this.alive())return false;
+      if(initial){this.bodyEl.empty();this.nonListBlocked=true;}
+      this.errorEl.textContent=errText(e,lang);
+      this.reloadPanel.hidden=false;
+      this.saveBtn.disabled=initial||this.nonListBlocked;
+      return false;
+    }finally{
+      this.loading=false;
+      if(!this.closed){
+        if(this.reloadBtn)this.reloadBtn.disabled=false;
+        if(this.saveBtn)this.saveBtn.disabled=this.nonListBlocked||(!this.builtin&&!this.base);
+      }
+    }
+  }
+  validateAndBuild(){
+    const lang=this.lang;
+    let firstBad=null;
+    const taskEdits=new Map(),markEdits=new Map();
+    const setErr=(row,key,focusEl)=>{
+      row.errEl.textContent=t(lang,key);
+      row.errEl.hidden=false;
+      if(!firstBad)firstBad=focusEl;
+    };
+    for(const row of this.taskRows){
+      row.errEl.textContent="";row.errEl.hidden=true;
+      if(row.disabled)continue;
+      const s=normalizeDayInput(row.startEl.value),e=normalizeDayInput(row.endEl.value);
+      let parsed=null;
+      if(s||e){
+        const sn=s?parseTemplateDayInt(s):null,en=e?parseTemplateDayInt(e):null;
+        if(s&&sn===null){setErr(row,"daysErrInt",row.startEl);continue;}
+        if(!e){setErr(row,"daysErrNeedDue",row.endEl);continue;}
+        if(en===null){setErr(row,"daysErrInt",row.endEl);continue;}
+        if(sn!==null&&sn>en){setErr(row,"daysErrOrder",row.startEl);continue;}
+        parsed={start:sn,end:en};
+      }
+      if(this.isRowModified(row))taskEdits.set(row.name,formatTemplateDayLine(row.name,parsed?parsed.start:null,parsed?parsed.end:null));
+    }
+    for(const row of this.milestoneRows){
+      row.errEl.textContent="";row.errEl.hidden=true;
+      if(row.disabled)continue;
+      const d=normalizeDayInput(row.endEl.value);
+      let parsed=null;
+      if(d){
+        const dn=parseTemplateDayInt(d);
+        if(dn===null){setErr(row,"daysErrInt",row.endEl);continue;}
+        parsed={start:null,end:dn};
+      }
+      if(this.isRowModified(row))markEdits.set(row.name,formatTemplateDayLine(row.name,null,parsed?parsed.end:null));
+    }
+    if(firstBad){
+      firstBad.focus?.();
+      firstBad.scrollIntoView?.({block:"nearest"});
+      return null;
+    }
+    const removedTask=new Set(),removedMark=new Set();
+    for(const u of this.unmatchedRows){
+      if(!u.removed)continue;
+      if(u.prop==="pb_template_task_days")removedTask.add(u.index);
+      else removedMark.add(u.index);
+    }
+    const taskChanged=taskEdits.size>0||removedTask.size>0;
+    const markChanged=markEdits.size>0||removedMark.size>0;
+    const tpl=this.builtin?this.initialTpl:this.base.tpl;
+    const nextTaskList=this.builtin
+      ?tpl.tasks.map(name=>taskEdits.has(name)?taskEdits.get(name):name+" | ")
+      :buildNextTemplateDaysList(this.taskInfo.list,this.taskInfo.items,taskEdits,removedTask);
+    const nextMarkList=this.builtin
+      ?tpl.milestones.map(name=>markEdits.has(name)?markEdits.get(name):name+" | ")
+      :buildNextTemplateDaysList(this.markInfo.list,this.markInfo.items,markEdits,removedMark);
+    const nextTaskDays=templateDays(nextTaskList,tpl.tasks,false,[]);
+    const nextMarkDays=templateDays(nextMarkList,tpl.milestones,true,[]);
+    const patch={};
+    if(taskChanged)patch.pb_template_task_days=nextTaskList;
+    if(markChanged)patch.pb_template_milestone_days=nextMarkList;
+    return {changed:taskChanged||markChanged,patch,nextTaskList,nextMarkList,nextTaskDays,nextMarkDays,nextTpl:{tasks:tpl.tasks,milestones:tpl.milestones,taskDays:nextTaskDays,milestoneDays:nextMarkDays}};
+  }
+  async save(skipLostConfirm=false){
+    if(this.busy||this.loading||this.nonListBlocked||!this.alive())return;
+    if(!this.builtin&&!this.base)return;
+    this.hideConfirm();
+    this.statusEl.hidden=true;this.statusEl.textContent="";
+    this.errorEl.textContent="";
+    const plan=this.validateAndBuild();
+    if(!plan)return;
+    if(!plan.changed){
+      new Notice(t(this.lang,"daysNoChangesNotice"));
+      this.close(true);
+      return;
+    }
+    if(!skipLostConfirm&&typeof this.getLostManualDates==="function"){
+      const lost=this.getLostManualDates(plan.nextTpl);
+      if(lost.length){
+        this.showLostDatesConfirm(lost);
+        return;
+      }
+    }
+    this.busy=true;
+    this.saveBtn.disabled=this.cancelBtn.disabled=true;
+    if(this.reloadBtn)this.reloadBtn.disabled=true;
+    try{
+      const created=this.builtin;
+      const result=created
+        ?await this.templates.createWithDays(this.initialTpl,plan.nextTaskList,plan.nextMarkList,this.lang)
+        :await this.templates.saveDays(this.base,plan.patch);
+      if(!this.alive())return;
+      new Notice(t(this.lang,created?"daysCreatedNotice":"daysSavedNotice",{path:result.path}));
+      try{await this.onSaved?.(result);}
+      finally{if(!this.closed)this.close(true);}
+    }catch(e){
+      if(!this.alive())return;
+      this.errorEl.textContent=errText(e,this.lang,"errTemplateDaysSaveFailed");
+      if(TEMPLATE_DAYS_CONFLICT_KEYS.has(e?.pbKey))this.reloadPanel.hidden=false;
+      this.errorEl.scrollIntoView?.({block:"nearest"});
+    }finally{
+      this.busy=false;
+      if(!this.closed){
+        this.cancelBtn.disabled=false;
+        this.saveBtn.disabled=this.nonListBlocked||(!this.builtin&&!this.base);
+        if(this.reloadBtn)this.reloadBtn.disabled=false;
+      }
+    }
+  }
+  onOpen(){
+    this.closed=false;
+    this.store.activeDaysModals?.add(this);
+    const root=this.contentEl,prefs=readDisplay(this.displayApp),lang=this.lang;
+    root.empty();root.addClass("pb-modal");root.addClass("pb-days-modal");applyModalDisplay(this,prefs);
+    root.createEl("h2",{text:t(lang,"daysModalTitle",{name:this.initialTpl.name})});
+    root.createEl("p",{cls:"pb-muted",text:t(lang,"daysModalIntro")});
+    if(this.builtin){
+      const targetPath=TEMPLATE_FOLDER+"/"+safeName(this.initialTpl.name,lang)+".md";
+      this.builtinNote=root.createEl("p",{cls:"pb-muted pb-days-builtin",text:t(lang,"daysModalBuiltinNote",{path:targetPath})});
+    }
+    this.bodyEl=root.createDiv({cls:"pb-days-body"});
+    this.missingPanel=root.createDiv({cls:"pb-revision pb-days-missing"});this.missingPanel.hidden=true;
+    this.statusEl=root.createEl("p",{cls:"pb-muted pb-days-status",attr:{role:"status","aria-live":"polite"}});this.statusEl.hidden=true;
+    this.errorEl=root.createEl("p",{cls:"pb-error pb-days-error",attr:{role:"alert","aria-live":"polite"}});
+    this.reloadPanel=root.createDiv({cls:"pb-revision pb-days-reload-panel"});this.reloadPanel.hidden=true;
+    this.reloadBtn=this.reloadPanel.createEl("button",{text:t(lang,"daysReloadBtn"),attr:{type:"button"}});
+    this.reloadBtn.addEventListener("click",()=>{if(!this.busy&&!this.loading&&this.alive())return this.loadFromDisk({preserveEdits:true});});
+    this.confirmPanel=root.createDiv({cls:"pb-revision pb-days-confirm-panel"});this.confirmPanel.hidden=true;
+    root.addClass("pb-has-footer");
+    const actions=root.createDiv({cls:"pb-actions"});
+    this.cancelBtn=actions.createEl("button",{text:t(lang,"cancel"),attr:{type:"button"}});
+    this.saveBtn=actions.createEl("button",{text:t(lang,"daysSaveBtn"),cls:"mod-cta",attr:{type:"button"}});
+    this.cancelBtn.addEventListener("click",()=>this.close());
+    this.saveBtn.addEventListener("click",()=>this.save(false));
+    this._onKeyDown=e=>{
+      if(e.key!=="Escape"||this.closed)return;
+      e.preventDefault();e.stopPropagation();
+      if(this._confirmJustOpened){this.clearConfirmGuard();return;}
+      if(this.confirmMode){this.hideConfirm();return;}
+      this.close();
+      this.clearConfirmGuard();
+    };
+    if(typeof document!=="undefined")document.addEventListener("keydown",this._onKeyDown,true);
+    if(this.builtin){
+      this.renderItems(this.initialTpl,{pb_template_task_days:[],pb_template_milestone_days:[]});
+      this.ready=Promise.resolve(true);
+    }else{
+      this.bodyEl.createEl("p",{cls:"pb-muted",text:t(lang,"daysModalLoading")});
+      this.saveBtn.disabled=true;
+      this.ready=this.loadFromDisk({initial:true});
+    }
+  }
+  onClose(){
+    this.closed=true;
+    this.clearConfirmGuard();
+    this.store.activeDaysModals?.delete(this);
+    if(this._onKeyDown&&typeof document!=="undefined")document.removeEventListener("keydown",this._onKeyDown,true);
+    this._onKeyDown=null;
+    this.contentEl.empty();
+    this.onClosed?.();
+  }
+}
+
+function syncRowOrder(container,rows){
+  if(typeof container.insertBefore==="function"){
+    for(let i=0;i<rows.length;i++){
+      const el=rows[i].rowEl;
+      const ref=container.children[i]||null;
+      if(ref!==el)container.insertBefore(el,ref);
+    }
+  }else{
+    container.empty();
+    for(const r of rows)container.appendChild(r.rowEl);
+  }
+}
+
+class TemplateEditorModal extends Modal {
+  constructor(app,store,templates,{mode="edit",tpl=null,sourceTpl=null,lang="zh",onSaved,onClosed,getLostManualDates}={}){
+    super(app);
+    this.displayApp=app;this.store=store;this.templates=templates;
+    this.mode=mode;this.initialTpl=tpl;this.sourceTpl=sourceTpl;this.lang=lang;
+    this.onSaved=onSaved;this.onClosed=onClosed;this.getLostManualDates=getLostManualDates;
+    this.uidSeq=0;this.busy=false;this.loading=false;this.closed=false;
+    this.base=null;this.builtin=mode==="edit"&&!tpl?.path;this.nonListBlocked=false;
+    this.startMode=mode==="create"&&sourceTpl?"current":"blank";
+    this.initialStartMode=this.startMode;
+    this.sourceDiskTpl=sourceTpl&&!sourceTpl.path?sourceTpl:null;
+    this.initialMeta={category:"",description:""};
+    this.baseTaskRawList=[];this.baseMarkRawList=[];
+    this.taskOrigNames=[];this.milestoneOrigNames=[];
+    this.taskInfo=null;this.markInfo=null;
+    this.taskRows=[];this.milestoneRows=[];this.unmatchedRows=[];
+    this.confirmMode=null;this._confirmJustOpened=false;this._confirmTimer=null;this.ready=null;
+  }
+  alive(){return !this.closed&&!this.store?.unloaded;}
+  clearConfirmGuard(){
+    this._confirmJustOpened=false;
+    if(this._confirmTimer){clearTimeout(this._confirmTimer);this._confirmTimer=null;}
+  }
+  hideConfirm(){
+    this.confirmMode=null;this.clearConfirmGuard();
+    if(this.confirmPanel){this.confirmPanel.hidden=true;this.confirmPanel.empty();}
+  }
+  isRowDayModified(row){
+    if(row.disabled)return false;
+    const end=normalizeDayInput(row.endEl.value);
+    const start=row.startEl?normalizeDayInput(row.startEl.value):"";
+    if(start!==row.initialStart||end!==row.initialEnd)return true;
+    return !!(row.hasProblem&&row.clearProblem);
+  }
+  isGroupModified(rows,origNames){
+    const active=rows.filter(r=>!r.deleted);
+    if(active.length!==origNames.length)return true;
+    for(let i=0;i<active.length;i++){
+      const r=active[i];
+      if(r.originName===null||r.originIndex!==i||r.name.trim()!==r.originName)return true;
+      if(this.isRowDayModified(r))return true;
+    }
+    return false;
+  }
+  hasBodyChanges(){
+    if(!this.catEl||!this.descEl)return false;
+    if(this.catEl.value.trim()!==this.initialMeta.category)return true;
+    if(this.descEl.value.trim()!==this.initialMeta.description)return true;
+    if(this.isGroupModified(this.taskRows,this.taskOrigNames))return true;
+    if(this.isGroupModified(this.milestoneRows,this.milestoneOrigNames))return true;
+    for(const u of this.unmatchedRows)if(u.removed)return true;
+    return false;
+  }
+  hasChanges(){
+    if(this.mode==="create"){
+      if(this.nameEl&&this.nameEl.value!=="")return true;
+      if(this.startMode!==this.initialStartMode)return true;
+    }
+    return this.hasBodyChanges();
+  }
+  close(force=false){
+    const forced=force===true;
+    if(!forced&&!this.closed&&this.busy)return;
+    if(!forced&&!this.closed&&this.hasChanges()){
+      this.showDiscardConfirm();
+      return;
+    }
+    super.close();
+  }
+  showDiscardConfirm(){
+    if(this.closed||this.confirmMode==="discard")return;
+    this.confirmMode="discard";
+    this.clearConfirmGuard();
+    this._confirmJustOpened=true;
+    this._confirmTimer=setTimeout(()=>{this._confirmTimer=null;this._confirmJustOpened=false;},0);
+    this.confirmPanel.empty();
+    this.confirmPanel.hidden=false;
+    this.confirmPanel.createEl("p",{text:t(this.lang,"daysConfirmDiscardMsg")});
+    const btns=this.confirmPanel.createDiv({cls:"pb-days-confirm-actions"});
+    const keep=btns.createEl("button",{text:t(this.lang,"daysConfirmDiscardKeepBtn"),attr:{type:"button"}});
+    const discard=btns.createEl("button",{text:t(this.lang,"daysConfirmDiscardBtn"),cls:"mod-warning",attr:{type:"button"}});
+    keep.addEventListener("click",()=>{this.hideConfirm();this.cancelBtn?.focus?.();});
+    discard.addEventListener("click",()=>{this.hideConfirm();this.close(true);});
+    keep.focus?.();
+    this.confirmPanel.scrollIntoView?.({block:"nearest"});
+  }
+  showLostDatesConfirm(lost){
+    if(this.closed)return;
+    this.confirmMode="lostDates";
+    this.confirmPanel.empty();
+    this.confirmPanel.hidden=false;
+    this.confirmPanel.createEl("p",{cls:"pb-days-confirm-text",text:t(this.lang,"daysConfirmLostDatesMsg",{items:lost.map(x=>"• "+x).join("\n")})});
+    const btns=this.confirmPanel.createDiv({cls:"pb-days-confirm-actions"});
+    const back=btns.createEl("button",{text:t(this.lang,"daysConfirmLostDatesBackBtn"),attr:{type:"button"}});
+    const go=btns.createEl("button",{text:t(this.lang,"daysConfirmLostDatesSaveBtn"),cls:"mod-cta",attr:{type:"button"}});
+    back.addEventListener("click",()=>{this.hideConfirm();this.saveBtn?.focus?.();});
+    go.addEventListener("click",()=>{this.hideConfirm();return this.save(true);});
+    back.focus?.();
+    this.confirmPanel.scrollIntoView?.({block:"nearest"});
+  }
+  showStartSwitchConfirm(nextMode,prevMode){
+    if(this.closed)return;
+    this.confirmMode="startSwitch";
+    this.confirmPanel.empty();
+    this.confirmPanel.hidden=false;
+    this.confirmPanel.createEl("p",{text:t(this.lang,"tplStartSwitchConfirm")});
+    const btns=this.confirmPanel.createDiv({cls:"pb-days-confirm-actions"});
+    const keep=btns.createEl("button",{text:t(this.lang,"tplStartSwitchCancelBtn"),attr:{type:"button"}});
+    const go=btns.createEl("button",{text:t(this.lang,"tplStartSwitchConfirmBtn"),cls:"mod-warning",attr:{type:"button"}});
+    keep.addEventListener("click",()=>{
+      this.hideConfirm();
+      if(this.startSelect)this.startSelect.value=prevMode;
+      this.startSelect?.focus?.();
+    });
+    go.addEventListener("click",()=>{
+      this.hideConfirm();
+      this.applyStartMode(nextMode);
+    });
+    keep.focus?.();
+    this.confirmPanel.scrollIntoView?.({block:"nearest"});
+  }
+  updateNameHint(){
+    if(this.mode!=="create"||!this.nameEl||!this.nameHintEl)return;
+    const raw=this.nameEl.value;
+    if(!raw||validateTemplateName(raw)){this.nameHintEl.textContent="";this.nameHintEl.hidden=true;return;}
+    const existing=this.templates.findExistingPath(raw);
+    if(existing){this.nameHintEl.textContent="";this.nameHintEl.hidden=true;return;}
+    const builtin=matchingBuiltinTemplate(raw,this.lang);
+    if(builtin){
+      const path=TEMPLATE_FOLDER+"/"+raw.normalize("NFC")+".md";
+      this.nameHintEl.textContent=t(this.lang,"tplNameBuiltinOverride",{builtin,path});
+      this.nameHintEl.hidden=false;
+    }else{
+      this.nameHintEl.textContent="";this.nameHintEl.hidden=true;
+    }
+  }
+  createItemRow(kind,data){
+    const lang=this.lang,milestone=kind==="milestone";
+    const listEl=milestone?this.milestoneListEl:this.taskListEl;
+    const rowEl=listEl.createDiv({cls:"pb-days-row pb-tpl-item"});
+    const headEl=rowEl.createDiv({cls:"pb-tpl-item-head"});
+    const upBtn=headEl.createEl("button",{cls:"pb-tpl-move-btn pb-tpl-up-btn",text:t(lang,"tplItemUpBtn"),attr:{type:"button"}});
+    const downBtn=headEl.createEl("button",{cls:"pb-tpl-move-btn pb-tpl-down-btn",text:t(lang,"tplItemDownBtn"),attr:{type:"button"}});
+    const delBtn=headEl.createEl("button",{cls:"pb-tpl-del-btn",text:t(lang,"tplItemDeleteBtn"),attr:{type:"button"}});
+    const activeEl=rowEl.createDiv({cls:"pb-tpl-item-active"});
+    const nameEl=field(activeEl,t(lang,"tplItemNameLabel"),"input",{type:"text",placeholder:t(lang,"tplItemNamePlaceholder")});
+    nameEl.value=data.name||"";
+    const dupNoteEl=activeEl.createDiv({cls:"pb-tpl-dup-box"});
+    dupNoteEl.hidden=true;
+    const inputs=activeEl.createDiv({cls:"pb-days-inputs"});
+    let startEl=null,endEl=null;
+    if(!milestone){
+      startEl=field(inputs,t(lang,"daysFieldStart"),"input",{type:"text",inputmode:"numeric",autocomplete:"off",spellcheck:"false"});
+      startEl.value=data.start||"";
+      endEl=field(inputs,t(lang,"daysFieldDue"),"input",{type:"text",inputmode:"numeric",autocomplete:"off",spellcheck:"false"});
+      endEl.value=data.end||"";
+    }else{
+      endEl=field(inputs,t(lang,"daysFieldDay"),"input",{type:"text",inputmode:"numeric",autocomplete:"off",spellcheck:"false"});
+      endEl.value=data.end||"";
+    }
+    const problemBox=activeEl.createDiv({cls:"pb-days-problem"});
+    problemBox.hidden=true;
+    const deletedEl=rowEl.createDiv({cls:"pb-tpl-item-deleted"});
+    deletedEl.hidden=true;
+    const deletedTextEl=deletedEl.createEl("span",{cls:"pb-tpl-deleted-text"});
+    const undoBtn=deletedEl.createEl("button",{cls:"pb-tpl-undo-btn",text:t(lang,"tplItemUndoDeleteBtn"),attr:{type:"button"}});
+    const errEl=rowEl.createEl("p",{cls:"pb-error pb-days-item-error",attr:{role:"alert"}});
+    errEl.hidden=true;
+    const row={
+      uid:++this.uidSeq,kind,
+      originName:data.originName??null,
+      originIndex:data.originIndex??null,
+      originRawName:data.originRawName,
+      wasOriginDuplicate:!!data.wasOriginDuplicate,
+      origLines:data.origLines?data.origLines.slice():[],
+      origProblemLines:data.problemLines?data.problemLines.slice():[],
+      hasProblem:!!data.hasProblem,
+      clearProblem:!!data.clearProblem,
+      disabled:!!data.disabled,
+      deleted:!!data.deleted,
+      name:data.name||"",
+      initialStart:data.initialStart??"",
+      initialEnd:data.initialEnd??"",
+      rowEl,headEl,activeEl,deletedEl,deletedTextEl,dupNoteEl,problemBox,
+      nameEl,startEl,endEl,upBtn,downBtn,delBtn,undoBtn,errEl,clearBtn:null,clearedHint:null
+    };
+    const renderProblemBox=(lines)=>{
+      problemBox.empty();
+      row.clearBtn=null;row.clearedHint=null;
+      if(!lines.length){problemBox.hidden=true;return;}
+      problemBox.hidden=false;
+      for(const pl of lines){
+        problemBox.createEl("p",{cls:"pb-error pb-days-problem-line",text:t(lang,"daysItemOriginal",{raw:pl.raw,reason:t(lang,pl.reason)})});
+      }
+      const hintEl=problemBox.createEl("p",{cls:"pb-muted pb-days-cleared-hint",text:t(lang,"daysItemClearedHint")});
+      hintEl.hidden=!row.clearProblem;
+      const clearBtn=problemBox.createEl("button",{cls:"pb-days-clear-btn",text:t(lang,row.clearProblem?"daysItemUndoBtn":"daysItemClearBtn"),attr:{type:"button"}});
+      row.clearBtn=clearBtn;row.clearedHint=hintEl;
+      clearBtn.addEventListener("click",()=>{
+        row.clearProblem=!row.clearProblem;
+        clearBtn.textContent=t(lang,row.clearProblem?"daysItemUndoBtn":"daysItemClearBtn");
+        hintEl.hidden=!row.clearProblem;
+        if(this.confirmMode)this.hideConfirm();
+      });
+    };
+    row.renderProblemBox=renderProblemBox;
+    const renderDupBox=()=>{
+      dupNoteEl.empty();
+      dupNoteEl.createEl("p",{cls:"pb-muted pb-days-item-note",text:t(lang,"daysItemDuplicate")});
+      for(const l of row.origLines){
+        dupNoteEl.createEl("p",{cls:"pb-muted pb-days-problem-line",text:t(lang,"daysItemOriginal",{raw:l.raw,reason:t(lang,"daysAmbiguous")})});
+      }
+    };
+    renderDupBox();
+    if(row.hasProblem)renderProblemBox(row.origProblemLines);
+    const onDayInput=()=>{
+      row.errEl.textContent="";row.errEl.hidden=true;
+      if(row.clearProblem&&((row.startEl&&normalizeDayInput(row.startEl.value))||normalizeDayInput(row.endEl.value))){
+        row.clearProblem=false;
+        if(row.clearBtn)row.clearBtn.textContent=t(lang,"daysItemClearBtn");
+        if(row.clearedHint)row.clearedHint.hidden=true;
+      }
+      if(this.confirmMode)this.hideConfirm();
+    };
+    nameEl.addEventListener("input",()=>{
+      row.name=nameEl.value;
+      row.errEl.textContent="";row.errEl.hidden=true;
+      this.refreshGroupState(kind);
+      if(this.confirmMode)this.hideConfirm();
+    });
+    if(startEl)startEl.addEventListener("input",onDayInput);
+    endEl.addEventListener("input",onDayInput);
+    upBtn.addEventListener("click",()=>this.moveRow(kind,row,-1));
+    downBtn.addEventListener("click",()=>this.moveRow(kind,row,1));
+    delBtn.addEventListener("click",()=>this.deleteRow(kind,row));
+    undoBtn.addEventListener("click",()=>this.undoDeleteRow(kind,row));
+    return row;
+  }
+  refreshGroupState(kind){
+    const lang=this.lang,milestone=kind==="milestone";
+    const rows=milestone?this.milestoneRows:this.taskRows;
+    const headingEl=milestone?this.milestoneHeadingEl:this.taskHeadingEl;
+    const addBtn=milestone?this.addMilestoneBtn:this.addTaskBtn;
+    const limitEl=milestone?this.milestoneLimitEl:this.taskLimitEl;
+    const active=rows.filter(r=>!r.deleted);
+    if(headingEl)headingEl.textContent=t(lang,milestone?"tplMilestonesHeading":"tplTasksHeading",{n:active.length});
+    if(addBtn)addBtn.disabled=active.length>=30;
+    if(limitEl)limitEl.hidden=active.length<30;
+    const origDupCounts=new Map();
+    for(const r of active){
+      const trimmed=r.name.trim();
+      if(r.wasOriginDuplicate&&trimmed&&trimmed===r.originName){
+        origDupCounts.set(trimmed,(origDupCounts.get(trimmed)||0)+1);
+      }
+    }
+    active.forEach((r,i)=>{
+      r.upBtn.disabled=i===0;
+      r.downBtn.disabled=i===active.length-1;
+      const trimmed=r.name.trim();
+      const labelBase=trimmed||r.originName||t(lang,"tplItemBlankLabel");
+      r.upBtn.setAttribute("aria-label",t(lang,"tplItemUpBtn")+" · "+labelBase);
+      r.downBtn.setAttribute("aria-label",t(lang,"tplItemDownBtn")+" · "+labelBase);
+      r.delBtn.setAttribute("aria-label",t(lang,"tplItemDeleteBtn")+" · "+labelBase);
+      if(r.startEl)r.startEl.setAttribute("aria-label",labelBase+" · "+t(lang,"daysFieldStart"));
+      r.endEl.setAttribute("aria-label",labelBase+" · "+t(lang,milestone?"daysFieldDay":"daysFieldDue"));
+      const shouldDisable=!!(r.wasOriginDuplicate&&trimmed&&trimmed===r.originName&&(origDupCounts.get(trimmed)||0)>1);
+      r.disabled=shouldDisable;
+      if(r.startEl)r.startEl.disabled=shouldDisable;
+      r.endEl.disabled=shouldDisable;
+      r.dupNoteEl.hidden=!shouldDisable;
+      r.rowEl.setAttribute("data-disabled",String(shouldDisable));
+      if(r.wasOriginDuplicate&&r.origLines.length){
+        const unique=!shouldDisable&&trimmed===r.originName;
+        if(unique!==!!r.previewingDays){
+          // A shared line belongs only to the last sibling keeping the name.
+          // Reset the automatic preview on rename, but retain explicit edits.
+          const edited=normalizeDayInput(r.endEl.value)!==r.initialEnd||
+            (r.startEl&&normalizeDayInput(r.startEl.value)!==r.initialStart);
+          const item=unique?inspectTemplateDaysList(r.origLines.map(l=>l.raw),[trimmed],milestone).items[0]:null;
+          const days=item?.validDays;
+          r.initialStart=days?.start!=null?String(days.start):"";
+          r.initialEnd=days?String(days.end):"";
+          if(!edited){
+            if(r.startEl)r.startEl.value=r.initialStart;
+            r.endEl.value=r.initialEnd;
+          }
+          r.previewingDays=unique;
+          r.hasProblem=!!item?.hasProblem;
+          r.clearProblem=false;
+          r.renderProblemBox(item?.problemLines||[]);
+        }
+      }
+    });
+    const warning=milestone?this.markDropWarning:this.taskDropWarning;
+    warning.empty();
+    const warned=new Set();
+    for(const r of rows){
+      if(!r.wasOriginDuplicate||!r.origLines.length||origDupCounts.has(r.originName)||warned.has(r.originName))continue;
+      warned.add(r.originName);
+      warning.createEl("p",{cls:"pb-error pb-days-problem-line",text:t(lang,"tplDropDuplicateDays",{
+        name:r.originName,lines:r.origLines.map(l=>l.raw).join(t(lang,"listSep"))
+      })});
+    }
+    warning.hidden=!warned.size;
+    for(const r of rows){
+      r.headEl.hidden=r.deleted;
+      r.activeEl.hidden=r.deleted;
+      r.deletedEl.hidden=!r.deleted;
+      r.rowEl.setAttribute("data-deleted",String(r.deleted));
+      if(r.deleted){
+        const label=r.name.trim()||r.originName||t(lang,"tplItemBlankLabel");
+        r.deletedTextEl.textContent=t(lang,"tplItemDeletedLabel",{name:label});
+      }
+    }
+    if(this.itemsErrEl&&(this.taskRows.some(r=>!r.deleted)||this.milestoneRows.some(r=>!r.deleted))){
+      this.itemsErrEl.textContent="";this.itemsErrEl.hidden=true;
+    }
+  }
+  addRow(kind,data={}){
+    const rows=kind==="milestone"?this.milestoneRows:this.taskRows;
+    if(rows.filter(r=>!r.deleted).length>=30)return null;
+    const row=this.createItemRow(kind,data);
+    rows.push(row);
+    this.refreshGroupState(kind);
+    if(this.confirmMode)this.hideConfirm();
+    return row;
+  }
+  moveRow(kind,row,dir){
+    const rows=kind==="milestone"?this.milestoneRows:this.taskRows;
+    const listEl=kind==="milestone"?this.milestoneListEl:this.taskListEl;
+    const active=rows.filter(r=>!r.deleted);
+    const ai=active.indexOf(row),targetAi=ai+dir;
+    if(ai<0||targetAi<0||targetAi>=active.length)return;
+    const swapRow=active[targetAi];
+    const i=rows.indexOf(row),j=rows.indexOf(swapRow);
+    rows.splice(i,1);
+    rows.splice(j,0,row);
+    syncRowOrder(listEl,rows);
+    this.refreshGroupState(kind);
+    const nextFocus=dir<0
+      ?(!row.upBtn.disabled?row.upBtn:(!row.downBtn.disabled?row.downBtn:row.nameEl))
+      :(!row.downBtn.disabled?row.downBtn:(!row.upBtn.disabled?row.upBtn:row.nameEl));
+    nextFocus?.focus?.();
+    if(this.confirmMode)this.hideConfirm();
+  }
+  deleteRow(kind,row){
+    row.deleted=true;
+    row.errEl.textContent="";row.errEl.hidden=true;
+    this.refreshGroupState(kind);
+    row.undoBtn?.focus?.();
+    if(this.confirmMode)this.hideConfirm();
+  }
+  undoDeleteRow(kind,row){
+    const lang=this.lang;
+    const rows=kind==="milestone"?this.milestoneRows:this.taskRows;
+    const active=rows.filter(r=>!r.deleted);
+    if(active.length>=30){
+      row.errEl.textContent=t(lang,"tplErrUndoLimit");row.errEl.hidden=false;
+      return;
+    }
+    const trimmed=row.name.trim();
+    if(trimmed){
+      const same=active.filter(x=>x.name.trim()===trimmed);
+      if(same.length>0){
+        const allowedOrig=row.wasOriginDuplicate&&row.originName===trimmed&&same.every(x=>x.wasOriginDuplicate&&x.originName===trimmed);
+        if(!allowedOrig){
+          row.errEl.textContent=t(lang,"tplErrUndoDuplicate",{name:trimmed});row.errEl.hidden=false;
+          return;
+        }
+      }
+    }
+    row.deleted=false;
+    row.errEl.textContent="";row.errEl.hidden=true;
+    this.refreshGroupState(kind);
+    row.nameEl?.focus?.();
+    if(this.confirmMode)this.hideConfirm();
+  }
+  renderEditorContent(tpl,fm,{forCreate=false}={}){
+    const lang=this.lang;
+    this.bodyEl.empty();
+    this.taskRows=[];this.milestoneRows=[];this.unmatchedRows=[];
+    if(!forCreate&&this.base?.nonListNamesError){
+      this.bodyEl.createEl("p",{cls:"pb-error",attr:{role:"alert"},text:errText(this.base.nonListNamesError,lang)});
+    }
+    const metaSec=this.bodyEl.createDiv({cls:"pb-days-section pb-tpl-meta"});
+    this.catEl=field(metaSec,t(lang,"tplFieldCategory"),"input",{type:"text"});
+    this.catEl.value=tpl.category??t(lang,"defaultCategoryNew");
+    this.catErrEl=metaSec.createEl("p",{cls:"pb-error pb-days-item-error",attr:{role:"alert"}});this.catErrEl.hidden=true;
+    this.catEl.addEventListener("input",()=>{this.catErrEl.textContent="";this.catErrEl.hidden=true;if(this.confirmMode)this.hideConfirm();});
+    this.descEl=field(metaSec,t(lang,"tplFieldDesc"),"textarea",{rows:"3"});
+    this.descEl.value=tpl.description??"";
+    this.descErrEl=metaSec.createEl("p",{cls:"pb-error pb-days-item-error",attr:{role:"alert"}});this.descErrEl.hidden=true;
+    this.descEl.addEventListener("input",()=>{this.descErrEl.textContent="";this.descErrEl.hidden=true;if(this.confirmMode)this.hideConfirm();});
+    this.initialMeta={category:this.catEl.value.trim(),description:this.descEl.value.trim()};
+    this.itemsErrEl=this.bodyEl.createEl("p",{cls:"pb-error pb-days-item-error",attr:{role:"alert"}});this.itemsErrEl.hidden=true;
+
+    const rawTaskEntries=forCreate?tpl.tasks.map(n=>({name:n,raw:n})):templateNameEntries(fm.pb_template_tasks);
+    const rawMarkEntries=forCreate?tpl.milestones.map(n=>({name:n,raw:n})):templateNameEntries(fm.pb_template_milestones);
+    this.baseTaskRawList=rawTaskEntries.map(e=>e.raw);
+    this.baseMarkRawList=rawMarkEntries.map(e=>e.raw);
+    this.taskOrigNames=tpl.tasks.slice();
+    this.milestoneOrigNames=tpl.milestones.slice();
+
+    const taskInfo=forCreate
+      ?{list:[],items:tpl.tasks.map((name,index)=>{const d=tpl.taskDays?.get(name)||null;const dup=tpl.tasks.indexOf(name)!==tpl.tasks.lastIndexOf(name);return {name,index,disabled:dup,lines:[],validDays:dup?null:d,hasProblem:false,problemLines:[]};}),unmatched:[]}
+      :inspectTemplateDaysList(fm.pb_template_task_days,tpl.tasks,false);
+    const markInfo=forCreate
+      ?{list:[],items:tpl.milestones.map((name,index)=>{const d=tpl.milestoneDays?.get(name)||null;const dup=tpl.milestones.indexOf(name)!==tpl.milestones.lastIndexOf(name);return {name,index,disabled:dup,lines:[],validDays:dup?null:d,hasProblem:false,problemLines:[]};}),unmatched:[]}
+      :inspectTemplateDaysList(fm.pb_template_milestone_days,tpl.milestones,true);
+    this.taskInfo=taskInfo;this.markInfo=markInfo;
+
+    const buildGroup=(kind,items,rawEntries)=>{
+      const milestone=kind==="milestone";
+      const sec=this.bodyEl.createDiv({cls:"pb-days-section pb-tpl-group"});
+      const headingEl=sec.createEl("h3",{text:t(lang,milestone?"tplMilestonesHeading":"tplTasksHeading",{n:items.length})});
+      const listEl=sec.createDiv({cls:"pb-tpl-list"});
+      const warning=sec.createDiv({attr:{role:"alert"}});
+      if(milestone)this.markDropWarning=warning;else this.taskDropWarning=warning;
+      const limitEl=sec.createEl("p",{cls:"pb-muted",text:t(lang,"tplLimitReached")});limitEl.hidden=items.length<30;
+      const addBtn=sec.createEl("button",{cls:"pb-tpl-add-btn",text:t(lang,milestone?"tplAddMilestoneBtn":"tplAddTaskBtn"),attr:{type:"button"}});
+      if(milestone){this.milestoneHeadingEl=headingEl;this.milestoneListEl=listEl;this.milestoneLimitEl=limitEl;this.addMilestoneBtn=addBtn;}
+      else{this.taskHeadingEl=headingEl;this.taskListEl=listEl;this.taskLimitEl=limitEl;this.addTaskBtn=addBtn;}
+      const bucket=milestone?this.milestoneRows:this.taskRows;
+      items.forEach((item,idx)=>{
+        const initStart=item.validDays&&item.validDays.start!==null?String(item.validDays.start):"";
+        const initEnd=item.validDays?String(item.validDays.end):"";
+        const row=this.createItemRow(kind,{
+          originName:item.name,originIndex:idx,originRawName:rawEntries[idx]?rawEntries[idx].raw:item.name,
+          wasOriginDuplicate:item.disabled,disabled:item.disabled,
+          name:item.name,start:initStart,end:initEnd,initialStart:initStart,initialEnd:initEnd,
+          origLines:item.lines,hasProblem:item.hasProblem,problemLines:item.problemLines,clearProblem:false,deleted:false
+        });
+        bucket.push(row);
+      });
+      addBtn.addEventListener("click",()=>{
+        const added=this.addRow(kind,{originName:null,originIndex:null,wasOriginDuplicate:false,name:"",start:"",end:"",initialStart:"",initialEnd:"",origLines:[],hasProblem:false,problemLines:[]});
+        added?.nameEl?.focus?.();
+      });
+      this.refreshGroupState(kind);
+    };
+    buildGroup("task",taskInfo.items,rawTaskEntries);
+    buildGroup("milestone",markInfo.items,rawMarkEntries);
+
+    if(!forCreate){
+      const allUnmatched=[
+        ...taskInfo.unmatched.map(u=>({...u,prop:"pb_template_task_days"})),
+        ...markInfo.unmatched.map(u=>({...u,prop:"pb_template_milestone_days"}))
+      ];
+      if(allUnmatched.length){
+        const sec=this.bodyEl.createDiv({cls:"pb-days-section pb-days-unmatched"});
+        sec.createEl("h3",{text:t(lang,"daysUnmatchedHeading")});
+        sec.createEl("p",{cls:"pb-muted",text:t(lang,"daysUnmatchedIntro")});
+        for(const u of allUnmatched){
+          const rowEl=sec.createDiv({cls:"pb-days-unmatched-row"});
+          const textEl=rowEl.createEl("span",{cls:"pb-days-unmatched-text",text:u.prop+" · "+u.displayText});
+          const btn=rowEl.createEl("button",{cls:"pb-days-remove-btn",text:t(lang,"daysUnmatchedRemoveBtn"),attr:{type:"button"}});
+          const rec={...u,removed:false,rowEl,textEl,btn};
+          btn.addEventListener("click",()=>{
+            rec.removed=!rec.removed;
+            btn.textContent=t(lang,rec.removed?"daysUnmatchedUndoBtn":"daysUnmatchedRemoveBtn");
+            rowEl.setAttribute("data-removed",String(rec.removed));
+            if(this.confirmMode)this.hideConfirm();
+          });
+          this.unmatchedRows.push(rec);
+        }
+      }
+    }
+  }
+  applyStartMode(nextMode){
+    const lang=this.lang;
+    this.startMode=nextMode;
+    if(this.startSelect)this.startSelect.value=nextMode;
+    const blankTpl={category:t(lang,"defaultCategoryNew"),description:"",tasks:[],milestones:[],taskDays:new Map(),milestoneDays:new Map()};
+    const src=nextMode==="current"&&this.sourceDiskTpl?this.sourceDiskTpl:blankTpl;
+    this.renderEditorContent(src,{},{forCreate:true});
+  }
+  async loadCreateSource(){
+    if(!this.sourceTpl||!this.sourceTpl.path){
+      this.sourceDiskTpl=this.sourceTpl||null;
+      this.applyStartMode(this.startMode);
+      return true;
+    }
+    this.loading=true;
+    if(this.saveBtn)this.saveBtn.disabled=true;
+    try{
+      this.startSelect.disabled=true;
+      const disk=await this.templates.readRaw(this.sourceTpl.path);
+      if(!this.alive())return false;
+      this.sourceDiskTpl=disk.tpl;
+      this.applyStartMode("current");
+      return true;
+    }catch(_){
+      if(!this.alive())return false;
+      this.sourceDiskTpl=null;
+      this.startMode="blank";
+      this.initialStartMode="blank";
+      if(this.startSelect){
+        const curOpt=this.startSelect.children?.find?.(o=>o.value==="current");
+        if(curOpt)curOpt.remove?.();
+        this.startSelect.value="blank";
+      }
+      this.statusEl.textContent=t(this.lang,"tplSourceLoadFailed",{path:this.sourceTpl.path});
+      this.statusEl.hidden=false;
+      this.applyStartMode("blank");
+      return false;
+    }finally{
+      this.loading=false;
+      if(!this.closed){this.startSelect.disabled=false;this.saveBtn.disabled=false;}
+    }
+  }
+  captureEditsForReload(){
+    const catEdited=this.catEl&&this.catEl.value.trim()!==this.initialMeta.category;
+    const descEdited=this.descEl&&this.descEl.value.trim()!==this.initialMeta.description;
+    const snapGroup=(rows,origNames)=>{
+      const origEdits=[],added=[];
+      const activeOrigOrder=[];
+      for(const r of rows){
+        if(r.originName===null){
+          if(!r.deleted)added.push({position:activeOrigOrder.length+added.length+1,gap:activeOrigOrder.length,name:r.name,start:r.startEl?r.startEl.value:"",end:r.endEl.value});
+          continue;
+        }
+        if(!r.deleted)activeOrigOrder.push(r.originName);
+        const renamed=r.name.trim()!==r.originName;
+        const dayMod=this.isRowDayModified(r);
+        if(r.deleted||renamed||dayMod){
+          origEdits.push({
+            originName:r.originName,wasOriginDuplicate:r.wasOriginDuplicate,
+            deleted:r.deleted,renamed,name:r.name,
+            dayMod,start:r.startEl?r.startEl.value:"",end:r.endEl.value,clearProblem:r.clearProblem
+          });
+        }
+      }
+      const survivingOrig=origNames.filter(n=>activeOrigOrder.includes(n));
+      const reordered=activeOrigOrder.length===survivingOrig.length&&activeOrigOrder.some((n,i)=>n!==survivingOrig[i]);
+      return {origEdits,added,reordered,activeOrigOrder,prevOrigNames:origNames.slice()};
+    };
+    const removedUnmatched=new Map();
+    for(const u of this.unmatchedRows){
+      if(!u.removed)continue;
+      const k=u.prop+"\0"+JSON.stringify(u.raw);
+      removedUnmatched.set(k,(removedUnmatched.get(k)||0)+1);
+    }
+    return {
+      oldMeta:{...this.initialMeta},
+      catEdited,catVal:this.catEl?this.catEl.value:"",
+      descEdited,descVal:this.descEl?this.descEl.value:"",
+      tasks:snapGroup(this.taskRows,this.taskOrigNames),
+      milestones:snapGroup(this.milestoneRows,this.milestoneOrigNames),
+      removedUnmatched
+    };
+  }
+  async loadFromDisk({initial=false,preserveEdits=false}={}){
+    const lang=this.lang;
+    const path=this.builtin?TEMPLATE_FOLDER+"/"+safeName(this.initialTpl.name,lang)+".md":(this.base?.path||this.initialTpl.path);
+    this.loading=true;
+    if(this.saveBtn)this.saveBtn.disabled=true;
+    if(this.reloadBtn)this.reloadBtn.disabled=true;
+    try{
+      const disk=await this.templates.readRaw(path);
+      if(!this.alive())return false;
+      this.builtin=false;
+      if(this.builtinNote)this.builtinNote.hidden=true;
+      // Include input made while the vault read was pending.
+      const saved=preserveEdits?this.captureEditsForReload():null;
+      this.base=disk;
+      this.renderEditorContent(disk.tpl,disk.fm,{forCreate:false});
+      this.missingPanel.empty();this.missingPanel.hidden=true;
+      if(saved){
+        const notes=[];
+        const blank=t(lang,"revisionBlank");
+        const fmtVal=(s,e,isMark)=>isMark?(e||blank):(s?s+"-"+e:(e||blank));
+        if(saved.catEdited){
+          const diskCat=disk.tpl.category;
+          this.catEl.value=saved.catVal;
+          if(diskCat!==saved.oldMeta.category&&diskCat!==saved.catVal.trim()){
+            notes.push(t(lang,"tplReloadCategoryConflict",{mine:saved.catVal.trim()||blank,other:diskCat||blank}));
+          }
+        }
+        if(saved.descEdited){
+          const diskDesc=disk.tpl.description;
+          this.descEl.value=saved.descVal;
+          if(diskDesc!==saved.oldMeta.description&&diskDesc!==saved.descVal.trim()){
+            notes.push(t(lang,"tplReloadDescConflict"));
+          }
+        }
+        const applyGroup=(snap,kind)=>{
+          const isMark=kind==="milestone";
+          const rows=isMark?this.milestoneRows:this.taskRows;
+          const listEl=isMark?this.milestoneListEl:this.taskListEl;
+          const kindLabel=t(lang,isMark?"daysMark":"daysTask");
+          const byName=new Map();
+          for(const r of rows){
+            if(!byName.has(r.originName))byName.set(r.originName,[]);
+            byName.get(r.originName).push(r);
+          }
+          const describeEdit=ed=>{
+            const parts=[];
+            if(ed.deleted)parts.push(t(lang,"tplReloadDeletedDetail"));
+            else{
+              if(ed.renamed)parts.push(t(lang,"tplReloadRenamedDetail",{name:ed.name.trim()||blank}));
+              if(ed.dayMod)parts.push(t(lang,"tplReloadDaysDetail",{value:fmtVal(ed.start,ed.end,isMark)}));
+            }
+            return parts.join(t(lang,"listSep"));
+          };
+          for(const ed of snap.origEdits){
+            const matches=byName.get(ed.originName);
+            const detail=describeEdit(ed);
+            if(!matches){
+              if(!ed.deleted)notes.push(t(lang,"tplReloadMissingItem",{kind:kindLabel,name:ed.originName,detail}));
+              continue;
+            }
+            if(matches.length>1||ed.wasOriginDuplicate){
+              notes.push(t(lang,"tplReloadDupItem",{kind:kindLabel,name:ed.originName,detail}));
+              continue;
+            }
+            const target=matches[0];
+            if(ed.deleted){
+              target.deleted=true;
+            }else{
+              if(ed.renamed){target.name=ed.name;target.nameEl.value=ed.name;}
+              if(ed.dayMod){
+                if(!isMark&&target.startEl)target.startEl.value=ed.start;
+                target.endEl.value=ed.end;
+                if(ed.clearProblem&&target.hasProblem){
+                  target.clearProblem=true;
+                  if(target.clearBtn)target.clearBtn.textContent=t(lang,"daysItemUndoBtn");
+                  if(target.clearedHint)target.clearedHint.hidden=false;
+                }
+              }
+            }
+          }
+          if(snap.reordered){
+            const uniqueNew=new Map();
+            for(const [k,arr] of byName.entries())if(arr.length===1)uniqueNew.set(k,arr[0]);
+            const placed=new Set(),ordered=[];
+            for(const name of snap.activeOrigOrder){
+              const r=uniqueNew.get(name);
+              if(r&&!placed.has(r)){ordered.push(r);placed.add(r);}
+            }
+            for(const r of rows)if(!placed.has(r)){ordered.push(r);placed.add(r);}
+            const diskOrderChanged=disk.tpl[isMark?"milestones":"tasks"].join("\0")!==snap.prevOrigNames.join("\0");
+            if(diskOrderChanged)notes.push(t(lang,"tplReloadOrderConflict",{kind:kindLabel}));
+            rows.splice(0,rows.length,...ordered);
+            syncRowOrder(listEl,rows);
+          }
+          // An insertion belongs between its original neighbours. Keep disk-only
+          // rows in disk order and report gaps we can no longer identify.
+          const originals=rows.filter(r=>!r.deleted);
+          const order=snap.activeOrigOrder;
+          const sameOrder=originals.length===order.length&&originals.every((r,i)=>r.originName===order[i]);
+          const unique=name=>originals.filter(r=>r.originName===name).length===1&&order.indexOf(name)===order.lastIndexOf(name);
+          for(const add of snap.added){
+            const activeCount=rows.filter(r=>!r.deleted).length;
+            const trimmed=add.name.trim();
+            if(activeCount>=30){
+              const detail=add.start||add.end?t(lang,"tplReloadDaysDetail",{value:fmtVal(add.start,add.end,isMark)}):blank;
+              notes.push(t(lang,"tplReloadAddedLimit",{kind:kindLabel,name:trimmed||t(lang,"tplItemBlankLabel"),detail}));
+              continue;
+            }
+            if(trimmed&&byName.has(trimmed)){
+              notes.push(t(lang,"tplReloadAddedExists",{kind:kindLabel,name:trimmed}));
+            }
+            const added=this.addRow(kind,{originName:null,originIndex:null,wasOriginDuplicate:false,name:add.name,start:add.start,end:add.end,initialStart:"",initialEnd:"",origLines:[],hasProblem:false,problemLines:[]});
+            let gap=add.gap;
+            if(!sameOrder){
+              const left=order[gap-1],right=order[gap];
+              const before=left===undefined?-1:originals.findIndex(r=>r.originName===left);
+              const after=right===undefined?originals.length:originals.findIndex(r=>r.originName===right);
+              if((left!==undefined&&!unique(left))||(right!==undefined&&!unique(right))||after!==before+1){
+                notes.push(t(lang,"tplReloadPosition",{kind:kindLabel,name:trimmed||blank,n:add.position}));
+              }
+              gap=add.gap===0?0:after>=0?after:before>=0?before+1:originals.length;
+            }
+            // addRow appends. Insert before the next original, after any
+            // earlier additions in this same gap.
+            if(originals[gap]){
+              rows.pop();
+              rows.splice(rows.indexOf(originals[gap]),0,added);
+            }
+          }
+          if(snap.added.length)syncRowOrder(listEl,rows);
+          this.refreshGroupState(kind);
+        };
+        applyGroup(saved.tasks,"task");
+        applyGroup(saved.milestones,"milestone");
+        for(const u of this.unmatchedRows){
+          const k=u.prop+"\0"+JSON.stringify(u.raw);
+          const count=saved.removedUnmatched.get(k)||0;
+          if(count>0){
+            saved.removedUnmatched.set(k,count-1);
+            u.removed=true;
+            u.btn.textContent=t(lang,"daysUnmatchedUndoBtn");
+            u.rowEl.setAttribute("data-removed","true");
+          }
+        }
+        if(notes.length){
+          this.missingPanel.hidden=false;
+          this.missingPanel.createEl("p",{cls:"pb-days-missing-title",text:t(lang,"tplReloadHeading")});
+          for(const line of notes)this.missingPanel.createEl("p",{cls:"pb-muted",text:line});
+        }
+        this.statusEl.textContent=t(lang,notes.length?"tplReloadReview":"tplReloadedNotice");
+        this.statusEl.hidden=false;
+      }
+      if(disk.nonListError){
+        this.nonListBlocked=true;
+        this.errorEl.textContent=errText(disk.nonListError,lang);
+        this.reloadPanel.hidden=false;
+        this.saveBtn.disabled=true;
+      }else{
+        this.nonListBlocked=false;
+        this.errorEl.textContent="";
+        this.reloadPanel.hidden=true;
+        this.saveBtn.disabled=false;
+      }
+      return true;
+    }catch(e){
+      if(!this.alive())return false;
+      if(initial){this.bodyEl.empty();this.nonListBlocked=true;}
+      this.errorEl.textContent=errText(e,lang);
+      this.reloadPanel.hidden=false;
+      this.saveBtn.disabled=initial||this.nonListBlocked;
+      return false;
+    }finally{
+      this.loading=false;
+      if(!this.closed){
+        if(this.reloadBtn)this.reloadBtn.disabled=false;
+        if(this.saveBtn)this.saveBtn.disabled=this.nonListBlocked||(!this.builtin&&!this.base);
+      }
+    }
+  }
+  validateAndBuild(){
+    const lang=this.lang;
+    let firstBad=null;
+    const markErr=(errEl,msg,focusEl)=>{
+      errEl.textContent=msg;errEl.hidden=false;
+      if(!firstBad)firstBad=focusEl;
+    };
+    if(this.nameErrEl){this.nameErrEl.textContent="";this.nameErrEl.hidden=true;}
+    this.catErrEl.textContent="";this.catErrEl.hidden=true;
+    this.descErrEl.textContent="";this.descErrEl.hidden=true;
+    this.itemsErrEl.textContent="";this.itemsErrEl.hidden=true;
+    let tplName=this.mode==="edit"?this.initialTpl.name:"";
+    if(this.mode==="create"){
+      const rawName=this.nameEl.value;
+      const nameErr=validateTemplateName(rawName);
+      if(nameErr)markErr(this.nameErrEl,t(lang,nameErr),this.nameEl);
+      else{
+        const existing=this.templates.findExistingPath(rawName);
+        if(existing)markErr(this.nameErrEl,t(lang,"errTemplateExists",{path:existing}),this.nameEl);
+        else tplName=rawName.normalize("NFC");
+      }
+    }
+    const cat=this.catEl.value.trim();
+    if(!cat)markErr(this.catErrEl,t(lang,"tplErrCategoryBlank"),this.catEl);
+    else if(cat.length>60||/[\r\n]/.test(cat))markErr(this.catErrEl,t(lang,"tplErrCategoryFormat"),this.catEl);
+    const desc=this.descEl.value.trim();
+    if(desc.length>1000)markErr(this.descErrEl,t(lang,"tplErrDescLength"),this.descEl);
+
+    const validateGroup=(rows,milestone)=>{
+      const active=rows.filter(r=>!r.deleted);
+      const prop=milestone?"pb_template_milestone_days":"pb_template_task_days";
+      const unmatchedByName=new Map();
+      for(const u of this.unmatchedRows){
+        if(u.removed||u.prop!==prop)continue;
+        const uname=unmatchedDayLineName(u.raw);
+        if(uname&&!unmatchedByName.has(uname))unmatchedByName.set(uname,u.displayText);
+      }
+      const byName=new Map();
+      for(const r of active){
+        const tr=r.name.trim();
+        if(tr){if(!byName.has(tr))byName.set(tr,[]);byName.get(tr).push(r);}
+      }
+      const seenNames=new Set();
+      if(active.length>30)markErr(this.itemsErrEl,t(lang,"tplErrItemLimit"),active[30].nameEl);
+      for(const r of rows){r.errEl.textContent="";r.errEl.hidden=true;r._parsed=null;}
+      for(const r of active){
+        const trimmed=r.name.trim();
+        if(!trimmed){markErr(r.errEl,t(lang,"tplErrItemNameBlank"),r.nameEl);continue;}
+        if(trimmed.length>120||/[\r\n]/.test(trimmed)){markErr(r.errEl,t(lang,"tplErrItemNameLength"),r.nameEl);continue;}
+        const same=byName.get(trimmed)||[];
+        if(same.length>1){
+          const isOrigDup=r.wasOriginDuplicate&&r.originName===trimmed;
+          const isUntouchedOriginal=r.originName===trimmed&&!isOrigDup;
+          const origDupCount=same.filter(x=>x.wasOriginDuplicate&&x.originName===trimmed).length;
+          if(!isOrigDup&&!isUntouchedOriginal&&(origDupCount>0||same.some(x=>x!==r&&x.originName===trimmed)||seenNames.has(trimmed))){
+            markErr(r.errEl,t(lang,"tplErrItemDuplicate"),r.nameEl);
+            seenNames.add(trimmed);
+            continue;
+          }
+        }
+        seenNames.add(trimmed);
+        if(unmatchedByName.has(trimmed)){
+          markErr(r.errEl,t(lang,"tplErrMatchUnmatched",{raw:unmatchedByName.get(trimmed)}),r.nameEl);
+          continue;
+        }
+        if(r.disabled)continue;
+        if(!milestone){
+          const s=normalizeDayInput(r.startEl.value),e=normalizeDayInput(r.endEl.value);
+          if(s||e){
+            const sn=s?parseTemplateDayInt(s):null,en=e?parseTemplateDayInt(e):null;
+            if(s&&sn===null){markErr(r.errEl,t(lang,"daysErrInt"),r.startEl);continue;}
+            if(!e){markErr(r.errEl,t(lang,"daysErrNeedDue"),r.endEl);continue;}
+            if(en===null){markErr(r.errEl,t(lang,"daysErrInt"),r.endEl);continue;}
+            if(sn!==null&&sn>en){markErr(r.errEl,t(lang,"daysErrOrder"),r.startEl);continue;}
+            r._parsed={start:sn,end:en};
+          }
+        }else{
+          const d=normalizeDayInput(r.endEl.value);
+          if(d){
+            const dn=parseTemplateDayInt(d);
+            if(dn===null){markErr(r.errEl,t(lang,"daysErrInt"),r.endEl);continue;}
+            r._parsed={start:null,end:dn};
+          }
+        }
+      }
+      return active;
+    };
+    const activeTasks=validateGroup(this.taskRows,false);
+    const activeMarks=validateGroup(this.milestoneRows,true);
+    if(activeTasks.length+activeMarks.length===0){
+      markErr(this.itemsErrEl,t(lang,"tplErrNeedItem"),this.addTaskBtn);
+    }
+    if(firstBad){
+      firstBad.focus?.();
+      firstBad.scrollIntoView?.({block:"nearest"});
+      return null;
+    }
+
+    const nextTaskNames=activeTasks.map(r=>r.name.trim());
+    const nextMarkNames=activeMarks.map(r=>r.name.trim());
+    const itemMap={
+      originalTasks:this.taskOrigNames,originalMilestones:this.milestoneOrigNames,
+      tasks:activeTasks.map(r=>({name:r.name.trim(),originName:r.originName,originIndex:r.originIndex})),
+      milestones:activeMarks.map(r=>({name:r.name.trim(),originName:r.originName,originIndex:r.originIndex}))
+    };
+
+    if(this.mode==="create"||this.builtin){
+      const nextTaskDaysList=activeTasks.map(r=>formatTemplateDayLine(r.name.trim(),r._parsed?r._parsed.start:null,r._parsed?r._parsed.end:null));
+      const nextMarkDaysList=activeMarks.map(r=>formatTemplateDayLine(r.name.trim(),null,r._parsed?r._parsed.end:null));
+      const nextTaskDays=templateDays(nextTaskDaysList,nextTaskNames,false,[]);
+      const nextMarkDays=templateDays(nextMarkDaysList,nextMarkNames,true,[]);
+      const changed=this.mode==="create"?true:this.hasBodyChanges();
+      return {
+        changed,
+        tplData:{name:tplName,category:cat,description:desc,tasks:nextTaskNames,milestones:nextMarkNames},
+        nextTaskDaysList,nextMarkDaysList,patch:null,itemMap,
+        nextTpl:{name:tplName,category:cat,description:desc,tasks:nextTaskNames,milestones:nextMarkNames,taskDays:nextTaskDays,milestoneDays:nextMarkDays}
+      };
+    }
+
+    const buildDaysList=(rawList,rows,prop)=>{
+      const removedUnmatched=new Set();
+      for(const u of this.unmatchedRows)if(u.removed&&u.prop===prop)removedUnmatched.add(u.index);
+      const indexOwner=new Map();
+      const dupGroups=new Map();
+      for(const r of rows){
+        if(r.originName===null)continue;
+        if(r.wasOriginDuplicate){
+          if(!dupGroups.has(r.originName))dupGroups.set(r.originName,[]);
+          dupGroups.get(r.originName).push(r);
+        }else{
+          for(const l of r.origLines)indexOwner.set(l.index,{type:"row",row:r});
+        }
+      }
+      for(const [origName,grp] of dupGroups.entries()){
+        const survivingSame=grp.filter(r=>!r.deleted&&r.name.trim()===origName);
+        const lines=grp[0]?.origLines||[];
+        for(const l of lines){
+          if(survivingSame.length>=2)indexOwner.set(l.index,{type:"keepDup"});
+          else if(survivingSame.length===1)indexOwner.set(l.index,{type:"row",row:survivingSame[0]});
+          else indexOwner.set(l.index,{type:"drop"});
+        }
+      }
+      const out=[],placedUids=new Set();
+      for(let i=0;i<rawList.length;i++){
+        if(removedUnmatched.has(i))continue;
+        const owner=indexOwner.get(i);
+        if(!owner||owner.type==="keepDup"){out.push(rawList[i]);continue;}
+        if(owner.type==="drop")continue;
+        const r=owner.row;
+        if(r.deleted)continue;
+        if(this.isRowDayModified(r)){
+          if(!placedUids.has(r.uid)){
+            out.push(formatTemplateDayLine(r.name.trim(),r._parsed?r._parsed.start:null,r._parsed?r._parsed.end:null));
+            placedUids.add(r.uid);
+          }
+          continue;
+        }
+        if(r.name.trim()!==r.originName){
+          out.push(renameRawDayLine(rawList[i],r.name.trim()));
+          continue;
+        }
+        out.push(rawList[i]);
+      }
+      for(const r of rows){
+        if(r.deleted||r.disabled||placedUids.has(r.uid))continue;
+        const needNew=r.originName===null?(r._parsed&&r._parsed.end!==null):this.isRowDayModified(r);
+        if(needNew){
+          out.push(formatTemplateDayLine(r.name.trim(),r._parsed?r._parsed.start:null,r._parsed?r._parsed.end:null));
+          placedUids.add(r.uid);
+        }
+      }
+      const changed=out.length!==rawList.length||out.some((v,idx)=>v!==rawList[idx]);
+      return {list:out,changed};
+    };
+
+    const nextTasksRaw=activeTasks.map(r=>(r.originName!==null&&r.name.trim()===r.originName)?r.originRawName:r.name.trim());
+    const nextMarksRaw=activeMarks.map(r=>(r.originName!==null&&r.name.trim()===r.originName)?r.originRawName:r.name.trim());
+    const tasksListChanged=nextTasksRaw.length!==this.baseTaskRawList.length||nextTasksRaw.some((v,i)=>v!==this.baseTaskRawList[i]);
+    const marksListChanged=nextMarksRaw.length!==this.baseMarkRawList.length||nextMarksRaw.some((v,i)=>v!==this.baseMarkRawList[i]);
+    const taskDaysRes=buildDaysList(this.taskInfo.list,this.taskRows,"pb_template_task_days");
+    const markDaysRes=buildDaysList(this.markInfo.list,this.milestoneRows,"pb_template_milestone_days");
+    const patch={};
+    if(cat!==this.initialMeta.category)patch.category=cat;
+    if(desc!==this.initialMeta.description)patch.description=desc;
+    if(tasksListChanged)patch.pb_template_tasks=nextTasksRaw;
+    if(marksListChanged)patch.pb_template_milestones=nextMarksRaw;
+    if(taskDaysRes.changed)patch.pb_template_task_days=taskDaysRes.list;
+    if(markDaysRes.changed)patch.pb_template_milestone_days=markDaysRes.list;
+
+    const nextTaskDays=templateDays(taskDaysRes.list,nextTaskNames,false,[]);
+    const nextMarkDays=templateDays(markDaysRes.list,nextMarkNames,true,[]);
+    return {
+      // Moving identical rows can change the form without changing any bytes.
+      changed:Object.keys(patch).length>0||[activeTasks,activeMarks].some(group=>group.some((r,i)=>r.originIndex!==i)),
+      patch,itemMap,
+      nextTpl:{name:tplName,category:cat,description:desc,tasks:nextTaskNames,milestones:nextMarkNames,taskDays:nextTaskDays,milestoneDays:nextMarkDays}
+    };
+  }
+  async save(skipLostConfirm=false){
+    if(this.busy||this.loading||this.nonListBlocked||!this.alive())return;
+    if(this.mode==="edit"&&!this.builtin&&!this.base)return;
+    this.hideConfirm();
+    this.statusEl.hidden=true;this.statusEl.textContent="";
+    this.errorEl.textContent="";
+    const plan=this.validateAndBuild();
+    if(!plan)return;
+    if(!plan.changed){
+      new Notice(t(this.lang,"tplNoChangesNotice"));
+      this.close(true);
+      return;
+    }
+    if(!skipLostConfirm&&typeof this.getLostManualDates==="function"){
+      const lost=this.getLostManualDates(plan.nextTpl,plan.itemMap);
+      if(lost.length){
+        this.showLostDatesConfirm(lost);
+        return;
+      }
+    }
+    this.busy=true;
+    this.saveBtn.disabled=this.cancelBtn.disabled=true;
+    if(this.reloadBtn)this.reloadBtn.disabled=true;
+    try{
+      const created=this.mode==="create"||this.builtin;
+      const result=created
+        ?await this.templates.createTemplate(plan.tplData,plan.nextTaskDaysList,plan.nextMarkDaysList,this.lang)
+        :await this.templates.saveTemplate(this.base,plan.patch);
+      if(!this.alive())return;
+      new Notice(t(this.lang,created?"tplCreatedNotice":"tplSavedNotice",{path:result.path}));
+      try{await this.onSaved?.({...result,mode:this.mode,created,itemMap:plan.itemMap});}
+      finally{if(!this.closed)this.close(true);}
+    }catch(e){
+      if(!this.alive())return;
+      this.errorEl.textContent=errText(e,this.lang,"errTemplateEditSaveFailed");
+      if(this.mode==="edit"&&TEMPLATE_DAYS_CONFLICT_KEYS.has(e?.pbKey))this.reloadPanel.hidden=false;
+      if(this.mode==="create"&&e?.pbKey==="errTemplateExists"&&this.nameErrEl){
+        this.nameErrEl.textContent=errText(e,this.lang);this.nameErrEl.hidden=false;
+        this.nameEl?.focus?.();
+      }
+      this.errorEl.scrollIntoView?.({block:"nearest"});
+    }finally{
+      this.busy=false;
+      if(!this.closed){
+        this.cancelBtn.disabled=false;
+        this.saveBtn.disabled=this.nonListBlocked||(this.mode==="edit"&&!this.builtin&&!this.base);
+        if(this.reloadBtn)this.reloadBtn.disabled=false;
+      }
+    }
+  }
+  onOpen(){
+    this.closed=false;
+    this.store.activeDaysModals?.add(this);
+    const root=this.contentEl,prefs=readDisplay(this.displayApp),lang=this.lang;
+    root.empty();root.addClass("pb-modal");root.addClass("pb-days-modal");root.addClass("pb-tpl-editor-modal");applyModalDisplay(this,prefs);
+    root.createEl("h2",{text:this.mode==="create"?t(lang,"tplModalNewTitle"):t(lang,"tplModalEditTitle",{name:this.initialTpl.name})});
+    root.createEl("p",{cls:"pb-muted",text:t(lang,this.mode==="create"?"tplModalNewIntro":"tplModalEditIntro")});
+    if(this.mode==="create"){
+      const topSec=root.createDiv({cls:"pb-days-section pb-tpl-create-head"});
+      this.nameEl=field(topSec,t(lang,"tplFieldName"),"input",{type:"text",placeholder:t(lang,"tplFieldNamePlaceholder")});
+      this.nameHintEl=topSec.createEl("p",{cls:"pb-muted pb-tpl-name-hint"});this.nameHintEl.hidden=true;
+      this.nameErrEl=topSec.createEl("p",{cls:"pb-error pb-days-item-error",attr:{role:"alert"}});this.nameErrEl.hidden=true;
+      this.nameEl.addEventListener("input",()=>{
+        this.nameErrEl.textContent="";this.nameErrEl.hidden=true;
+        this.updateNameHint();
+        if(this.confirmMode)this.hideConfirm();
+      });
+      this.startSelect=field(topSec,t(lang,"tplFieldStartFrom"),"select");
+      if(this.sourceTpl)addOption(this.startSelect,"current",t(lang,"tplStartCurrent",{name:this.sourceTpl.name}));
+      addOption(this.startSelect,"blank",t(lang,"tplStartBlank"));
+      this.startSelect.value=this.startMode;
+      this.startSelect.addEventListener("change",()=>{
+        if(this.loading){this.startSelect.value=this.startMode;return;}
+        const nextMode=this.startSelect.value;
+        if(nextMode===this.startMode)return;
+        if(this.hasBodyChanges()){
+          this.showStartSwitchConfirm(nextMode,this.startMode);
+          return;
+        }
+        this.applyStartMode(nextMode);
+      });
+    }else if(this.builtin){
+      const targetPath=TEMPLATE_FOLDER+"/"+safeName(this.initialTpl.name,lang)+".md";
+      this.builtinNote=root.createEl("p",{cls:"pb-muted pb-days-builtin",text:t(lang,"daysModalBuiltinNote",{path:targetPath})});
+    }
+    this.bodyEl=root.createDiv({cls:"pb-days-body"});
+    this.missingPanel=root.createDiv({cls:"pb-revision pb-days-missing"});this.missingPanel.hidden=true;
+    this.statusEl=root.createEl("p",{cls:"pb-muted pb-days-status",attr:{role:"status","aria-live":"polite"}});this.statusEl.hidden=true;
+    this.errorEl=root.createEl("p",{cls:"pb-error pb-days-error",attr:{role:"alert","aria-live":"polite"}});
+    this.reloadPanel=root.createDiv({cls:"pb-revision pb-days-reload-panel"});this.reloadPanel.hidden=true;
+    this.reloadBtn=this.reloadPanel.createEl("button",{text:t(lang,"daysReloadBtn"),attr:{type:"button"}});
+    this.reloadBtn.addEventListener("click",()=>{if(!this.busy&&!this.loading&&this.alive())return this.loadFromDisk({preserveEdits:true});});
+    this.confirmPanel=root.createDiv({cls:"pb-revision pb-days-confirm-panel"});this.confirmPanel.hidden=true;
+    root.addClass("pb-has-footer");
+    const actions=root.createDiv({cls:"pb-actions"});
+    this.cancelBtn=actions.createEl("button",{text:t(lang,"cancel"),attr:{type:"button"}});
+    this.saveBtn=actions.createEl("button",{text:t(lang,"tplSaveBtn"),cls:"mod-cta",attr:{type:"button"}});
+    this.cancelBtn.addEventListener("click",()=>this.close());
+    this.saveBtn.addEventListener("click",()=>this.save(false));
+    this._onKeyDown=e=>{
+      if(e.key!=="Escape"||this.closed)return;
+      e.preventDefault();e.stopPropagation();
+      if(this._confirmJustOpened){this.clearConfirmGuard();return;}
+      if(this.confirmMode){
+        if(this.confirmMode==="startSwitch"&&this.startSelect)this.startSelect.value=this.startMode;
+        this.hideConfirm();return;
+      }
+      this.close();
+      this.clearConfirmGuard();
+    };
+    if(typeof document!=="undefined")document.addEventListener("keydown",this._onKeyDown,true);
+    if(this.mode==="create"){
+      if(this.sourceTpl&&this.sourceTpl.path){
+        this.bodyEl.createEl("p",{cls:"pb-muted",text:t(lang,"daysModalLoading")});
+        this.saveBtn.disabled=true;
+        this.ready=this.loadCreateSource();
+      }else{
+        this.applyStartMode(this.startMode);
+        this.ready=Promise.resolve(true);
+      }
+    }else if(this.builtin){
+      this.renderEditorContent(this.initialTpl,{pb_template_tasks:this.initialTpl.tasks,pb_template_milestones:this.initialTpl.milestones,pb_template_task_days:[],pb_template_milestone_days:[]},{forCreate:false});
+      this.ready=Promise.resolve(true);
+    }else{
+      this.bodyEl.createEl("p",{cls:"pb-muted",text:t(lang,"daysModalLoading")});
+      this.saveBtn.disabled=true;
+      this.ready=this.loadFromDisk({initial:true});
+    }
+  }
+  onClose(){
+    this.closed=true;
+    this.clearConfirmGuard();
+    this.store.activeDaysModals?.delete(this);
+    if(this._onKeyDown&&typeof document!=="undefined")document.removeEventListener("keydown",this._onKeyDown,true);
+    this._onKeyDown=null;
+    this.contentEl.empty();
+    this.onClosed?.();
+  }
+}
+
 class ProjectModal extends Modal {
   constructor(app, store, expected, onSaved, categories, parent=null) {
-    super(app); this.displayApp=app; this.store=store; this.expected=expected; this.onSaved=onSaved; this.categories=categories; this.busy=false; this.closed=false; this.parent=parent;
+    super(app); this.displayApp=app; this.store=store; this.expected=expected; this.onSaved=onSaved; this.categories=categories; this.busy=false; this.closed=false; this.parent=parent; this.childModal=null; this._setChildLock=null;
+  }
+  close(force=false){
+    const forced=force===true;
+    if(!forced&&this.childModal&&!this.childModal.closed)return;
+    if(forced&&this.childModal&&!this.childModal.closed)this.childModal.close(true);
+    super.close();
   }
   onOpen() {
     this.closed=false;
@@ -2686,11 +5085,11 @@ class ProjectModal extends Modal {
     });
     const desc=field(basic,t(lang,"fieldProjectDesc"),"textarea",{rows:"4",maxlength:"1000"});
     desc.value=p.description;
-    const template=templateArea?this.templateFields(templateArea,category,desc,lang):null;
     const start=field(timing,t(lang,"fieldStartDate"),"input",{type:"date"});
     start.value=p.pb_start_date;
     const due=field(timing,t(lang,"fieldDueDate"),"input",{type:"date"});
     due.value=p.pb_due_date;
+    const template=templateArea?this.templateFields(templateArea,category,desc,start,due,lang):null;
     const priority=field(timing,t(lang,"priorityLabel"),"select");
     for(const [value,label] of priorityOptions(lang))addOption(priority,value,label);
     priority.value=p.pb_priority;
@@ -2747,12 +5146,18 @@ class ProjectModal extends Modal {
       },
       labels:{title:"fieldProjectTitle",category:"fieldCategoryNew",status:"statusLabel",progress:"fieldProgressPct",description:"fieldProjectDesc",pb_start_date:"fieldStartDate",pb_due_date:"fieldDueDate",pb_priority:"priorityLabel",pb_related_folder:"fieldRelatedFolder",pb_schedule_mode:"fieldScheduleMode",pb_archived:"fieldArchived",pb_related_notes:"fieldSearchNotes"},
       save,cancel,msg,alive:()=>!this.closed}):null;
+    this._setChildLock=locked=>{
+      if(this.closed)return;
+      save.disabled=locked||this.busy||!!recovery?.blocked;
+      cancel.disabled=locked||this.busy;
+    };
     cancel.addEventListener("click",()=>this.close());
     save.addEventListener("click",async()=>{
-      if(this.busy||this.closed||recovery?.blocked)return;
+      if(this.busy||this.closed||recovery?.blocked||(this.childModal&&!this.childModal.closed))return;
       msg.textContent="";
       try{
         if(!progress.value.trim())throw pbError("errProgressRequired");
+        template?.validate();
         const data=normalize({title:title.value,category:category.value,status:status.value,progress:Number(progress.value),description:desc.value,pb_start_date:start.value,pb_due_date:due.value,pb_schedule_mode:scheduleMode?.value||"manual",pb_milestones:template?template.milestones():(this.expected||p).pb_milestones,pb_priority:priority.value,pb_archived:!!archived.checked,pb_related_notes:notePicker.get(),pb_related_folder:folder.value.trim()});
         this.busy=true; save.disabled=cancel.disabled=true;
         let message=t(lang,"projectSaved");
@@ -2772,55 +5177,524 @@ class ProjectModal extends Modal {
         else new Notice(text);
       } finally {
         this.busy=false;
-        if(!this.closed){save.disabled=!!recovery?.blocked;cancel.disabled=false;}
+        const locked=!!(this.childModal&&!this.childModal.closed);
+        if(!this.closed){save.disabled=locked||!!recovery?.blocked;cancel.disabled=locked;}
       }
     });
   }
   // Template picker for new projects. Nothing is written until the form is saved.
-  templateFields(root,category,desc,lang="zh"){
+  templateFields(root,category,desc,start,due,lang="zh"){
     this.templates=new TemplateStore(this.store.app,this.store);
     const normKey=n=>n.normalize("NFC").toLowerCase();
+    const tplKey=tpl=>!tpl?"":(tpl.path?"path:"+tpl.path:"builtin:"+tpl.id);
     let list=builtinTemplates(lang),tasks=[],marks=[],shown=null,applied={category:category.value,description:""};
-    const kept=new Map(); // Entries per template, so switching away and back loses nothing.
+    // Retain scheduled controls themselves: partial native date input cannot
+    // be reconstructed from .value, which is empty until the date is complete.
+    const kept=new Map();
+    // Track explicit edits (including clearing or re-entering the same date)
+    // separately from day 1 calculated by the active template.
+    let schedule=null,content=null,userStart=start.value,startRevision=0,newTplBtn=null,editTplBtn=null,setDaysBtn=null,infoText="",pendingListSync=false;
+    const rememberStart=()=>{
+      if(!incompleteDate(start)){userStart=start.value;startRevision++;}
+    };
+    const incompleteStart=t(lang,"daysInvalid",{name:t(lang,"modalTabTiming")+" · "+t(lang,"daysStart")});
+    watchDate(start,()=>{
+      rememberStart();
+      if(late.textContent===incompleteStart&&!incompleteDate(start))late.textContent="";
+      schedule?.editStart();
+    });
+    watchDate(due,()=>schedule?.refresh());
     const entries=()=>({off:tasks.map(x=>!x.box.checked),dates:marks.map(m=>m.date.value)});
-    const select=field(root,t(lang,"fieldTemplate"),"select"),detail=root.createDiv({cls:"pb-template-detail"}),late=root.createEl("p",{cls:"pb-muted"}),note=root.createEl("p",{cls:"pb-muted"});
+    const select=field(root,t(lang,"fieldTemplate"),"select"),actionBar=root.createDiv({cls:"pb-template-actions"}),detail=root.createDiv({cls:"pb-template-detail"}),late=root.createEl("p",{cls:"pb-muted"}),note=root.createEl("p",{cls:"pb-muted"});
+    const setTemplateControlsDisabled=locked=>{
+      select.disabled=locked;
+      if(newTplBtn)newTplBtn.disabled=locked;
+      if(editTplBtn)editTplBtn.disabled=locked;
+      if(setDaysBtn)setDaysBtn.disabled=locked;
+    };
+    const renderActionBar=tpl=>{
+      actionBar.empty();
+      const locked=!!(this.childModal&&!this.childModal.closed);
+      newTplBtn=actionBar.createEl("button",{cls:"pb-template-new-btn",text:t(lang,"newTemplateBtn"),attr:{type:"button"}});
+      newTplBtn.disabled=locked;
+      newTplBtn.addEventListener("click",()=>openTemplateEditor("create",null,shown));
+      if(tpl){
+        editTplBtn=actionBar.createEl("button",{cls:"pb-template-edit-btn",text:t(lang,"editTemplateBtn"),attr:{type:"button"}});
+        editTplBtn.disabled=locked;
+        editTplBtn.addEventListener("click",()=>openTemplateEditor("edit",tpl,null));
+        const hasItems=tpl.tasks.length>0||tpl.milestones.length>0;
+        if(hasItems){
+          setDaysBtn=actionBar.createEl("button",{cls:"pb-template-days-btn",text:t(lang,"setTemplateDaysBtn"),attr:{type:"button"}});
+          setDaysBtn.disabled=locked;
+          setDaysBtn.addEventListener("click",()=>openDaysEditor(tpl));
+        }else setDaysBtn=null;
+      }else{editTplBtn=null;setDaysBtn=null;}
+    };
+    const findIncompleteDate=()=>{
+      if(schedule)return schedule.incompleteField();
+      const timing=t(lang,"modalTabTiming");
+      if(incompleteDate(start))return {el:start,name:timing+" · "+t(lang,"daysStart")};
+      if(incompleteDate(due))return {el:due,name:timing+" · "+t(lang,"daysDue")};
+      for(const row of marks)if(incompleteDate(row.date))return {el:row.date,name:t(lang,"daysMark")+" · "+row.name};
+      return null;
+    };
+    const renderHeaderBar=(tpl,noticeText="")=>{
+      for(const issue of tpl.issues||[]){
+        detail.createEl("p",{cls:"pb-error",text:issue.key+" · "+issue.value+" — "+t(lang,issue.reason)});
+      }
+      const hasItems=tpl.tasks.length>0||tpl.milestones.length>0;
+      if(tpl.issues?.length&&hasItems){
+        detail.createEl("p",{cls:"pb-muted pb-template-issues-hint",text:t(lang,"templateIssuesFixHint")});
+      }
+      const infoEl=detail.createEl("p",{cls:"pb-muted pb-template-info",text:noticeText});
+      infoEl.hidden=!noticeText;
+      return infoEl;
+    };
+    const buildSaveCopyButton=tpl=>{
+      const copy=detail.createEl("button",{text:t(lang,"saveTemplateCopyBtn"),attr:{type:"button"}});
+      copy.addEventListener("click",async()=>{
+        if(this.closed||(this.childModal&&!this.childModal.closed))return;
+        if(copy.hidden){new Notice(t(lang,"errTemplateExists",{path:TEMPLATE_FOLDER+"/"+safeName(tpl.name,lang)+".md"}));return;}
+        if(copy.disabled)return;
+        copy.disabled=true;
+        try{const path=await this.templates.saveCopy(tpl,lang);new Notice(t(lang,"templateSavedNotice",{path}));copy.hidden=true;detail.createEl("p",{cls:"pb-muted",text:t(lang,"templateSavedLocation",{path})});}
+        catch(e){copy.disabled=false;new Notice(errText(e,lang,"templateSaveFailed"));}
+      });
+    };
+    const mapOldToNew=(oldRows,nextEntries,originalNames)=>{
+      // Match occurrences before applying edits, so deleting or moving a twin
+      // never shifts the surviving rows. Changed counts are ambiguous.
+      const mapped=oldRows.map(()=>null);
+      const indices=new Map();
+      oldRows.forEach((row,i)=>{
+        if(!indices.has(row.name))indices.set(row.name,[]);
+        indices.get(row.name).push(i);
+      });
+      nextEntries.forEach((entry,j)=>{
+        const {originName,originIndex}=entry;
+        const matches=indices.get(originName);
+        if(!matches)return;
+        const origins=originalNames.map((n,i)=>n===originName?i:-1).filter(i=>i>=0);
+        if(origins.length!==matches.length)return;
+        const occurrence=origins.indexOf(originIndex);
+        if(occurrence>=0)mapped[matches[occurrence]]={index:j,name:entry.name};
+      });
+      return mapped;
+    };
+    const refreshTemplateList=async savedTpl=>{
+      try{
+        const r=await this.templates.list(lang);
+        if(this.closed)return false;
+        note.textContent=r.warnings.length?t(lang,r.warnings.length===1?"templateSkippedOne":"templateSkippedOther",{n:r.warnings.length,names:r.warnings.map(p=>p.split("/").pop()).join(t(lang,"listSep"))}):"";
+        list=r.templates.map(x=>x.path===savedTpl.path?savedTpl:x);
+        if(!list.some(x=>x.path===savedTpl.path))list.push(savedTpl);
+      }catch(_){
+        const k=normKey(savedTpl.name);
+        list=list.filter(x=>x.path!==savedTpl.path&&!(x.aliases&&x.aliases.some(a=>normKey(a)===k)));
+        list.push(savedTpl);
+      }
+      pendingListSync=false;
+      return true;
+    };
+    const applyCreatedTemplate=async savedTpl=>{
+      if(!await refreshTemplateList(savedTpl))return;
+      kept.delete(tplKey(savedTpl));
+      fill();
+      select.value=savedTpl.name;
+      show();
+    };
+    const applySavedTemplate=async(oldTpl,savedTpl,itemMap=null,updateMeta=false)=>{
+      const checkedByName=new Map();
+      for(const row of tasks){
+        if(!checkedByName.has(row.name))checkedByName.set(row.name,[]);
+        checkedByName.get(row.name).push(!!row.box.checked);
+      }
+      const wasTimed=!!schedule;
+      const untimedMarkDates=new Map();
+      for(const m of marks){
+        if(!untimedMarkDates.has(m.name))untimedMarkDates.set(m.name,[]);
+        untimedMarkDates.get(m.name).push({value:m.date.value,manual:!!m.date.value});
+      }
+      const rawPrevState=schedule?schedule.snapshot():{
+        mode:"forward",anchorValue:start.value,sourceInfo:{kind:"start"},startManual:false,startValue:start.value,
+        taskDates:new Map(),markDates:untimedMarkDates
+      };
+      let checkedByIdx=null,prevState=rawPrevState;
+      if(itemMap){
+        const taskMap=mapOldToNew(tasks,itemMap.tasks,itemMap.originalTasks);
+        const markMap=mapOldToNew(marks,itemMap.milestones,itemMap.originalMilestones);
+        checkedByIdx=new Array(savedTpl.tasks.length).fill(true);
+        tasks.forEach((row,i)=>{
+          const m=taskMap[i];
+          if(m)checkedByIdx[m.index]=!!row.box.checked;
+        });
+        const newTaskDates=new Map();
+        tasks.forEach((row,i)=>{
+          const m=taskMap[i];
+          if(m&&rawPrevState.taskDates.has(row.name))newTaskDates.set(m.name,rawPrevState.taskDates.get(row.name));
+        });
+        const newMarkByIdx=new Array(savedTpl.milestones.length).fill(null);
+        const occMap=new Map();
+        marks.forEach((row,i)=>{
+          const occ=occMap.get(row.name)||0;
+          occMap.set(row.name,occ+1);
+          const m=markMap[i];
+          if(m)newMarkByIdx[m.index]=rawPrevState.markDates.get(row.name)?.[occ]||{value:"",manual:false};
+        });
+        const newMarkDates=new Map();
+        savedTpl.milestones.forEach((name,j)=>{
+          if(!newMarkDates.has(name))newMarkDates.set(name,[]);
+          newMarkDates.get(name).push(newMarkByIdx[j]||{value:"",manual:false});
+        });
+        let newSourceInfo=rawPrevState.sourceInfo;
+        if(rawPrevState.mode==="backward"){
+          const src=rawPrevState.sourceInfo;
+          let mappedSrc=null;
+          if(src.kind==="task"){
+            const oi=tasks.findIndex(r=>r.name===src.name);
+            if(oi>=0)mappedSrc=taskMap[oi];
+          }else{
+            const oi=marks.findIndex(r=>r.name===src.name);
+            if(oi>=0)mappedSrc=markMap[oi];
+          }
+          newSourceInfo=mappedSrc?{kind:src.kind,name:mappedSrc.name}:{kind:src.kind,name:src.name,deleted:true};
+        }
+        prevState={...rawPrevState,anchorValue:newSourceInfo.deleted?"":rawPrevState.anchorValue,sourceInfo:newSourceInfo,taskDates:newTaskDates,markDates:newMarkDates};
+      }
+      if(!await refreshTemplateList(savedTpl))return;
+      kept.delete(tplKey(oldTpl));
+      kept.delete(tplKey(savedTpl));
+      fill();
+      select.value=savedTpl.name;
+      shown=savedTpl;schedule=null;content=null;tasks=[];marks=[];detail.empty();late.textContent="";infoText="";
+      renderActionBar(savedTpl);
+      if(updateMeta){
+        if(category.value===applied.category){category.value=savedTpl.category;applied.category=category.value;}
+        if(desc.value===applied.description){desc.value=savedTpl.description;applied.description=desc.value;}
+      }
+      const isTimed=!!(savedTpl.taskDays?.size||savedTpl.milestoneDays?.size);
+      const nextChecked=(name,idx)=>{
+        if(checkedByIdx)return checkedByIdx[idx];
+        const q=checkedByName.get(name);return q&&q.length?q.shift():true;
+      };
+      const infoEl=renderHeaderBar(savedTpl,"");
+      if(isTimed){
+        content=detail.createDiv({cls:"pb-template-schedule"});
+        const controls=content.createDiv();
+        if(savedTpl.tasks.length)content.createEl("p",{cls:"pb-template-label",text:t(lang,"templateTasksLabel")});
+        savedTpl.tasks.forEach((name,idx)=>{
+          const row=content.createEl("label",{cls:"pb-template-task"}),box=row.createEl("input",{attr:{type:"checkbox"}});box.checked=nextChecked(name,idx);
+          row.createEl("span",{text:name});
+          const task={name,box};
+          if(savedTpl.taskDays?.has(name)){
+            const dates=content.createDiv({cls:"pb-template-dates"});
+            task.start=field(dates,t(lang,"daysStart"),"input",{type:"date","aria-label":name+" · "+t(lang,"daysStart")});
+            task.due=field(dates,t(lang,"daysDue"),"input",{type:"date","aria-label":name+" · "+t(lang,"daysDue")});
+          }
+          tasks.push(task);
+        });
+        if(savedTpl.milestones.length)content.createEl("p",{cls:"pb-template-label",text:t(lang,"templateMilestonesLabel")});
+        for(const name of savedTpl.milestones){const date=field(content,name,"input",{type:"date"});marks.push({name,date});}
+        schedule=templateSchedule(controls,savedTpl,tasks,marks,start,due,lang,rememberStart,prevState);
+        if(schedule.targetFallback){infoText=schedule.targetFallback;infoEl.textContent=infoText;infoEl.hidden=false;}
+        if(savedTpl.path)content.createEl("p",{cls:"pb-muted",text:t(lang,"templateLocation",{path:savedTpl.path})});
+      }else{
+        if(wasTimed)start.value=userStart;
+        content=detail;
+        if(savedTpl.tasks.length)content.createEl("p",{cls:"pb-template-label",text:t(lang,"templateTasksLabel")});
+        savedTpl.tasks.forEach((name,idx)=>{
+          const row=content.createEl("label",{cls:"pb-template-task"}),box=row.createEl("input",{attr:{type:"checkbox"}});box.checked=nextChecked(name,idx);
+          row.createEl("span",{text:name});
+          tasks.push({name,box});
+        });
+        if(savedTpl.milestones.length)content.createEl("p",{cls:"pb-template-label",text:t(lang,"templateMilestonesLabel")});
+        const markQueues=new Map();
+        for(const [k,arr] of prevState.markDates.entries())markQueues.set(k,[...arr]);
+        for(const name of savedTpl.milestones){
+          const date=field(content,name,"input",{type:"date"});
+          const q=markQueues.get(name),prevM=q&&q.length?q.shift():null;
+          date.value=prevM?.manual?prevM.value:(prevState.mode==="backward"&&!prevState.sourceInfo.deleted&&prevState.sourceInfo.kind==="milestone"&&prevState.sourceInfo.name===name?prevState.anchorValue:"");
+          marks.push({name,date});
+        }
+        if(savedTpl.path)content.createEl("p",{cls:"pb-muted",text:t(lang,"templateLocation",{path:savedTpl.path})});
+      }
+    };
+    const buildLostManualDatesChecker=(nextTpl,itemMap=null)=>{
+      const nextTaskDays=nextTpl.taskDays,nextMarkDays=nextTpl.milestoneDays,nextMilestones=nextTpl.milestones||[];
+      const lost=[];
+      if(!itemMap){
+        const nextMarkCounts=new Map();
+        for(const name of nextMilestones)nextMarkCounts.set(name,(nextMarkCounts.get(name)||0)+1);
+        if(!schedule){
+          for(const row of marks){
+            const left=nextMarkCounts.get(row.name)||0;
+            if(left>0){nextMarkCounts.set(row.name,left-1);continue;}
+            if(row.date.value)lost.push(t(lang,"daysMark")+" · "+row.name+" ("+row.date.value+")");
+          }
+          return lost;
+        }
+        const snap=schedule.snapshot(),nextTimed=nextTaskDays.size>0||nextMarkDays.size>0;
+        for(const row of tasks){
+          if(!row.due||nextTaskDays.has(row.name))continue;
+          const td=snap.taskDates.get(row.name);
+          if(td?.start.manual&&td.start.value)lost.push(t(lang,"daysTask")+" · "+row.name+" · "+t(lang,"daysStart")+" ("+td.start.value+")");
+          if(td?.due.manual&&td.due.value)lost.push(t(lang,"daysTask")+" · "+row.name+" · "+t(lang,"daysDue")+" ("+td.due.value+")");
+        }
+        const markIdx=new Map();
+        for(const row of marks){
+          const idx=markIdx.get(row.name)||0;
+          markIdx.set(row.name,idx+1);
+          const left=nextMarkCounts.get(row.name)||0;
+          if(left>0){nextMarkCounts.set(row.name,left-1);continue;}
+          const entry=snap.markDates.get(row.name)?.[idx];
+          if(entry?.manual&&entry.value)lost.push(t(lang,"daysMark")+" · "+row.name+" ("+entry.value+")");
+        }
+        if(snap.mode==="backward"&&snap.anchorValue){
+          const src=snap.sourceInfo;
+          const srcHasDays=src.kind==="task"?nextTaskDays.has(src.name):nextMarkDays.has(src.name);
+          const srcMarkSurvives=src.kind==="milestone"&&nextMilestones.includes(src.name);
+          let anchorLost=false;
+          if(!nextTimed){
+            anchorLost=!srcMarkSurvives;
+          }else if(!srcHasDays){
+            const nextOpts=[];
+            for(const name of nextMilestones){
+              const d=nextMarkDays.get(name);
+              if(d)nextOpts.push({kind:"milestone",name,day:d.end});
+            }
+            for(const name of nextTpl.tasks||[]){
+              const d=nextTaskDays.get(name);
+              if(d)nextOpts.push({kind:"task",name,day:d.end});
+            }
+            let latestOpt=nextOpts[0]||null;
+            for(const o of nextOpts)if(o.day>latestOpt.day)latestOpt=o;
+            let hasManualTarget=false;
+            if(latestOpt){
+              if(latestOpt.kind==="task"){
+                const td=snap.taskDates.get(latestOpt.name);
+                hasManualTarget=!!(td?.due.manual&&td.due.value);
+              }else{
+                const entry=snap.markDates.get(latestOpt.name)?.[0];
+                hasManualTarget=!!(entry?.manual&&entry.value);
+              }
+            }
+            anchorLost=hasManualTarget&&!srcMarkSurvives;
+          }
+          if(anchorLost){
+            const kindLabel=t(lang,src.kind==="task"?"daysTask":"daysMark");
+            const prefix=src.kind==="task"?kindLabel+" · "+src.name+" · "+t(lang,"daysDue")+" (":kindLabel+" · "+src.name+" (";
+            if(!lost.some(x=>x.startsWith(prefix)))lost.push(kindLabel+" · "+src.name+" · "+t(lang,"daysDeadline")+" ("+snap.anchorValue+")");
+          }
+        }
+        return lost;
+      }
+
+      const taskMap=mapOldToNew(tasks,itemMap.tasks,itemMap.originalTasks);
+      const markMap=mapOldToNew(marks,itemMap.milestones,itemMap.originalMilestones);
+      if(!schedule){
+        marks.forEach((row,i)=>{
+          if(!markMap[i]&&row.date.value)lost.push(t(lang,"daysMark")+" · "+row.name+" ("+row.date.value+")");
+        });
+        return lost;
+      }
+      const snap=schedule.snapshot(),nextTimed=nextTaskDays.size>0||nextMarkDays.size>0;
+      tasks.forEach((row,i)=>{
+        if(!row.due)return;
+        const m=taskMap[i];
+        if(m&&nextTaskDays.has(m.name))return;
+        const td=snap.taskDates.get(row.name);
+        if(td?.start.manual&&td.start.value)lost.push(t(lang,"daysTask")+" · "+row.name+" · "+t(lang,"daysStart")+" ("+td.start.value+")");
+        if(td?.due.manual&&td.due.value)lost.push(t(lang,"daysTask")+" · "+row.name+" · "+t(lang,"daysDue")+" ("+td.due.value+")");
+      });
+      const markOcc=new Map();
+      const newToOldMark=new Map();
+      marks.forEach((row,i)=>{
+        const occ=markOcc.get(row.name)||0;
+        markOcc.set(row.name,occ+1);
+        const m=markMap[i];
+        if(m){
+          if(!newToOldMark.has(m.name))newToOldMark.set(m.name,{oldName:row.name,occ});
+          return;
+        }
+        const entry=snap.markDates.get(row.name)?.[occ];
+        if(entry?.manual&&entry.value)lost.push(t(lang,"daysMark")+" · "+row.name+" ("+entry.value+")");
+      });
+      const newToOldTask=new Map();
+      tasks.forEach((row,i)=>{const m=taskMap[i];if(m&&!newToOldTask.has(m.name))newToOldTask.set(m.name,row.name);});
+      if(snap.mode==="backward"&&snap.anchorValue){
+        const src=snap.sourceInfo;
+        let mappedSrc=null;
+        if(src.kind==="task"){
+          const oi=tasks.findIndex(r=>r.name===src.name);
+          if(oi>=0)mappedSrc=taskMap[oi];
+        }else{
+          const oi=marks.findIndex(r=>r.name===src.name);
+          if(oi>=0)mappedSrc=markMap[oi];
+        }
+        const srcSurvives=!!mappedSrc;
+        const srcHasDays=srcSurvives&&(src.kind==="task"?nextTaskDays.has(mappedSrc.name):nextMarkDays.has(mappedSrc.name));
+        const srcMarkSurvives=src.kind==="milestone"&&srcSurvives;
+        let anchorLost=false;
+        if(!srcSurvives){
+          anchorLost=true;
+        }else if(!nextTimed){
+          anchorLost=!srcMarkSurvives;
+        }else if(!srcHasDays){
+          const nextOpts=[];
+          for(const name of nextMilestones){
+            const d=nextMarkDays.get(name);
+            if(d)nextOpts.push({kind:"milestone",name,day:d.end});
+          }
+          for(const name of nextTpl.tasks||[]){
+            const d=nextTaskDays.get(name);
+            if(d)nextOpts.push({kind:"task",name,day:d.end});
+          }
+          let latestOpt=nextOpts[0]||null;
+          for(const o of nextOpts)if(o.day>latestOpt.day)latestOpt=o;
+          let hasManualTarget=false;
+          if(latestOpt){
+            if(latestOpt.kind==="task"){
+              const origName=newToOldTask.get(latestOpt.name);
+              const td=origName!==undefined?snap.taskDates.get(origName):null;
+              hasManualTarget=!!(td?.due.manual&&td.due.value);
+            }else{
+              const orig=newToOldMark.get(latestOpt.name);
+              const entry=orig?snap.markDates.get(orig.oldName)?.[orig.occ]:null;
+              hasManualTarget=!!(entry?.manual&&entry.value);
+            }
+          }
+          anchorLost=hasManualTarget&&!srcMarkSurvives;
+        }
+        if(anchorLost){
+          const kindLabel=t(lang,src.kind==="task"?"daysTask":"daysMark");
+          const prefix=src.kind==="task"?kindLabel+" · "+src.name+" · "+t(lang,"daysDue")+" (":kindLabel+" · "+src.name+" (";
+          if(!lost.some(x=>x.startsWith(prefix)))lost.push(kindLabel+" · "+src.name+" · "+t(lang,"daysDeadline")+" ("+snap.anchorValue+")");
+        }
+      }
+      return lost;
+    };
+    const openDaysEditor=tpl=>{
+      if(this.closed||this.busy||(this.childModal&&!this.childModal.closed))return;
+      const bad=findIncompleteDate();
+      if(bad){
+        late.textContent=t(lang,"daysIncompleteBeforeEdit",{name:bad.name});
+        bad.el.focus?.();
+        return;
+      }
+      late.textContent="";
+      const dm=new TemplateDaysModal(this.app,this.store,this.templates,tpl,lang,{
+        getLostManualDates:nextTpl=>buildLostManualDatesChecker(nextTpl,null),
+        onSaved:async result=>{await applySavedTemplate(tpl,result.tpl,null,false);},
+        onClosed:()=>{
+          if(this.childModal===dm)this.childModal=null;
+          this._setChildLock?.(false);
+          setTemplateControlsDisabled(false);
+          if(!this.closed&&pendingListSync)applyLoadedTemplates();
+          if(!this.closed)(setDaysBtn||select)?.focus?.();
+        }
+      });
+      this.childModal=dm;
+      this._setChildLock?.(true);
+      setTemplateControlsDisabled(true);
+      dm.open();
+    };
+    const openTemplateEditor=(mode,tpl,sourceTpl)=>{
+      if(this.closed||this.busy||(this.childModal&&!this.childModal.closed))return;
+      const bad=findIncompleteDate();
+      if(bad){
+        late.textContent=t(lang,"tplIncompleteBeforeEdit",{name:bad.name});
+        bad.el.focus?.();
+        return;
+      }
+      late.textContent="";
+      const replacesSource=name=>mode==="create"&&sourceTpl?.aliases?.some(a=>normKey(a)===normKey(name));
+      const em=new TemplateEditorModal(this.app,this.store,this.templates,{
+        mode,tpl,sourceTpl,lang,
+        getLostManualDates:(nextTpl,itemMap)=>mode==="edit"||replacesSource(nextTpl.name)
+          ?buildLostManualDatesChecker(nextTpl,itemMap):[],
+        onSaved:async result=>{
+          if(result.mode==="create"&&!replacesSource(result.tpl.name))await applyCreatedTemplate(result.tpl);
+          else await applySavedTemplate(tpl||sourceTpl,result.tpl,result.itemMap,true);
+        },
+        onClosed:()=>{
+          if(this.childModal===em)this.childModal=null;
+          this._setChildLock?.(false);
+          setTemplateControlsDisabled(false);
+          if(!this.closed&&pendingListSync)applyLoadedTemplates();
+          if(!this.closed)(mode==="edit"?(editTplBtn||newTplBtn||select):(newTplBtn||select))?.focus?.();
+        }
+      });
+      this.childModal=em;
+      this._setChildLock?.(true);
+      setTemplateControlsDisabled(true);
+      em.open();
+    };
     const show=()=>{
-      if(shown)kept.set(shown,entries());
+      const tpl=list.find(x=>x.name===select.value)||null;
+      if((schedule||kept.get(tplKey(tpl))?.schedule)&&incompleteDate(start)){
+        select.value=shown?.name||"";
+        late.textContent=incompleteStart;
+        return;
+      }
+      if(schedule){
+        kept.set(tplKey(shown),{schedule,content,tasks,marks,start:start.value,startRevision,infoText});
+        start.value=userStart;
+      }else{
+        if(start.value!==userStart)rememberStart();
+        if(shown)kept.set(tplKey(shown),entries());
+      }
+      schedule=null;infoText="";
       detail.empty();late.textContent="";tasks=[];marks=[];
-      const tpl=shown=list.find(x=>x.name===select.value)||null,old=kept.get(tpl);
+      shown=tpl;
+      renderActionBar(tpl);
+      const old=kept.get(tplKey(tpl));
       // Replace only what a template filled in, never what the user typed.
       if(category.value===applied.category){category.value=tpl?tpl.category:this.initialCategory;applied.category=category.value;}
       if(desc.value===applied.description){desc.value=tpl?tpl.description:"";applied.description=desc.value;}
       if(!tpl)return;
-      if(tpl.tasks.length)detail.createEl("p",{cls:"pb-template-label",text:t(lang,"templateTasksLabel")});
+      if(old?.schedule){
+        infoText=old.infoText||"";
+        renderHeaderBar(tpl,infoText);
+        ({tasks,marks,content,schedule}=old);
+        detail.appendChild(content);
+        schedule.resume(old.start,startRevision!==old.startRevision);
+        return;
+      }
+      const timed=tpl.taskDays?.size||tpl.milestoneDays?.size;
+      renderHeaderBar(tpl,"");
+      content=timed?detail.createDiv({cls:"pb-template-schedule"}):detail;
+      const controls=timed?content.createDiv():null;
+      if(tpl.tasks.length)content.createEl("p",{cls:"pb-template-label",text:t(lang,"templateTasksLabel")});
       for(const name of tpl.tasks){
-        const row=detail.createEl("label",{cls:"pb-template-task"}),box=row.createEl("input",{attr:{type:"checkbox"}});box.checked=!old?.off[tasks.length];
-        row.createEl("span",{text:name});tasks.push({name,box});
+        const row=content.createEl("label",{cls:"pb-template-task"}),box=row.createEl("input",{attr:{type:"checkbox"}});box.checked=!old?.off[tasks.length];
+        row.createEl("span",{text:name});
+        const task={name,box};
+        if(tpl.taskDays?.has(name)){
+          const dates=content.createDiv({cls:"pb-template-dates"});
+          task.start=field(dates,t(lang,"daysStart"),"input",{type:"date","aria-label":name+" · "+t(lang,"daysStart")});
+          task.due=field(dates,t(lang,"daysDue"),"input",{type:"date","aria-label":name+" · "+t(lang,"daysDue")});
+        }
+        tasks.push(task);
       }
-      if(tpl.milestones.length)detail.createEl("p",{cls:"pb-template-label",text:t(lang,"templateMilestonesLabel")});
-      for(const name of tpl.milestones){const date=field(detail,name,"input",{type:"date"});date.value=old?.dates[marks.length]||"";marks.push({name,date});}
-      if(tpl.path)detail.createEl("p",{cls:"pb-muted",text:t(lang,"templateLocation",{path:tpl.path})});
-      else{
-        const copy=detail.createEl("button",{text:t(lang,"saveTemplateCopyBtn"),attr:{type:"button"}});
-        copy.addEventListener("click",async()=>{
-          if(this.closed)return;
-          if(copy.hidden){new Notice(t(lang,"errTemplateExists",{path:TEMPLATE_FOLDER+"/"+safeName(tpl.name,lang)+".md"}));return;}
-          if(copy.disabled)return;
-          copy.disabled=true;
-          try{const path=await this.templates.saveCopy(tpl,lang);new Notice(t(lang,"templateSavedNotice",{path}));copy.hidden=true;detail.createEl("p",{cls:"pb-muted",text:t(lang,"templateSavedLocation",{path})});}
-          catch(e){copy.disabled=false;new Notice(errText(e,lang,"templateSaveFailed"));}
-        });
-      }
+      if(tpl.milestones.length)content.createEl("p",{cls:"pb-template-label",text:t(lang,"templateMilestonesLabel")});
+      for(const name of tpl.milestones){const date=field(content,name,"input",{type:"date"});date.value=old?.dates[marks.length]||"";marks.push({name,date});}
+      if(timed)schedule=templateSchedule(controls,tpl,tasks,marks,start,due,lang,rememberStart);
+      if(tpl.path)content.createEl("p",{cls:"pb-muted",text:t(lang,"templateLocation",{path:tpl.path})});
+      else buildSaveCopyButton(tpl);
     };
     const fill=()=>{const current=select.value;select.empty();addOption(select,"",t(lang,"optNoTemplate"));for(const tpl of list)addOption(select,tpl.name,tpl.name);select.value=list.some(x=>x.name===current)?current:"";};
-    this.initialCategory=category.value;fill();select.value="";
-    select.addEventListener("change",show);
-    this.templatesReady=this.templates.list(lang).then(r=>{
-      if(this.closed)return;
-      if(r.warnings.length)note.textContent=t(lang,r.warnings.length===1?"templateSkippedOne":"templateSkippedOther",{n:r.warnings.length,names:r.warnings.map(p=>p.split("/").pop()).join(t(lang,"listSep"))});
-      list=r.templates;fill();
+    const applyLoadedTemplates=()=>{
+      pendingListSync=false;
+      fill();
       // The user picked a built-in one before their own note of the same name (in either language) was read.
       if(shown&&!list.includes(shown)){
+        const sameBuiltin=!shown.path&&list.find(x=>!x.path&&x.id===shown.id);
+        if(sameBuiltin){
+          shown=sameBuiltin;
+          select.value=sameBuiltin.name;
+          renderActionBar(sameBuiltin);
+          return;
+        }
         const now=entries();
         if(now.off.some(Boolean)||now.dates.some(Boolean)||marks.some(m=>m.date.validity?.badInput))late.textContent=t(lang,"templateLateOwned",{name:shown.name});
         else{
@@ -2829,11 +5703,21 @@ class ProjectModal extends Modal {
           shown=null;show();
         }
       }
+    };
+    this.initialCategory=category.value;fill();select.value="";renderActionBar(null);
+    select.addEventListener("change",show);
+    this.templatesReady=this.templates.list(lang).then(r=>{
+      if(this.closed)return;
+      if(r.warnings.length)note.textContent=t(lang,r.warnings.length===1?"templateSkippedOne":"templateSkippedOther",{n:r.warnings.length,names:r.warnings.map(p=>p.split("/").pop()).join(t(lang,"listSep"))});
+      list=r.templates;
+      if(this.childModal&&!this.childModal.closed){pendingListSync=true;return;}
+      applyLoadedTemplates();
     }).catch(e=>{if(!this.closed)note.textContent=t(lang,"templateLoadFailed",{message:errText(e,lang)});});
     return {
-      tasks:()=>tasks.filter(x=>x.box.checked).map(x=>x.name),
+      validate:()=>schedule?.validate(),
+      tasks:()=>tasks.filter(x=>x.box.checked).map(x=>({title:x.name,pb_start_date:x.start?.value,pb_due_date:x.due?.value})),
       milestones:()=>{
-        const bad=marks.find(m=>m.date.validity?.badInput);
+        const bad=marks.find(m=>incompleteDate(m.date));
         if(bad)throw pbError("errTemplateMilestoneIncomplete",{name:bad.name});
         return marks.filter(m=>m.date.value).map(m=>({title:m.name,date:m.date.value,done:false}));
       }
@@ -3357,22 +6241,18 @@ function mergeCategoryColorEntries(rawList,category,nextColor){
   const out=[];let placed=false;
   for(const item of src){
     if(matches(item)){
-      if(!placed){out.push({category:cat,color:nextColor});placed=true;}
+      if(!placed){out.push({...item,category:cat,color:nextColor});placed=true;}
     }else out.push(item);
   }
   if(!placed)out.push({category:cat,color:nextColor});
   return out;
 }
+// Only skip quotes at the beginning of a scalar. Apostrophes in plain
+// names (Bob's) must not hide a trailing comment. Refuse ambiguous lines.
 function hasUnquotedYamlComment(s){
-  let quote="",escaped=false;
-  for(let i=0;i<s.length;i++){
-    const c=s[i];
-    if(quote==='"'){if(escaped)escaped=false;else if(c==="\\")escaped=true;else if(c==='"')quote="";continue;}
-    if(quote==="'"){if(c==="'"&&s[i+1]==="'"){i++;continue;}if(c==="'")quote="";continue;}
-    if(c==='"'||c==="'"){quote=c;continue;}
-    if(c==="#"&&(i===0||/\s/.test(s[i-1])))return true;
-  }
-  return false;
+  if(!/(?:^|\s)#/.test(s))return false;
+  const scalar=/^\s*(?:-\s+)?(?:[\w-]+:\s+)?(?:"(?:[^"\\]|\\.)*"|'(?:[^']|'')*')\s*$/;
+  return !scalar.test(s);
 }
 // Partially replace or insert pb_category_colors in YAML or JSON frontmatter while
 // preserving unrelated fields, comments, whitespace, CRLF, and the note body verbatim.
@@ -3430,6 +6310,7 @@ function replaceCategoryColorsField(raw,fm,nextList){
         if(c==='"'||c==="'"){quote=c;continue;}
         if(c==="#"&&(i===0||/\s/.test(rest[i-1]))){comment=i;break;}
       }
+      if(hasUnquotedYamlComment(comment<0?rest:rest.slice(0,comment)))throw Error("ambiguous inline YAML comment");
       const part=comment<0?rest:rest.slice(0,comment),inline=part.trim();
       if(/^[|>]/.test(inline))throw Error("multiline YAML value");
       const suffix=comment<0?"":(part.match(/[ \t]*$/)[0]||" ")+rest.slice(comment);
@@ -3461,6 +6342,212 @@ function replaceCategoryColorsField(raw,fm,nextList){
   const expected={...fm,pb_category_colors:nextList};
   if(JSON.stringify(parsed)!==JSON.stringify(expected))throw Error("unexpected YAML change");
   return result;
+}
+const TEMPLATE_DAYS_KEYS=["pb_template_task_days","pb_template_milestone_days"];
+const TEMPLATE_SCALAR_KEYS=["category","description"];
+const TEMPLATE_LIST_KEYS=["pb_template_tasks","pb_template_milestones","pb_template_task_days","pb_template_milestone_days"];
+const TEMPLATE_PATCH_KEYS=[...TEMPLATE_SCALAR_KEYS,...TEMPLATE_LIST_KEYS];
+// Partially replace or insert any subset of the 6 template fields
+// (category, description, pb_template_tasks, pb_template_milestones,
+// pb_template_task_days, pb_template_milestone_days) without disturbing any
+// other YAML/JSON field, comment, whitespace, EOL, BOM, or body.
+function replaceTemplateFields(raw,fm,patch){
+  const keys=Object.keys(patch).filter(k=>TEMPLATE_PATCH_KEYS.includes(k));
+  if(!keys.length)return raw;
+  const match=/^(\uFEFF?---[ \t]*\r?\n)([\s\S]*?)(^---[ \t]*(?:\r?\n|$))/m.exec(raw);
+  if(!match||match.index!==0)throw Error("frontmatter boundaries");
+  const header=match[2],offset=match[1].length,body=raw.slice(match[0].length);
+  const eol=match[1].includes("\r\n")?"\r\n":"\n";
+  const jsonSafe=v=>JSON.stringify(v).replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+  const edits=[];
+  if(header.trimStart().startsWith("{")){
+    const spans=jsonValueSpans(header),added=[];
+    for(const key of keys){
+      const nextVal=patch[key];
+      if(TEMPLATE_LIST_KEYS.includes(key)){if(!Array.isArray(nextVal))throw Error("non-list patch");}
+      else if(typeof nextVal!=="string")throw Error("non-string scalar patch");
+      if(Object.prototype.hasOwnProperty.call(fm,key)){
+        const span=spans.get(key);if(!span)throw Error("missing JSON key");
+        edits.push({from:span.from,to:span.to,text:jsonSafe(nextVal)});
+      }else added.push(JSON.stringify(key)+":"+jsonSafe(nextVal));
+    }
+    if(added.length){
+      const close=header.lastIndexOf("}");if(close<0)throw Error("JSON object");
+      edits.push({from:close,to:close,text:(spans.size?",":"")+added.join(",")});
+    }
+  }else{
+    const lines=Array.from(header.matchAll(/[^\r\n]*(?:\r?\n|$)/g)).filter(m=>m[0].length).map(m=>({from:m.index,raw:m[0],text:m[0].replace(/\r?\n$/,"")}));
+    const significant=lines.filter(l=>l.text.trim()&&!/^\s*#/.test(l.text));
+    if(!significant.length||significant.some(l=>l.text.startsWith("\t")))throw Error("ambiguous YAML indent");
+    const indent=Math.min(...significant.map(l=>l.text.match(/^ */)[0].length));
+    const prefix=" ".repeat(indent);
+    const formatBlock=(items,suffix,itemIndent)=>{
+      if(!items.length)return " []"+suffix;
+      const pad=" ".repeat(itemIndent);
+      return suffix+eol+items.map(item=>pad+"- "+jsonSafe(item)).join(eol);
+    };
+    const assertNoContinuation=fromLine=>{
+      for(let j=fromLine+1;j<lines.length;j++){
+        const text=lines[j].text;
+        if(!text.trim()||/^\s*#/.test(text))continue;
+        if(text.startsWith("\t"))throw Error("ambiguous YAML continuation");
+        const spaces=text.match(/^ */)[0].length;
+        if(spaces<=indent&&!/^-(?:[ \t]|$)/.test(text.slice(indent)))break;
+        throw Error("ambiguous YAML continuation");
+      }
+    };
+    const addedBlock=[];
+    for(const key of keys){
+      const isScalar=TEMPLATE_SCALAR_KEYS.includes(key);
+      const nextVal=patch[key];
+      if(isScalar){if(typeof nextVal!=="string")throw Error("non-string scalar patch");}
+      else{if(!Array.isArray(nextVal))throw Error("non-list patch");}
+      if(!Object.prototype.hasOwnProperty.call(fm,key)){
+        if(lines.some(l=>/^\s*\.\.\.[ \t]*$/.test(l.text)))throw Error("YAML document end");
+        if(header.length&&!header.endsWith("\n"))throw Error("frontmatter newline");
+        addedBlock.push(isScalar?(prefix+key+": "+jsonSafe(nextVal)+eol):(prefix+key+":"+formatBlock(nextVal,"",indent+2)+eol));
+        continue;
+      }
+      const pattern=new RegExp("^"+prefix+"(?:"+key+'|"'+key+'"|\''+key+"')[ \\t]*:");
+      const indices=lines.map((l,i)=>pattern.test(l.text)?i:-1).filter(i=>i>=0);
+      if(indices.length!==1)throw Error("ambiguous YAML key");
+      const index=indices[0],line=lines[index],at=pattern.exec(line.text)[0].length,rest=line.text.slice(at);
+      const lead=rest.match(/^[ \t]*/)[0].length,afterLead=rest.slice(lead);
+      if(isScalar){
+        const blockMatch=/^([|>](?:[+-]?[1-9]?|[1-9][+-]?))(?:([ \t]+#.*)|[ \t]*)$/.exec(afterLead);
+        if(blockMatch){
+          const suffix=blockMatch[2]||"";
+          let lastContent=index,contentIndent=null;
+          const explicitIndent=/[1-9]/.exec(blockMatch[1]);
+          if(explicitIndent)contentIndent=indent+Number(explicitIndent[0]);
+          for(let j=index+1;j<lines.length;j++){
+            const text=lines[j].text;
+            if(!text.trim())continue;
+            if(text.startsWith("\t"))throw Error("ambiguous YAML continuation");
+            const spaces=text.match(/^ */)[0].length;
+            if(spaces<=indent)break;
+            if(contentIndent===null){
+              // The first indented nonblank line establishes scalar indentation, even for "#".
+              contentIndent=spaces;
+            }else if(spaces<contentIndent){
+              if(/^\s*#/.test(text))break;
+              throw Error("ambiguous YAML block scalar");
+            }
+            lastContent=j;
+          }
+          const endPos=lines[lastContent].from+lines[lastContent].text.length;
+          edits.push({from:line.from+at,to:endPos,text:" "+jsonSafe(nextVal)+suffix});
+        }else if(!afterLead||afterLead.startsWith("#")){
+          const suffix=afterLead?(rest.slice(0,lead)||" ")+afterLead:"";
+          assertNoContinuation(index);
+          edits.push({from:line.from+at,to:line.from+line.text.length,text:" "+jsonSafe(nextVal)+suffix});
+        }else if(afterLead.startsWith('"')||afterLead.startsWith("'")){
+          const q=afterLead[0];
+          let closeIdx=-1,escaped=false;
+          for(let i=1;i<afterLead.length;i++){
+            const c=afterLead[i];
+            if(q==='"'){if(escaped)escaped=false;else if(c==="\\")escaped=true;else if(c==='"'){closeIdx=i;break;}}
+            else{if(c==="'"&&afterLead[i+1]==="'"){i++;continue;}if(c==="'"){closeIdx=i;break;}}
+          }
+          if(closeIdx<0)throw Error("multiline quoted scalar");
+          const tail=afterLead.slice(closeIdx+1);
+          if(!/^[ \t]*(?:#.*)?$/.test(tail))throw Error("ambiguous trailing scalar tokens");
+          const cIdx=tail.indexOf("#");
+          const suffix=cIdx>=0?(tail.slice(0,cIdx)||" ")+tail.slice(cIdx):"";
+          assertNoContinuation(index);
+          edits.push({from:line.from+at,to:line.from+line.text.length,text:" "+jsonSafe(nextVal)+suffix});
+        }else if(/^[|>&*!\[{]/.test(afterLead)){
+          throw Error("ambiguous YAML scalar");
+        }else{
+          let cIdx=-1;
+          for(let i=1;i<afterLead.length;i++){
+            if(afterLead[i]==="#"&&/\s/.test(afterLead[i-1])){cIdx=i;break;}
+          }
+          const suffix=cIdx>=0?(afterLead.slice(0,cIdx).match(/[ \t]*$/)[0]||" ")+afterLead.slice(cIdx):"";
+          assertNoContinuation(index);
+          edits.push({from:line.from+at,to:line.from+line.text.length,text:" "+jsonSafe(nextVal)+suffix});
+        }
+        continue;
+      }
+      const nextList=nextVal;
+      if(!afterLead||afterLead.startsWith("#")){
+        const suffix=afterLead?(rest.slice(0,lead)||" ")+afterLead:"";
+        let lastChild=index,sawInnerComment=false,itemIndent=null;
+        for(let j=index+1;j<lines.length;j++){
+          const text=lines[j].text;
+          if(!text.trim())continue;
+          if(/^\s*#/.test(text)){sawInnerComment=true;continue;}
+          if(text.startsWith("\t"))throw Error("ambiguous YAML continuation");
+          const spaces=text.match(/^ */)[0].length;
+          if(spaces<indent)break;
+          if(spaces===indent&&!/^-(?:[ \t]|$)/.test(text.slice(indent)))break;
+          if(sawInnerComment||hasUnquotedYamlComment(text))throw Error("YAML comment inside template days");
+          const trimmed=text.trim();
+          if(/^-\s+[&*!|>]/.test(trimmed))throw Error("ambiguous YAML sequence item");
+          if(itemIndent===null&&/^-(?:[ \t]|$)/.test(text.slice(spaces)))itemIndent=spaces;
+          lastChild=j;
+        }
+        const endPos=lines[lastChild].from+lines[lastChild].text.length;
+        edits.push({from:line.from+at,to:endPos,text:formatBlock(nextList,suffix,itemIndent??(indent+2))});
+      }else if(afterLead.startsWith("[")){
+        let depth=0,quote="",escaped=false,canQuote=true,endLine=-1,suffix="";
+        for(let j=index;j<lines.length;j++){
+          const seg=j===index?afterLead:lines[j].text;
+          if(j>index&&seg.startsWith("\t"))throw Error("ambiguous YAML flow indent");
+          let closedHere=false;
+          for(let i=0;i<seg.length;i++){
+            const c=seg[i];
+            if(quote==='"'){if(escaped)escaped=false;else if(c==="\\")escaped=true;else if(c==='"'){quote="";canQuote=false;}continue;}
+            if(quote==="'"){if(c==="'"&&seg[i+1]==="'"){i++;continue;}if(c==="'"){quote="";canQuote=false;}continue;}
+            if((c==='"'||c==="'")&&canQuote){quote=c;canQuote=false;continue;}
+            if(c==="#"&&(i===0||/\s/.test(seg[i-1]))){
+              if(depth>0)throw Error("YAML comment inside template days");
+              const ws=seg.slice(0,i).match(/[ \t]*$/)[0]||" ";
+              suffix=ws+seg.slice(i);
+              break;
+            }
+            if(depth===0&&closedHere){if(!/\s/.test(c))throw Error("ambiguous trailing flow tokens");continue;}
+            if(c==="["||c==="{"){depth++;canQuote=true;continue;}
+            if(c==="]"||c==="}"){depth--;canQuote=false;if(depth<0)throw Error("unbalanced flow sequence");if(depth===0){endLine=j;closedHere=true;}continue;}
+            if(c===","||c===":"){canQuote=true;continue;}
+            if(!/\s/.test(c))canQuote=false;
+          }
+          if(quote)throw Error("multiline quoted flow scalar");
+          if(depth===0)break;
+        }
+        if(depth!==0||endLine<index)throw Error("unclosed flow sequence");
+        assertNoContinuation(endLine);
+        const endPos=lines[endLine].from+lines[endLine].text.length;
+        edits.push({from:line.from+at,to:endPos,text:formatBlock(nextList,suffix,indent+2)});
+      }else{
+        const emptyScalar=/^(?:null|Null|NULL|~|""|'')([ \t]*(?:#.*)?)?$/.exec(afterLead);
+        if(!emptyScalar)throw Error("ambiguous inline YAML value");
+        const tail=emptyScalar[1]||"",commentIdx=tail.indexOf("#");
+        const suffix=commentIdx>=0?(tail.slice(0,commentIdx)||" ")+tail.slice(commentIdx):"";
+        assertNoContinuation(index);
+        edits.push({from:line.from+at,to:line.from+line.text.length,text:formatBlock(nextList,suffix,indent+2)});
+      }
+    }
+    if(addedBlock.length)edits.push({from:header.length,to:header.length,text:addedBlock.join("")});
+  }
+  let result=raw,last=header.length;
+  for(const edit of edits.sort((a,b)=>b.from-a.from)){
+    if(edit.to>last||edit.from<0||edit.to<edit.from)throw Error("overlapping edit");
+    result=result.slice(0,offset+edit.from)+edit.text+result.slice(offset+edit.to);
+    last=edit.from;
+  }
+  const afterMatch=/^(\uFEFF?---[ \t]*\r?\n)([\s\S]*?)(^---[ \t]*(?:\r?\n|$))/m.exec(result);
+  if(!afterMatch||afterMatch.index!==0||result.slice(afterMatch[0].length)!==body)throw Error("unexpected body change");
+  const parsed=parseFrontmatter(result);
+  const expected={...fm};
+  for(const key of keys)expected[key]=patch[key];
+  if(JSON.stringify(parsed)!==JSON.stringify(expected))throw Error("unexpected YAML change");
+  return result;
+}
+function replaceTemplateDaysFields(raw,fm,patch){
+  const filtered={};
+  for(const k of Object.keys(patch))if(TEMPLATE_DAYS_KEYS.includes(k))filtered[k]=patch[k];
+  return replaceTemplateFields(raw,fm,filtered);
 }
 class CategoryColorsStore{
   constructor(app,projects){this.app=app;this.projects=projects;this.cache=new Map();this.cacheGen=new Map();this.clearGen=0;}
@@ -5610,7 +8697,7 @@ class ProjectBoard extends Plugin {
   }
   onunload(){
     // Leave open boards in place; Obsidian restores them when the plugin is reloaded or updated.
-    clearTimeout(this.timer);this.timer=null;this.queueFirstAt=0;clearTimeout(this.remindTimer);this.remindTimer=null;this.unloaded=true;if(this.store){this.store.renameActive=false;this.store.savedRelatedSeq.clear();this.store.clearCache();}this.todoStore?.clearCache();this.categoryColorsStore?.clearCache();this.settingsTab?.hide();this.reminder?.hide?.();
+    clearTimeout(this.timer);this.timer=null;this.queueFirstAt=0;clearTimeout(this.remindTimer);this.remindTimer=null;this.unloaded=true;if(this.store){this.store.unloaded=true;for(const m of [...this.store.activeDaysModals])try{m.close(true);}catch(_){}this.store.activeDaysModals.clear();this.store.renameActive=false;this.store.savedRelatedSeq.clear();this.store.clearCache();}this.todoStore?.clearCache();this.categoryColorsStore?.clearCache();this.settingsTab?.hide();this.reminder?.hide?.();
   }
 }
 module.exports=ProjectBoard;
