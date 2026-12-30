@@ -233,6 +233,10 @@ const I18N = Object.freeze({
     convertLegacyBtn: "轉換至具名專案資料夾",
     organizePathBtn: "依名稱整理路徑",
     openNoteBtn: "開啟筆記",
+    openProjectNote:"開啟專案筆記", excludeProgress:"不計入專案進度", excluded:"不計入進度",
+    noteTemplate:"筆記範本", noNoteTemplate:"不使用筆記範本", otherNote:"選擇其他筆記…",
+    narrowNotes:"只列出前 50 筆，請輸入更多字。", skipFields:"以下起厝欄位不會帶入：{keys}",
+    badTemplate:"筆記範本 {path}：{reason}", badMapping:"請使用名稱與值組成的 YAML 屬性。", badRoundtrip:"寫入前核對屬性失敗。", missingSource:"找不到或無法使用這篇筆記。",
     editSubtaskBtn: "編輯子任務",
     editProjectBtn: "編輯專案",
     movedToStatus: "已移至{status}",
@@ -378,6 +382,7 @@ const I18N = Object.freeze({
     errRelatedMarkdownOnly: "僅可關聯 Markdown 筆記。",
     errScheduleModeFormat: "日期模式不符。",
     errTitleLength: "專案名稱須為 1 至 120 字元。",
+    errSubtaskTitleLength: "子任務名稱須為 1 至 120 字元。",
     errCategoryLength: "分類須為 1 至 60 字元。",
     errDescLength: "說明最多 1,000 字元。",
     errTitleCategoryNewline: "名稱及分類不可包含換行。",
@@ -396,6 +401,8 @@ const I18N = Object.freeze({
     errParentMustBeActive: "請先將母專案改為進行中。",
     errProjectIdPathConflict: "專案識別或位置衝突，已停止。",
     errReopenDoneParent: "請先重新開啟已完成的母專案。",
+    errCountedIncomplete:"計入進度且未封存的子任務完成後才能完成母專案。",
+    countedAverage:"母專案顯示計入進度且未封存的子任務平均進度 {progress}%；此欄保留手動值。",
     errSubtasksMustBeDone: "所有未封存的子任務完成後才能完成母專案。",
     errProjectUpdated: "專案已由其他操作更新，請重新整理。",
     errTaskIdConflict: "任務識別衝突。",
@@ -526,6 +533,8 @@ const I18N = Object.freeze({
     tplFieldStartFrom: "起點",
     tplStartBlank: "空白範本",
     tplStartCurrent: "從目前範本複製：{name}",
+    tplLostChecksNotice: "無法對應以下原先取消勾選的子任務，請重新確認勾選：\n{items}",
+    tplConfirmLostChecksMsg: "以下原先取消勾選的子任務無法對應，儲存後請重新確認勾選。確定要繼續嗎？\n{items}",
     tplStartSwitchConfirm: "切換起點會取代目前編輯中的分類、說明與項目（範本名稱會保留），確定要切換嗎？",
     tplStartSwitchConfirmBtn: "確定切換",
     tplStartSwitchCancelBtn: "保留目前內容",
@@ -592,10 +601,12 @@ const I18N = Object.freeze({
     modalTabTiming: "進度與時程",
     modalTabRelations: "關聯資料",
     fieldProjectTitle: "專案名稱",
+    fieldSubtaskTitle: "子任務名稱",
     fieldCategoryNew: "分類（可以輸入新分類）",
     fieldProgressPct: "進度（%）",
     modalSubtaskAvgNote: "母專案顯示未封存子任務的平均進度 {progress}%；此欄保留手動值。",
     fieldProjectDesc: "專案說明",
+    fieldSubtaskDesc: "子任務說明",
     fieldStartDate: "開始日期（選填，YYYY-MM-DD）",
     fieldDueDate: "截止日期（選填，YYYY-MM-DD）",
     fieldScheduleMode: "母專案排程方式",
@@ -667,12 +678,16 @@ const I18N = Object.freeze({
     errCategoryColorsConflict: "設定資料夾內有重複的分類顏色筆記，目前以固定路徑為準顯示並停止寫入，請先備份並處理下列檔案：\n{paths}",
     errCategoryColorsUnsafe: "無法安全局部更新分類顏色筆記，已停止寫入，請先檢查：{path}",
     managedNoteNotice: "只會新增或更新此外掛管理的專案筆記。原筆記正文不會被改寫。",
+    managedSubtaskNoteNotice: "只會新增或更新此外掛管理的子任務筆記。原筆記正文不會被改寫。",
     saveProjectBtn: "儲存專案",
+    saveSubtaskBtn: "儲存子任務",
     projectSaved: "專案已儲存。",
+    subtaskSaved: "子任務已儲存。",
     projectSavedPartial: "專案已建立，但子任務只建立了 {count}／{total} 個：{message} 其餘請到專案內手動新增。",
     projectSavedWithTasksOne: "專案已儲存，並建立 {n} 個子任務。",
     projectSavedWithTasksOther: "專案已儲存，並建立 {n} 個子任務。",
     projectSaveFailed: "無法儲存專案。",
+    subtaskSaveFailed: "無法儲存子任務。",
     fieldTemplate: "專案範本",
     optNoTemplate: "不使用範本",
     templateTasksLabel: "子任務（不需要的可以取消勾選）",
@@ -967,6 +982,10 @@ const I18N = Object.freeze({
     convertLegacyBtn: "Convert to named folder",
     organizePathBtn: "Organize path by title",
     openNoteBtn: "Open note",
+    openProjectNote:"Open project note", excludeProgress:"Exclude from project progress", excluded:"Excluded from progress",
+    noteTemplate:"Note template", noNoteTemplate:"No note template", otherNote:"Choose another note…",
+    narrowNotes:"Showing the first 50 matches. Type more to narrow the results.", skipFields:"Khitshu fields omitted: {keys}",
+    badTemplate:"Note template {path}: {reason}", badMapping:"Use a YAML mapping of property names to values.", badRoundtrip:"Property verification failed before writing.", missingSource:"Note missing or unavailable.",
     editSubtaskBtn: "Edit subtask",
     editProjectBtn: "Edit project",
     movedToStatus: "Moved to {status}",
@@ -1112,6 +1131,7 @@ const I18N = Object.freeze({
     errRelatedMarkdownOnly: "Only Markdown notes can be linked.",
     errScheduleModeFormat: "Invalid schedule mode.",
     errTitleLength: "Project title must be 1–120 characters.",
+    errSubtaskTitleLength: "Subtask title must be 1–120 characters.",
     errCategoryLength: "Category must be 1–60 characters.",
     errDescLength: "Description can be at most 1,000 characters.",
     errTitleCategoryNewline: "Title and category cannot contain line breaks.",
@@ -1130,6 +1150,8 @@ const I18N = Object.freeze({
     errParentMustBeActive: "Reopen the parent project first.",
     errProjectIdPathConflict: "Project ID or path conflict. Operation stopped.",
     errReopenDoneParent: "Reopen the completed parent project first.",
+    errCountedIncomplete:"Complete all unarchived subtasks that count toward progress first.",
+    countedAverage:"This project averages unarchived subtasks that count toward progress ({progress}%). This field keeps the manual value.",
     errSubtasksMustBeDone: "Complete all unarchived subtasks before marking the project done.",
     errProjectUpdated: "Project was updated elsewhere. Please refresh.",
     errTaskIdConflict: "Subtask ID conflict.",
@@ -1260,6 +1282,8 @@ const I18N = Object.freeze({
     tplFieldStartFrom: "Start from",
     tplStartBlank: "Blank template",
     tplStartCurrent: "Copy from current template: {name}",
+    tplLostChecksNotice: "These previously unchecked subtasks could not be matched. Please review their checkboxes:\n{items}",
+    tplConfirmLostChecksMsg: "These previously unchecked subtasks cannot be matched. Please review their checkboxes after saving. Continue?\n{items}",
     tplStartSwitchConfirm: "Switching the starting point will replace the category, description, and items you are editing (the template name stays). Continue?",
     tplStartSwitchConfirmBtn: "Switch anyway",
     tplStartSwitchCancelBtn: "Keep current edits",
@@ -1326,10 +1350,12 @@ const I18N = Object.freeze({
     modalTabTiming: "Schedule",
     modalTabRelations: "Related",
     fieldProjectTitle: "Project title",
+    fieldSubtaskTitle: "Subtask title",
     fieldCategoryNew: "Category (or enter a new one)",
     fieldProgressPct: "Progress (%)",
     modalSubtaskAvgNote: "This project shows the average of unarchived subtasks ({progress}%). This field keeps the manual value.",
     fieldProjectDesc: "Description",
+    fieldSubtaskDesc: "Description",
     fieldStartDate: "Start date (optional, YYYY-MM-DD)",
     fieldDueDate: "Due date (optional, YYYY-MM-DD)",
     fieldScheduleMode: "Project schedule",
@@ -1401,12 +1427,16 @@ const I18N = Object.freeze({
     errCategoryColorsConflict: "Duplicate category colors notes were found in the settings folder. Displaying the fixed path and stopping writes; back up and resolve these files:\n{paths}",
     errCategoryColorsUnsafe: "Cannot safely update the category colors note in place. Writing was stopped; please inspect: {path}",
     managedNoteNotice: "Only creates or updates project notes managed by this plugin. Note body content is preserved.",
+    managedSubtaskNoteNotice: "Only creates or updates subtask notes managed by this plugin. Note body content is preserved.",
     saveProjectBtn: "Save project",
+    saveSubtaskBtn: "Save subtask",
     projectSaved: "Project saved.",
+    subtaskSaved: "Subtask saved.",
     projectSavedPartial: "Project created, but only {count}/{total} subtasks were created: {message}. Add the rest manually inside the project.",
     projectSavedWithTasksOne: "Project saved with {n} subtask.",
     projectSavedWithTasksOther: "Project saved with {n} subtasks.",
     projectSaveFailed: "Could not save project.",
+    subtaskSaveFailed: "Could not save subtask.",
     fieldTemplate: "Project template",
     optNoTemplate: "No template",
     templateTasksLabel: "Subtasks (uncheck any you don't need)",
@@ -1636,11 +1666,11 @@ function getNotePaths(app){return app.vault.getMarkdownFiles().map(f=>f.path).so
 
 const ID_PATTERN = /^pb-[a-z0-9]+-[a-z0-9]+$/;
 
-function normalize(input) {
+function normalize(input, subtask = false) {
   const title = typeof input.title === "string" ? input.title.trim() : "";
   const category = typeof input.category === "string" ? input.category.trim() : "";
   const description = typeof input.description === "string" ? input.description.trim() : "";
-  if (!title || title.length > 120) throw pbError("errTitleLength");
+  if (!title || title.length > 120) throw pbError(subtask ? "errSubtaskTitleLength" : "errTitleLength");
   if (!category || category.length > 60) throw pbError("errCategoryLength");
   if (description.length > 1000) throw pbError("errDescLength");
   if (/[\r\n]/.test(title) || /[\r\n]/.test(category)) throw pbError("errTitleCategoryNewline");
@@ -1663,7 +1693,8 @@ function isTask(p){return !!p.parent_id;}
 // Archived subtasks do not count towards the parent's progress or completion.
 function activeTasks(p){return (p.tasks||[]).filter(t=>!t.pb_archived);}
 function taskCount(p,lang="zh"){const active=activeTasks(p).length,archived=(p.tasks||[]).length-active;return archived?t(lang,"taskCountArchived",{active,archived}):t(lang,"taskCount",{active});}
-function displayProgress(p){const tasks=activeTasks(p);return tasks.length?Math.round(tasks.reduce((n,t)=>n+t.progress,0)/tasks.length):p.progress;}
+function progressTasks(p){return activeTasks(p).filter(task=>!task.pb_exclude_progress);}
+function displayProgress(p){const tasks=progressTasks(p);return tasks.length?Math.round(tasks.reduce((n,t)=>n+t.progress,0)/tasks.length):p.progress;}
 function recordPath(path,fm) {
   const parts=path.split("/");
   if(parts[0]!==FOLDER||!path.endsWith(".md"))return false;
@@ -1846,9 +1877,13 @@ function readRecord(path, fm) {
   for (const key of ["title", "category", "status", "description"]) {
     if (typeof fm[key] !== "string") throw pbError("errFieldFormat",{key});
   }
-  const values = normalize(fm);
+  const values = normalize(fm, fm.pb_kind === "task");
   if (typeof fm.created_at !== "string" || typeof fm.updated_at !== "string") throw pbError("errDateFieldFormat");
-  return { id: fm.project_id, path, parent_id:fm.pb_kind==="task"?fm.pb_parent_id:"", ...values, pb_board_order:validBoardOrderString(fm.pb_board_order), created_at: fm.created_at, updated_at: fm.updated_at };
+  let pb_note_template="";
+  if(fm.pb_kind==="task"&&typeof fm.pb_note_template==="string"&&/\.md$/i.test(fm.pb_note_template)){
+    try{pb_note_template=cleanPath(fm.pb_note_template);}catch(_){}
+  }
+  return { pb_note_template,pb_exclude_progress:fm.pb_kind==="task"&&fm.pb_exclude_progress===true,id: fm.project_id, path, parent_id:fm.pb_kind==="task"?fm.pb_parent_id:"", ...values, pb_board_order:validBoardOrderString(fm.pb_board_order), created_at: fm.created_at, updated_at: fm.updated_at };
 }
 function parseFrontmatter(raw) {
   const info = getFrontMatterInfo(raw);
@@ -1857,7 +1892,7 @@ function parseFrontmatter(raw) {
 }
 function sameVersion(a, b) {
   return a && b && a.id === b.id && a.parent_id === b.parent_id && a.path === b.path && a.updated_at === b.updated_at
-    && a.created_at === b.created_at && FIELDS.every(k => JSON.stringify(a[k]) === JSON.stringify(b[k]));
+    && a.created_at === b.created_at && !!a.pb_exclude_progress===!!b.pb_exclude_progress && FIELDS.every(k => JSON.stringify(a[k]) === JSON.stringify(b[k]));
 }
 function filterProjects(list, filter) {
   const q = filter.query.trim().toLocaleLowerCase();
@@ -2127,15 +2162,15 @@ class ProjectStore {
   }
   async ensureFolder(path,exclusive=false){
     const existing=this.app.vault.getAbstractFileByPath(path);
-    if(existing instanceof TFolder&&!exclusive)return;
+    if(existing instanceof TFolder&&!exclusive)return false;
     if(existing)throw pbError("errFolderTaken",{path});
-    try{await this.app.vault.createFolder(path);return;}
+    try{await this.app.vault.createFolder(path);return true;}
     catch(_){
       // Obsidian may not have indexed a directory that already exists on disk.
       for(let i=0;i<3;i++){
         await new Promise(resolve=>setTimeout(resolve,60));
         const current=this.app.vault.getAbstractFileByPath(path);
-        if(current instanceof TFolder&&!exclusive)return;
+        if(current instanceof TFolder&&!exclusive)return false;
         if(current)throw pbError("errFolderTaken",{path});
       }
       throw pbError("errFolderUnavailable",{path});
@@ -2192,7 +2227,10 @@ class ProjectStore {
     return this.withWrite(null,parent?.id,()=>this.createUnlocked(input,parent,lang));
   }
   async createUnlocked(input,parent,lang){
-    const values=normalize(input);
+    const values=normalize(input,!!parent);
+    const rawSource=parent&&input.noteTemplate;
+    const source=rawSource?resolveSource(this.app,rawSource,lang):null;
+    const template=source?await readNoteTemplate(this.app,source,values.title,lang):null;
     const all=await this.list({fresh:true});
     let base, path, id,createdFolder;
     const ids=new Set(all.ids||all.projects.flatMap(p=>[p.id,...p.tasks.map(t=>t.id)]));
@@ -2208,7 +2246,6 @@ class ProjectStore {
       const unknown=all.issues?.find(x=>x.reason==="unreadable");if(unknown)throw pbError("errProjectUncertainPath",{path:unknown.path});
       if(current.status==="done")throw pbError("errParentMustBeActive");
       base=projectFolder(current)+"/Tasks";
-      await this.ensureFolder(base);
       path=this.freeName(base+"/"+safeName(values.title,lang),".md");
     }else{
       await this.ensureFolder(FOLDER);
@@ -2219,8 +2256,23 @@ class ProjectStore {
     }
     const now=new Date().toISOString();
     const fm={pb_managed:MARKER,project_id:id,...(parent?{pb_kind:"task",pb_parent_id:parent.id}:{pb_kind:"project"}),...values,created_at:now,updated_at:now};
-    try{await this.app.vault.create(path,"---\n"+stringifyYaml(fm).trimEnd()+"\n---\n\n# "+t(lang,parent?"subtaskNoteHeading":"projectNoteHeading")+"\n\n");}
-    catch(e){if(!parent)await this.discardEmptyFolder(base,createdFolder);throw e;}
+    if(parent&&input.pb_exclude_progress===true)fm.pb_exclude_progress=true;
+    if(template)fm.pb_note_template=source.path;
+    let content=template?templateContent(template,fm,path,lang):"---\n"+stringifyYaml(fm).trimEnd()+"\n---\n\n# "+t(lang,parent?"subtaskNoteHeading":"projectNoteHeading")+"\n\n";
+    if(parent){
+      if(template)checkSource(this.app,source,lang);
+      if(await this.ensureFolder(base))createdFolder=this.app.vault.getAbstractFileByPath(base);
+    }
+    try{
+      if(template){
+        checkSource(this.app,source,lang);
+        if(source.path!==fm.pb_note_template){
+          fm.pb_note_template=source.path;
+          content=templateContent(template,fm,path,lang);
+        }
+      }
+      await this.app.vault.create(path,content);
+    }catch(e){if(createdFolder)await this.discardEmptyFolder(base,createdFolder);throw e;}
     this.recordSavedRelated("project",id,[],values.pb_related_notes,"",values.pb_related_folder);
     this.invalidate(path);
     return readRecord(path,fm);
@@ -2229,7 +2281,7 @@ class ProjectStore {
     return this.withWrite(expected.id,expected.parent_id||expected.id,()=>this.updateUnlocked(expected,input));
   }
   async updateUnlocked(expected,input){
-    const values=normalize({...expected,...input});
+    const values=normalize({...expected,...input},isTask(expected));
     const paths=this.projectFiles().map(f=>f.path).sort().join("\n");
     const all=await this.list({fresh:true});
     const unknown=all.issues?.find(x=>x.reason==="unreadable");if(unknown)throw pbError("errProjectUncertainPath",{path:unknown.path});
@@ -2240,10 +2292,11 @@ class ProjectStore {
     const parent=isTask(expected)?all.projects.find(p=>p.id===expected.parent_id&&p.tasks.some(t=>t.id===expected.id&&t.path===expected.path)):null;
     const project=all.projects.find(p=>p.id===expected.id&&p.path===expected.path);
     if(isTask(expected)&&!parent||!isTask(expected)&&!project)throw pbError("errProjectIdPathConflict");
-    if(parent?.status==="done"&&values.status!=="done"&&!values.pb_archived)throw pbError("errReopenDoneParent");
+    const excluded=isTask(expected)&&(Object.hasOwn(input,"pb_exclude_progress")?input:expected).pb_exclude_progress===true;
+    if(!excluded&&parent?.status==="done"&&values.status!=="done"&&!values.pb_archived)throw pbError("errReopenDoneParent");
     if(project&&values.status==="done"){
       const child=activeTasks(project).find(t=>recordConflicts(t).length);if(child)throw conflictError(child);
-      if(activeTasks(project).some(t=>t.status!=="done"))throw pbError("errSubtasksMustBeDone");
+      if(progressTasks(project).some(t=>t.status!=="done"))throw pbError(activeTasks(project).some(t=>t.pb_exclude_progress)?"errCountedIncomplete":"errSubtasksMustBeDone");
     }
     let prevNotes=[],prevFolder="";
     await this.app.fileManager.processFrontMatter(file,fm=>{
@@ -2252,6 +2305,8 @@ class ProjectStore {
       prevFolder=typeof fm.pb_related_folder==="string"?fm.pb_related_folder:"";
       const statusChanged=fm.status!==values.status;
       for(const k of FIELDS)fm[k]=values[k];
+      if(excluded)fm.pb_exclude_progress=true;
+      else if(isTask(expected))delete fm.pb_exclude_progress;
       if(statusChanged&&Object.prototype.hasOwnProperty.call(fm,"pb_board_order"))delete fm.pb_board_order;
       fm.updated_at=new Date().toISOString();
     });
@@ -3131,7 +3186,7 @@ class TemplateStore{
       const [title]=templateNames(row?.title??row,"subtask");
       if(!title)return null;
       return normalize({title,category:values.category,status:"planned",progress:0,description:"",
-        pb_start_date:row?.pb_start_date,pb_due_date:row?.pb_due_date});
+        pb_start_date:row?.pb_start_date,pb_due_date:row?.pb_due_date},true);
     }).filter(Boolean);
     if(names.length&&values.status==="done")throw pbError("errTemplateDoneWithTasks");
     const project=await this.projects.create(values,null,lang);
@@ -3228,6 +3283,17 @@ function relatedPathLabel(app,path,lang,folder=false){
   const exists=target?.path===path&&(folder?target instanceof TFolder:target instanceof TFile&&target.extension.toLowerCase()==="md");
   return exists?path:t(lang,"relatedMissing",{path});
 }
+function noteLabel(root,tag,app,path,lang){
+  const label=relatedPathLabel(app,path,lang);
+  const el=root.createEl(tag,{cls:"pb-note-label",attr:{title:path,"aria-label":path}});
+  if(label!==path)el.textContent=label;
+  else{
+    const index=path.lastIndexOf("/");
+    el.createEl("strong",{text:path.slice(index+1,-3)});
+    if(index>0)el.createEl("small",{text:path.slice(0,index)});
+  }
+  return el;
+}
 function relatedNotePicker(root,app,lang,initial=[]){
     const related=field(root,t(lang,"fieldSearchNotes"),"input",{type:"search",placeholder:t(lang,"fieldSearchNotesPlaceholder")});
     const results=root.createDiv({cls:"pb-picker-results"});
@@ -3249,7 +3315,7 @@ function relatedNotePicker(root,app,lang,initial=[]){
       links.empty();links.createEl("p",{cls:"pb-muted",text:t(lang,"linkedNotesCount",{n:selected.length})});
       for(const path of selected){
         const row=links.createDiv({cls:"pb-link-row"});
-        row.createEl("span",{text:relatedPathLabel(app,path,lang)});
+        noteLabel(row,"span",app,path,lang);
         const remove=row.createEl("button",{text:t(lang,"removeBtn")});
         remove.addEventListener("click",()=>{selected=selected.filter(x=>x!==path);added.delete(path);updateLinks();searchNotes();});
       }
@@ -3963,11 +4029,11 @@ function syncRowOrder(container,rows){
 }
 
 class TemplateEditorModal extends Modal {
-  constructor(app,store,templates,{mode="edit",tpl=null,sourceTpl=null,lang="zh",onSaved,onClosed,getLostManualDates}={}){
+  constructor(app,store,templates,{mode="edit",tpl=null,sourceTpl=null,lang="zh",onSaved,onClosed,getLostManualDates,getLostChecks}={}){
     super(app);
     this.displayApp=app;this.store=store;this.templates=templates;
     this.mode=mode;this.initialTpl=tpl;this.sourceTpl=sourceTpl;this.lang=lang;
-    this.onSaved=onSaved;this.onClosed=onClosed;this.getLostManualDates=getLostManualDates;
+    this.onSaved=onSaved;this.onClosed=onClosed;this.getLostManualDates=getLostManualDates;this.getLostChecks=getLostChecks;
     this.uidSeq=0;this.busy=false;this.loading=false;this.closed=false;
     this.base=null;this.builtin=mode==="edit"&&!tpl?.path;this.nonListBlocked=false;
     this.startMode=mode==="create"&&sourceTpl?"current":"blank";
@@ -4048,12 +4114,13 @@ class TemplateEditorModal extends Modal {
     keep.focus?.();
     this.confirmPanel.scrollIntoView?.({block:"nearest"});
   }
-  showLostDatesConfirm(lost){
+  showLostDatesConfirm(lost,lostChecks=[]){
     if(this.closed)return;
     this.confirmMode="lostDates";
     this.confirmPanel.empty();
     this.confirmPanel.hidden=false;
-    this.confirmPanel.createEl("p",{cls:"pb-days-confirm-text",text:t(this.lang,"daysConfirmLostDatesMsg",{items:lost.map(x=>"• "+x).join("\n")})});
+    if(lost.length)this.confirmPanel.createEl("p",{cls:"pb-days-confirm-text",text:t(this.lang,"daysConfirmLostDatesMsg",{items:lost.map(x=>"• "+x).join("\n")})});
+    if(lostChecks.length)this.confirmPanel.createEl("p",{cls:"pb-days-confirm-text",text:t(this.lang,"tplConfirmLostChecksMsg",{items:lostChecks.join("\n")})});
     const btns=this.confirmPanel.createDiv({cls:"pb-days-confirm-actions"});
     const back=btns.createEl("button",{text:t(this.lang,"daysConfirmLostDatesBackBtn"),attr:{type:"button"}});
     const go=btns.createEl("button",{text:t(this.lang,"daysConfirmLostDatesSaveBtn"),cls:"mod-cta",attr:{type:"button"}});
@@ -4905,9 +4972,9 @@ class TemplateEditorModal extends Modal {
       return;
     }
     if(!skipLostConfirm&&typeof this.getLostManualDates==="function"){
-      const lost=this.getLostManualDates(plan.nextTpl,plan.itemMap);
-      if(lost.length){
-        this.showLostDatesConfirm(lost);
+      const lost=this.getLostManualDates(plan.nextTpl,plan.itemMap),lostChecks=this.getLostChecks?.(plan.nextTpl)||[];
+      if(lost.length||lostChecks.length){
+        this.showLostDatesConfirm(lost,lostChecks);
         return;
       }
     }
@@ -5031,6 +5098,150 @@ class TemplateEditorModal extends Modal {
   }
 }
 
+function availableNote(file){
+  return file instanceof TFile&&/\.md$/i.test(file.path)&&
+    ![FOLDER,TODO_FOLDER,TEMPLATE_FOLDER,SETTINGS_FOLDER,EXPORT_FOLDER].includes(file.path.split("/")[0]);
+}
+function checkSource(app,file,lang){
+  if(!availableNote(file)||app.vault.getAbstractFileByPath(file.path)!==file)
+    throw pbError("badTemplate",{path:file.path,reason:t(lang,"missingSource")});
+}
+function resolveSource(app,file,lang){
+  if(availableNote(file)&&app.vault.getAbstractFileByPath(file.path)===file)return file;
+  const current=file?.path?app.vault.getAbstractFileByPath(file.path):null;
+  if(availableNote(current)&&current.path===file.path)return current;
+  throw pbError("badTemplate",{path:file?.path||"",reason:t(lang,"missingSource")});
+}
+async function readNoteTemplate(app,file,title,lang){
+  checkSource(app,file,lang);
+  try{
+    const raw=(await app.vault.read(file)).replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n");
+    checkSource(app,file,lang);
+    const header=/^---[ \t]*\n([\s\S]*?)^---[ \t]*(?:\n|$)/m;
+    const match=raw.startsWith("---")?header.exec(raw):null;
+    if(/^---[ \t]*(?:\n|$)/.test(raw)&&match?.index!==0)throw pbError("badMapping");
+    const yaml=match?.index===0?match[1]:"",body=match?.index===0?raw.slice(match[0].length):raw;
+    // Mask even unquoted tokens until after parsing. Never parse user input as YAML.
+    let prefix="KHITSHUVAR";
+    while(yaml.includes(prefix))prefix+="X";
+    const tokens=[];
+    let clock;
+    const expand=token=>{
+      if(token==="{{title}}")return title;
+      const parts=/^\{\{(date|time)(?::(.+))?\}\}$/.exec(token);
+      if(!parts)return token;
+      clock??=moment();
+      return clock.format(parts[2]||(parts[1]==="date"?"YYYY-MM-DD":"HH:mm"));
+    };
+    const pattern=/<%[\s\S]*?%>|\{\{[^{}\n]*\}\}/g;
+    const masked=yaml.replace(pattern,token=>prefix+(tokens.push(token)-1)+"Z");
+    const rawParsed=masked.trim()?parseYaml(masked):null;
+    if(rawParsed!=null&&(typeof rawParsed!=="object"||Array.isArray(rawParsed)))throw pbError("badMapping");
+    const parsed=rawParsed??{};
+    const marker=new RegExp(prefix+"(\\d+)Z","g");
+    const restore=value=>value.replace(marker,(_,i)=>expand(tokens[i]));
+    const convert=value=>{
+      if(typeof value==="string")return restore(value);
+      if(Array.isArray(value))return value.map(convert);
+      if(value&&typeof value==="object"){
+        const entries=Object.entries(value).map(([key,v])=>[restore(key),convert(v)]);
+        if(new Set(entries.map(([key])=>key)).size!==entries.length)throw pbError("badMapping");
+        return Object.fromEntries(entries);
+      }
+      return value;
+    };
+    const properties=convert(parsed),skipped=[];
+    for(const key of Object.keys(properties)){
+      if(/^(?:pb_|(?:project_id|created_at|updated_at|title|category|status|progress|description)$)/i.test(key)){
+        skipped.push(key);delete properties[key];
+      }
+    }
+    return {properties,skipped,body:body.replace(pattern,expand)};
+  }catch(e){throw pbError("badTemplate",{path:file.path,reason:errText(e,lang,"missingSource")});}
+}
+function templateContent(template,fm,path,lang){
+  try{
+    const merged={...template.properties,...fm};
+    const raw="---\n"+stringifyYaml(merged).trimEnd()+"\n---\n"+template.body;
+    const actual=parseFrontmatter(raw);
+    if(!readRecord(path,actual)||Object.keys(actual).length!==Object.keys(merged).length||
+        Object.keys(merged).some(k=>JSON.stringify(actual[k])!==JSON.stringify(merged[k])))throw pbError("badRoundtrip");
+    return raw;
+  }catch(e){throw pbError("badTemplate",{path:fm.pb_note_template,reason:errText(e,lang,"badRoundtrip")});}
+}
+function noteTemplatePicker(root,store,parent,lang){
+  const app=store.app,vault=app.vault;
+  const newest=(a,b)=>a.created_at===b.created_at?(a.id<b.id?1:-1):(a.created_at<b.created_at?1:-1);
+  const latest=[...(parent.tasks||[])].sort(newest)[0];
+  const select=field(root,t(lang,"noteTemplate"),"select");
+  const info=root.createDiv({cls:"pb-note-source",attr:{"aria-live":"polite"}});
+  const panel=root.createDiv();
+  panel.hidden=true;
+  const search=field(panel,t(lang,"fieldSearchNotes"),"input",{type:"search"});
+  const results=panel.createDiv({cls:"pb-picker-results"});
+  let recent=[],selected=null,revision=0;
+  const choices=new Map();
+  const options=()=>{
+    select.empty();
+    addOption(select,"",t(lang,"noNoteTemplate"));
+    const files=new Set(recent);
+    if(selected)files.add(selected);
+    choices.clear();
+    for(const file of files){choices.set(file.path,file);addOption(select,file.path,file.path);}
+    addOption(select,"?",t(lang,"otherNote"));
+    select.value=panel.hidden?selected?.path||"":"?";
+  };
+  const choose=async file=>{
+    const current=++revision;
+    selected=file;panel.hidden=true;options();
+    info.textContent=file?.path||"";
+    if(!file)return;
+    try{
+      const {skipped}=await readNoteTemplate(app,file,"{{title}}",lang);
+      if(current===revision)info.textContent=file.path+(skipped.length?"\n"+t(lang,"skipFields",{keys:skipped.join(", ")}):"");
+    }catch(e){if(current===revision)info.textContent=errText(e,lang);}
+  };
+  const render=()=>{
+    results.empty();
+    const q=search.value.trim().toLocaleLowerCase();
+    const matches=vault.getMarkdownFiles().filter(f=>availableNote(f)&&f.path.toLocaleLowerCase().includes(q));
+    if(matches.length>50)results.createEl("p",{text:t(lang,"narrowNotes")});
+    for(const file of matches.slice(0,50)){
+      const button=results.createEl("button",{cls:"pb-pick-item",attr:{type:"button"},text:file.basename+"\n"+file.path});
+      button.addEventListener("click",()=>{choose(file);select.focus?.();});
+    }
+  };
+  search.addEventListener("input",render);
+  select.addEventListener("change",()=>{
+    if(select.value==="?"){revision++;panel.hidden=false;render();search.focus?.();}
+    else choose(choices.get(select.value)||null);
+  });
+  const preset=task=>{
+    const path=task?.pb_note_template,file=path&&vault.getAbstractFileByPath(path);
+    choose(availableNote(file)&&file.path===path?file:null);
+    if(path&&!selected)info.textContent=t(lang,"relatedMissing",{path});
+  };
+  preset(latest);
+  let checkbox,changed=false;
+  store.list().then(({projects})=>{
+    const tasks=projects.flatMap(p=>p.tasks).sort(newest);
+    const last=tasks.find(task=>task.parent_id===parent.id);
+    if(last&&revision===1&&panel.hidden&&last.pb_note_template!==latest?.pb_note_template)preset(last);
+    if(last&&checkbox&&!changed)checkbox.checked=!!last.pb_exclude_progress;
+    const files=tasks.filter(task=>task.pb_note_template)
+      .map(task=>vault.getAbstractFileByPath(task.pb_note_template)).filter(availableNote);
+    recent=[...new Set(files)].slice(0,10);
+    options();
+  }).catch(e=>{info.textContent=errText(e,lang);});
+  const rename=vault.offref&&vault.on("rename",()=>{
+    if(selected&&select.value!==selected.path&&panel.hidden)choose(selected);
+  });
+  return {get:()=>selected,dispose:()=>{if(rename)vault.offref(rename);},bind:el=>{
+    checkbox=el;el.checked=!!latest?.pb_exclude_progress;
+    el.addEventListener("change",()=>{changed=true;});
+  }};
+}
+
 class ProjectModal extends Modal {
   constructor(app, store, expected, onSaved, categories, parent=null) {
     super(app); this.displayApp=app; this.store=store; this.expected=expected; this.onSaved=onSaved; this.categories=categories; this.busy=false; this.closed=false; this.parent=parent; this.childModal=null; this._setChildLock=null;
@@ -5044,8 +5255,9 @@ class ProjectModal extends Modal {
   onOpen() {
     this.closed=false;
     const root=this.contentEl,prefs=readDisplay(this.displayApp),lang=resolveLang(prefs.lang);
+    const subtask=!!(this.parent||this.expected?.parent_id);
     root.empty(); root.addClass("pb-modal");applyModalDisplay(this,prefs);
-    root.createEl("h2", {text:t(lang,this.parent||this.expected?.parent_id ? (this.expected?"editSubtaskBtn":"newSubtask") : (this.expected ? "editProjectBtn" : "newProject"))});
+    root.createEl("h2", {text:t(lang,subtask ? (this.expected?"editSubtaskBtn":"newSubtask") : (this.expected ? "editProjectBtn" : "newProject"))});
     const p=this.expected || {title:"",category:this.parent?.category||t(lang,"defaultCategoryNew"),status:"planned",progress:0,description:"",...extraValues({})};
     const tabs=root.createDiv({cls:"pb-edit-tabs"});
     const panes=[], tabButtons=[];
@@ -5057,8 +5269,13 @@ class ProjectModal extends Modal {
     panes.push(basic,timing,relations);
     const showPane=i=>{panes.forEach((pane,j)=>{pane.hidden=i!==j;tabButtons[j].setAttribute("aria-pressed",String(i===j));});};
     tabButtons.forEach((b,i)=>b.addEventListener("click",()=>showPane(i)));showPane(0);
-    const title=field(basic,t(lang,"fieldProjectTitle"),"input",{type:"text",maxlength:"120"});
+    const title=field(basic,t(lang,subtask?"fieldSubtaskTitle":"fieldProjectTitle"),"input",{type:"text",maxlength:"120"});
     title.value=p.title;
+    const noteOptions=this.parent&&!this.expected?noteTemplatePicker(basic,this.store,this.parent,lang):null;
+    const exclude=this.parent||p.parent_id?field(basic,t(lang,"excludeProgress"),"input",{type:"checkbox"}):null;
+    this.noteOptions=noteOptions;
+    if(noteOptions)noteOptions.bind(exclude);
+    else if(exclude)exclude.checked=!!p.pb_exclude_progress;
     const templateArea=this.expected||this.parent?null:basic.createDiv({cls:"pb-template"});
     const category=field(basic,t(lang,"fieldCategoryNew"),"input",{type:"text",maxlength:"60"});
     category.value=p.category;
@@ -5073,7 +5290,7 @@ class ProjectModal extends Modal {
     status.value=p.status;
     const progress=field(timing,t(lang,"fieldProgressPct"),"input",{type:"number",min:"0",max:"100",step:"1",inputmode:"numeric"});
     progress.value=String(p.progress);
-    if(activeTasks(p).length)timing.createEl("p",{cls:"pb-muted",text:t(lang,"modalSubtaskAvgNote",{progress:displayProgress(p)})});
+    if(progressTasks(p).length)timing.createEl("p",{cls:"pb-muted",text:t(lang,activeTasks(p).some(t=>t.pb_exclude_progress)?"countedAverage":"modalSubtaskAvgNote",{progress:displayProgress(p)})});
     // Leaving done in this form: restore the value from before it was ticked here, else restart planned at 0.
     let lastStatus=p.status,beforeDone=null;
     status.addEventListener("change",()=>{
@@ -5083,7 +5300,7 @@ class ProjectModal extends Modal {
       }
       lastStatus=status.value;
     });
-    const desc=field(basic,t(lang,"fieldProjectDesc"),"textarea",{rows:"4",maxlength:"1000"});
+    const desc=field(basic,t(lang,subtask?"fieldSubtaskDesc":"fieldProjectDesc"),"textarea",{rows:"4",maxlength:"1000"});
     desc.value=p.description;
     const start=field(timing,t(lang,"fieldStartDate"),"input",{type:"date"});
     start.value=p.pb_start_date;
@@ -5126,25 +5343,26 @@ class ProjectModal extends Modal {
     const clearFolder=relations.createEl("button",{text:t(lang,"clearFolderBtn"),attr:{type:"button"}});
     clearFolder.addEventListener("click",()=>{folder.value="";checkFolder();folderResults.empty();});
     relations.createEl("p",{cls:"pb-muted",text:t(lang,"relationsNote")});
-    root.createEl("p",{cls:"pb-muted",text:t(lang,"managedNoteNotice")});
+    root.createEl("p",{cls:"pb-muted",text:t(lang,subtask?"managedSubtaskNoteNotice":"managedNoteNotice")});
     const panel=root.createDiv({cls:"pb-revision"});panel.hidden=true;
     const msg=root.createEl("p",{cls:"pb-error",attr:{role:"alert","aria-live":"polite"}});
     root.addClass("pb-has-footer");
     const actions=root.createDiv({cls:"pb-actions"});
     const cancel=actions.createEl("button",{text:t(lang,"cancel")});
-    const save=actions.createEl("button",{text:t(lang,"saveProjectBtn"),cls:"mod-cta"});
+    const save=actions.createEl("button",{text:t(lang,subtask?"saveSubtaskBtn":"saveProjectBtn"),cls:"mod-cta"});
     const controls={title,category,status,progress,description:desc,pb_start_date:start,pb_due_date:due,pb_priority:priority,pb_related_folder:folder};
     if(scheduleMode)controls.pb_schedule_mode=scheduleMode;
-    const snapshot=record=>Object.fromEntries([...Object.keys(controls).map(key=>[key,key==="progress"?String(record[key]):record[key]]),["pb_archived",record.pb_archived],["pb_related_notes",record.pb_related_notes.slice()]]);
-    const readDraft=()=>Object.fromEntries([...Object.entries(controls).map(([key,el])=>[key,el.value]),["pb_archived",!!archived.checked],["pb_related_notes",notePicker.get()]]);
+    const snapshot=record=>Object.fromEntries([...Object.keys(controls).map(key=>[key,key==="progress"?String(record[key]):record[key]]),["pb_exclude_progress",!!record.pb_exclude_progress],["pb_archived",record.pb_archived],["pb_related_notes",record.pb_related_notes.slice()]]);
+    const readDraft=()=>Object.fromEntries([...Object.entries(controls).map(([key,el])=>[key,el.value]),["pb_exclude_progress",!!exclude?.checked],["pb_archived",!!archived.checked],["pb_related_notes",notePicker.get()]]);
     const recovery=this.expected?revisionControls({panel,lang,base:snapshot(this.expected),readDraft,readLatest:()=>this.store.latest(this.expected),snapshot,
       apply:(values,latest)=>{
         this.expected=latest;
         for(const [key,el] of Object.entries(controls))el.value=values[key];
         lastStatus=status.value;beforeDone=null;syncSchedule();
+        if(exclude)exclude.checked=values.pb_exclude_progress;
         archived.checked=values.pb_archived;notePicker.set(values.pb_related_notes);checkFolder();folderResults.empty();
       },
-      labels:{title:"fieldProjectTitle",category:"fieldCategoryNew",status:"statusLabel",progress:"fieldProgressPct",description:"fieldProjectDesc",pb_start_date:"fieldStartDate",pb_due_date:"fieldDueDate",pb_priority:"priorityLabel",pb_related_folder:"fieldRelatedFolder",pb_schedule_mode:"fieldScheduleMode",pb_archived:"fieldArchived",pb_related_notes:"fieldSearchNotes"},
+      labels:{pb_exclude_progress:"excludeProgress",title:subtask?"fieldSubtaskTitle":"fieldProjectTitle",category:"fieldCategoryNew",status:"statusLabel",progress:"fieldProgressPct",description:subtask?"fieldSubtaskDesc":"fieldProjectDesc",pb_start_date:"fieldStartDate",pb_due_date:"fieldDueDate",pb_priority:"priorityLabel",pb_related_folder:"fieldRelatedFolder",pb_schedule_mode:"fieldScheduleMode",pb_archived:"fieldArchived",pb_related_notes:"fieldSearchNotes"},
       save,cancel,msg,alive:()=>!this.closed}):null;
     this._setChildLock=locked=>{
       if(this.closed)return;
@@ -5158,9 +5376,11 @@ class ProjectModal extends Modal {
       try{
         if(!progress.value.trim())throw pbError("errProgressRequired");
         template?.validate();
-        const data=normalize({title:title.value,category:category.value,status:status.value,progress:Number(progress.value),description:desc.value,pb_start_date:start.value,pb_due_date:due.value,pb_schedule_mode:scheduleMode?.value||"manual",pb_milestones:template?template.milestones():(this.expected||p).pb_milestones,pb_priority:priority.value,pb_archived:!!archived.checked,pb_related_notes:notePicker.get(),pb_related_folder:folder.value.trim()});
+        const data=normalize({title:title.value,category:category.value,status:status.value,progress:Number(progress.value),description:desc.value,pb_start_date:start.value,pb_due_date:due.value,pb_schedule_mode:scheduleMode?.value||"manual",pb_milestones:template?template.milestones():(this.expected||p).pb_milestones,pb_priority:priority.value,pb_archived:!!archived.checked,pb_related_notes:notePicker.get(),pb_related_folder:folder.value.trim()},subtask);
+        if(exclude)data.pb_exclude_progress=!!exclude.checked;
+        if(noteOptions)data.noteTemplate=noteOptions.get();
         this.busy=true; save.disabled=cancel.disabled=true;
-        let message=t(lang,"projectSaved");
+        let message=t(lang,subtask?"subtaskSaved":"projectSaved");
         if(this.expected)await this.store.update(this.expected,data);
         else if(template){
           const r=await this.templates.createProject(data,template.tasks(),lang);
@@ -5172,7 +5392,7 @@ class ProjectModal extends Modal {
         if(!this.closed)this.close();
         this.onSaved();
       } catch(e){
-        const text=errText(e,lang,"projectSaveFailed");
+        const text=errText(e,lang,subtask?"subtaskSaveFailed":"projectSaveFailed");
         if(!this.closed){if(!recovery?.failure(e))msg.textContent=text;}
         else new Notice(text);
       } finally {
@@ -5296,6 +5516,24 @@ class ProjectModal extends Modal {
       pendingListSync=false;
       return true;
     };
+    const inactiveReplacement=name=>list.find(x=>x!==shown&&!x.path&&x.aliases?.some(a=>normKey(a)===normKey(name))&&kept.has(tplKey(x)));
+    const replacementState=(oldTpl,nextTpl)=>{
+      const old=kept.get(tplKey(oldTpl));
+      const oldTasks=old.schedule?old.tasks:oldTpl.tasks.map((name,i)=>({name,box:{checked:!old.off[i]}}));
+      const oldMarks=old.schedule?old.marks:oldTpl.milestones.map((name,i)=>({name,date:{value:old.dates[i]||""}}));
+      // The editor's source was a different template. Match only exact
+      // names with equal occurrence counts, never its unrelated row IDs.
+      const matches=(original,next)=>next.map((name,i)=>{
+        const indices=original.map((n,j)=>n===name?j:-1).filter(j=>j>=0);
+        const peers=next.map((n,j)=>n===name?j:-1).filter(j=>j>=0);
+        return {name,originName:name,originIndex:indices.length===peers.length?indices[peers.indexOf(i)]:-1};
+      });
+      return {tasks:oldTasks,marks:oldMarks,schedule:old.schedule,
+        snapshot:old.schedule?{...old.schedule.snapshot(),startValue:old.start}:null,
+        itemMap:{tasks:matches(oldTpl.tasks,nextTpl.tasks),milestones:matches(oldTpl.milestones,nextTpl.milestones),
+          originalTasks:oldTpl.tasks,originalMilestones:oldTpl.milestones}};
+    };
+    const lostCheckboxes=(rows,mapping,originalNames)=>rows.filter((row,i)=>!row.box.checked&&!mapping[i]&&originalNames.filter(n=>n===row.name).length!==rows.filter(r=>r.name===row.name).length).map(row=>row.name);
     const applyCreatedTemplate=async savedTpl=>{
       if(!await refreshTemplateList(savedTpl))return;
       kept.delete(tplKey(savedTpl));
@@ -5303,39 +5541,41 @@ class ProjectModal extends Modal {
       select.value=savedTpl.name;
       show();
     };
-    const applySavedTemplate=async(oldTpl,savedTpl,itemMap=null,updateMeta=false)=>{
+    const applySavedTemplate=async(oldTpl,savedTpl,itemMap=null,updateMeta=false,retained=null)=>{
+      const oldTasks=retained?.tasks||tasks,oldMarks=retained?.marks||marks,oldSchedule=retained?retained.schedule:schedule;
       const checkedByName=new Map();
-      for(const row of tasks){
+      for(const row of oldTasks){
         if(!checkedByName.has(row.name))checkedByName.set(row.name,[]);
         checkedByName.get(row.name).push(!!row.box.checked);
       }
-      const wasTimed=!!schedule;
+      const wasTimed=!!oldSchedule;
       const untimedMarkDates=new Map();
-      for(const m of marks){
+      for(const m of oldMarks){
         if(!untimedMarkDates.has(m.name))untimedMarkDates.set(m.name,[]);
         untimedMarkDates.get(m.name).push({value:m.date.value,manual:!!m.date.value});
       }
-      const rawPrevState=schedule?schedule.snapshot():{
-        mode:"forward",anchorValue:start.value,sourceInfo:{kind:"start"},startManual:false,startValue:start.value,
+      const rawPrevState=retained?.snapshot||(oldSchedule?oldSchedule.snapshot():{
+        mode:"forward",anchorValue:retained?userStart:start.value,sourceInfo:{kind:"start"},startManual:false,startValue:retained?userStart:start.value,
         taskDates:new Map(),markDates:untimedMarkDates
-      };
-      let checkedByIdx=null,prevState=rawPrevState;
+      });
+      let checkedByIdx=null,prevState=rawPrevState,unmatchedChecks=[];
       if(itemMap){
-        const taskMap=mapOldToNew(tasks,itemMap.tasks,itemMap.originalTasks);
-        const markMap=mapOldToNew(marks,itemMap.milestones,itemMap.originalMilestones);
+        const taskMap=mapOldToNew(oldTasks,itemMap.tasks,itemMap.originalTasks);
+        const markMap=mapOldToNew(oldMarks,itemMap.milestones,itemMap.originalMilestones);
         checkedByIdx=new Array(savedTpl.tasks.length).fill(true);
-        tasks.forEach((row,i)=>{
+        unmatchedChecks=lostCheckboxes(oldTasks,taskMap,itemMap.originalTasks);
+        oldTasks.forEach((row,i)=>{
           const m=taskMap[i];
           if(m)checkedByIdx[m.index]=!!row.box.checked;
         });
         const newTaskDates=new Map();
-        tasks.forEach((row,i)=>{
+        oldTasks.forEach((row,i)=>{
           const m=taskMap[i];
           if(m&&rawPrevState.taskDates.has(row.name))newTaskDates.set(m.name,rawPrevState.taskDates.get(row.name));
         });
         const newMarkByIdx=new Array(savedTpl.milestones.length).fill(null);
         const occMap=new Map();
-        marks.forEach((row,i)=>{
+        oldMarks.forEach((row,i)=>{
           const occ=occMap.get(row.name)||0;
           occMap.set(row.name,occ+1);
           const m=markMap[i];
@@ -5351,10 +5591,10 @@ class ProjectModal extends Modal {
           const src=rawPrevState.sourceInfo;
           let mappedSrc=null;
           if(src.kind==="task"){
-            const oi=tasks.findIndex(r=>r.name===src.name);
+            const oi=oldTasks.findIndex(r=>r.name===src.name);
             if(oi>=0)mappedSrc=taskMap[oi];
           }else{
-            const oi=marks.findIndex(r=>r.name===src.name);
+            const oi=oldMarks.findIndex(r=>r.name===src.name);
             if(oi>=0)mappedSrc=markMap[oi];
           }
           newSourceInfo=mappedSrc?{kind:src.kind,name:mappedSrc.name}:{kind:src.kind,name:src.name,deleted:true};
@@ -5362,6 +5602,11 @@ class ProjectModal extends Modal {
         prevState={...rawPrevState,anchorValue:newSourceInfo.deleted?"":rawPrevState.anchorValue,sourceInfo:newSourceInfo,taskDates:newTaskDates,markDates:newMarkDates};
       }
       if(!await refreshTemplateList(savedTpl))return;
+      if(retained&&shown){
+        if(schedule)kept.set(tplKey(shown),{schedule,content,tasks,marks,start:start.value,startRevision,infoText});
+        else kept.set(tplKey(shown),entries());
+        start.value=userStart;
+      }
       kept.delete(tplKey(oldTpl));
       kept.delete(tplKey(savedTpl));
       fill();
@@ -5418,8 +5663,11 @@ class ProjectModal extends Modal {
         }
         if(savedTpl.path)content.createEl("p",{cls:"pb-muted",text:t(lang,"templateLocation",{path:savedTpl.path})});
       }
+      if(unmatchedChecks.length)new Notice(t(lang,"tplLostChecksNotice",{items:[...new Set(unmatchedChecks)].join("\n")}));
     };
-    const buildLostManualDatesChecker=(nextTpl,itemMap=null)=>{
+    const currentTasks=()=>tasks,currentMarks=()=>marks,currentSchedule=()=>schedule;
+    const buildLostManualDatesChecker=(nextTpl,itemMap=null,retained=null)=>{
+      const tasks=retained?.tasks||currentTasks(),marks=retained?.marks||currentMarks(),schedule=retained?retained.schedule:currentSchedule();
       const nextTaskDays=nextTpl.taskDays,nextMarkDays=nextTpl.milestoneDays,nextMilestones=nextTpl.milestones||[];
       const lost=[];
       if(!itemMap){
@@ -5433,7 +5681,7 @@ class ProjectModal extends Modal {
           }
           return lost;
         }
-        const snap=schedule.snapshot(),nextTimed=nextTaskDays.size>0||nextMarkDays.size>0;
+        const snap=retained?.snapshot||schedule.snapshot(),nextTimed=nextTaskDays.size>0||nextMarkDays.size>0;
         for(const row of tasks){
           if(!row.due||nextTaskDays.has(row.name))continue;
           const td=snap.taskDates.get(row.name);
@@ -5497,7 +5745,7 @@ class ProjectModal extends Modal {
         });
         return lost;
       }
-      const snap=schedule.snapshot(),nextTimed=nextTaskDays.size>0||nextMarkDays.size>0;
+      const snap=retained?.snapshot||schedule.snapshot(),nextTimed=nextTaskDays.size>0||nextMarkDays.size>0;
       tasks.forEach((row,i)=>{
         if(!row.due)return;
         const m=taskMap[i];
@@ -5610,11 +5858,27 @@ class ProjectModal extends Modal {
       const replacesSource=name=>mode==="create"&&sourceTpl?.aliases?.some(a=>normKey(a)===normKey(name));
       const em=new TemplateEditorModal(this.app,this.store,this.templates,{
         mode,tpl,sourceTpl,lang,
-        getLostManualDates:(nextTpl,itemMap)=>mode==="edit"||replacesSource(nextTpl.name)
-          ?buildLostManualDatesChecker(nextTpl,itemMap):[],
+        getLostManualDates:(nextTpl,itemMap)=>{
+          if(mode==="edit"||replacesSource(nextTpl.name))return buildLostManualDatesChecker(nextTpl,itemMap);
+          const old=inactiveReplacement(nextTpl.name);
+          if(!old)return [];
+          const state=replacementState(old,nextTpl);
+          return buildLostManualDatesChecker(nextTpl,state.itemMap,state);
+        },
+        getLostChecks:nextTpl=>{
+          const old=mode==="create"&&inactiveReplacement(nextTpl.name);
+          if(!old)return [];
+          const state=replacementState(old,nextTpl),mapping=mapOldToNew(state.tasks,state.itemMap.tasks,state.itemMap.originalTasks);
+          return [...new Set(state.tasks.filter((row,i)=>!row.box.checked&&!mapping[i]).map(row=>row.name))];
+        },
         onSaved:async result=>{
-          if(result.mode==="create"&&!replacesSource(result.tpl.name))await applyCreatedTemplate(result.tpl);
-          else await applySavedTemplate(tpl||sourceTpl,result.tpl,result.itemMap,true);
+          if(result.mode==="create"&&!replacesSource(result.tpl.name)){
+            const old=inactiveReplacement(result.tpl.name);
+            if(old){
+              const state=replacementState(old,result.tpl);
+              await applySavedTemplate(old,result.tpl,state.itemMap,true,state);
+            }else await applyCreatedTemplate(result.tpl);
+          }else await applySavedTemplate(tpl||sourceTpl,result.tpl,result.itemMap,true);
         },
         onClosed:()=>{
           if(this.childModal===em)this.childModal=null;
@@ -5723,7 +5987,7 @@ class ProjectModal extends Modal {
       }
     };
   }
-  onClose(){this.closed=true;this.contentEl.empty();}
+  onClose(){this.noteOptions?.dispose();this.closed=true;this.contentEl.empty();}
 }
 
 class MilestoneModal extends Modal{
@@ -6809,6 +7073,7 @@ async function updateRenamedLinks(plugin,events){
                 if(file.path!==path||app.vault.getAbstractFileByPath(path)!==file||!index.stable())throw race();
                 return next;
               });
+              if(!stopped())plugin.apiChanged=true;
             }
           }
           index.done.add(file);return "progress";
@@ -7589,6 +7854,7 @@ class BoardView extends ItemView {
     const lang=this.lang(),value=displayProgress(p),next=this.nextDue(p),catColor=this.categoryColor(p.category);
     const statusParts=[statusLabel(p.status,lang)];
     if(["high","urgent"].includes(p.pb_priority))statusParts.push(priorityLabel(p.pb_priority,lang));
+    if(p.pb_exclude_progress)statusParts.push(t(lang,"excluded"));
     if(p.pb_archived)statusParts.push(t(lang,"archived"));
     const status=statusParts.join(t(lang,"miniSep"));
     const baseAria=next.text?t(lang,"miniAriaWithNext",{title:p.title,status,progress:value,next:next.text}):t(lang,"miniAriaNoNext",{title:p.title,status,progress:value});
@@ -7618,6 +7884,7 @@ class BoardView extends ItemView {
     const lang=this.lang(),value=displayProgress(p),next=this.nextDue(p),catColor=this.categoryColor(p.category);
     const statusParts=[statusLabel(p.status,lang)];
     if(["high","urgent"].includes(p.pb_priority))statusParts.push(priorityLabel(p.pb_priority,lang));
+    if(p.pb_exclude_progress)statusParts.push(t(lang,"excluded"));
     if(p.pb_archived)statusParts.push(t(lang,"archived"));
     const status=statusParts.join(t(lang,"miniSep"));
     const baseAria=next.text?t(lang,"miniAriaWithNext",{title:p.title,status,progress:value,next:next.text}):t(lang,"miniAriaNoNext",{title:p.title,status,progress:value});
@@ -7710,6 +7977,7 @@ class BoardView extends ItemView {
       if(!sheet)top.createEl("span",{cls:"pb-status",text:statusLabel(p.status,lang)}); // The sheet shows it in the status row.
       overdueBadge(top,visual,lang);
       card.createEl("h3",{text:p.title});
+      if(p.pb_exclude_progress)card.createEl("small",{text:t(lang,"excluded")});
       if(conflict){
         card.createEl("strong",{cls:"pb-conflict-badge",text:t(lang,recordConflicts(p).length?"duplicateFiles":"parentDuplicateFiles")});
         card.createEl("p",{cls:"pb-error",text:errText(conflict,lang)});
@@ -7726,7 +7994,7 @@ class BoardView extends ItemView {
       if(p.description)context.createEl("p",{cls:"pb-description",text:p.description});
       const figure=sheet?card.createDiv({cls:"pb-sheet-progress"}):card;
       const progress=figure.createDiv({cls:"pb-progress-label"});
-      progress.createEl("span",{text:t(lang,activeTasks(p).length?"progressSubtaskAvg":"progressLabel")});progress.createEl("strong",{text:displayProgress(p)+"%"});
+      progress.createEl("span",{text:t(lang,progressTasks(p).length?"progressSubtaskAvg":"progressLabel")});progress.createEl("strong",{text:displayProgress(p)+"%"});
       if(sheet&&this.plugin.display.look==="blueprint")this.renderProgressArt(figure,displayProgress(p));
       const bar=card.createEl("progress",{attr:{max:"100",value:String(displayProgress(p)),"aria-label":t(lang,"progressAria",{title:p.title})}});
       bar.value=displayProgress(p);
@@ -7737,7 +8005,7 @@ class BoardView extends ItemView {
         related.createEl("summary",{text:t(lang,relKey,{n})});
         const openRelated=path=>act(()=>this.store.openRelated(path).catch(e=>new Notice(errText(e,this.lang()))))();
         for(const path of p.pb_related_notes){
-          const b=related.createEl("button",{text:relatedPathLabel(this.app,path,lang)});b.addEventListener("click",()=>openRelated(path));
+          const b=noteLabel(related,"button",this.app,path,lang);b.addEventListener("click",()=>openRelated(path));
         }
         if(p.pb_related_folder){
           const folder=related.createEl("button",{text:t(lang,"browseFolder",{folder:relatedPathLabel(this.app,p.pb_related_folder,lang,true)})});
@@ -7792,7 +8060,7 @@ class BoardView extends ItemView {
       if(conflict)organize.disabled=true;
       organize.addEventListener("click",act(()=>{if(this.allowChange(p))new ReorganizeModal(this.app,this.store,p,()=>this.reload()).open();}));
       const buttons=card.createDiv({cls:"pb-actions"});
-      const open=buttons.createEl("button",{text:t(lang,"openNoteBtn")});
+      const open=buttons.createEl("button",{text:t(lang,isTask(p)?"openNoteBtn":"openProjectNote")});
       const edit=buttons.createEl("button",{text:t(lang,isTask(p)?"editSubtaskBtn":"editProjectBtn")});
       iconButton(open,"file-text");iconButton(edit,"pencil");if(conflict)edit.disabled=true;
       open.addEventListener("click",act(async()=>{try{await this.store.open(p);}catch(e){new Notice(errText(e,this.lang()));}}));
@@ -7805,7 +8073,7 @@ class BoardView extends ItemView {
     this.pending.add(p.id);
     // The value before completion is not stored: planned restarts at 0, other states keep 100 and say so.
     const progress=next==="done"?100:p.status==="done"&&next==="planned"?0:p.progress;
-    const check=p.status==="done"&&progress===100&&!activeTasks(p).length;
+    const check=p.status==="done"&&progress===100&&!progressTasks(p).length;
     let failed=false;
     try{await this.store.update(p,{...p,status:next,progress});new Notice(t(lang,check?"movedToStatusCheck100":"movedToStatus",{status:statusLabel(next,lang)}));}
     catch(e){failed=true;new Notice(errText(e,lang,"statusChangeFailed"));}
@@ -8183,7 +8451,7 @@ class BoardView extends ItemView {
       related.addEventListener("toggle",()=>{if(related.open)opened.add(item.id);else opened.delete(item.id);});
       related.createEl("summary",{text:t(lang,n===1?"relatedSummaryOne":"relatedSummaryOther",{n})});
       for(const path of item.pb_related_notes){
-        const b=related.createEl("button",{text:relatedPathLabel(this.app,path,lang)});
+        const b=noteLabel(related,"button",this.app,path,lang);
         b.addEventListener("click",()=>this.store.openRelated(path).catch(e=>new Notice(errText(e,this.lang()))));
       }
     }
@@ -8524,10 +8792,78 @@ class BoardView extends ItemView {
   }
 }
 
+// Public API v1 exposes only detached data, never internal records or stores.
+function apiProject(p){
+  const dates=effectiveDates(p);
+  return {id:p.id,parentId:p.parent_id||null,path:p.path,title:p.title,category:p.category,description:p.description,
+    status:p.status,priority:p.pb_priority,countsTowardProgress:!isTask(p)||!p.pb_exclude_progress,progress:displayProgress(p),startDate:dates.start||null,dueDate:dates.due||null,
+    datesFromTasks:dates.derived,archived:p.pb_archived,milestones:milestones(p).map(m=>({title:m.title,date:m.date,done:m.done})),
+    relatedNotes:p.pb_related_notes.slice(),relatedFolder:p.pb_related_folder||null,updatedAt:p.updated_at,
+    hasConflict:recordConflicts(p).length>0,tasks:(p.tasks||[]).map(apiProject)};
+}
+function apiTodo(item){
+  return {id:item.id,ownerId:item.owner_id||null,path:item.path,title:item.title,notes:item.notes,dueDate:item.due_date||null,
+    done:item.done,myDay:item.pb_my_day||null,relatedNotes:item.pb_related_notes.slice(),updatedAt:item.updated_at,
+    hasConflict:recordConflicts(item).length>0};
+}
+function apiError(code,cause){
+  const error=new Error(code==="UNLOADED"?"Khitshu is unloaded.":"Khitshu could not read data.");
+  error.code=code;
+  if(code==="READ_FAILED")error.cause=cause;
+  return error;
+}
+function createReadApi(plugin){
+  const store=plugin.store,todos=plugin.todoStore,pending=plugin.apiReads;
+  const alive=()=>!plugin.unloaded&&plugin.api===api;
+  const read=async(source,key,project)=>{
+    if(!alive())throw apiError("UNLOADED");
+    let cancel;
+    const closed=new Promise((_,reject)=>{cancel=()=>reject(apiError("UNLOADED"));pending.add(cancel);});
+    try{
+      const result=await Promise.race([source.list(),closed]);
+      if(!alive())throw apiError("UNLOADED");
+      return {items:result[key].map(project),skipped:result.warnings.slice()};
+    }catch(cause){
+      if(!alive())throw apiError("UNLOADED");
+      throw apiError("READ_FAILED",cause);
+    }finally{pending.delete(cancel);}
+  };
+  const api=Object.freeze({apiVersion:1,pluginVersion:plugin.manifest?.version,
+    capabilities:Object.freeze(["read","events"]),
+    listProjects:()=>read(store,"projects",apiProject),listTodos:()=>read(todos,"items",apiTodo)});
+  return api;
+}
+// Definite data paths can be marked immediately. Ambiguous project Markdown
+// paths use the host's already-indexed metadata after the existing debounce.
+function apiDataEvent(file,path,store,event){
+  if(!path)return false;
+  if(file instanceof TFolder)return event!=="create"&&event!=="modify"&&(isScope(path)||path===TODO_FOLDER||path.startsWith(TODO_FOLDER+"/"));
+  if(!(file instanceof TFile)||!path.endsWith(".md"))return path===FOLDER||path===TODO_FOLDER;
+  if(path.startsWith(TODO_FOLDER+"/"))return path.split("/").length===2;
+  if(!isScope(path))return false;
+  const parts=path.split("/"),cached=store.cache.get(path)?.entry;
+  if(cached&&cached.kind!=="ignored")return true;
+  // Capture ownership before reindexing can erase the previous marker.
+  try{if(store.app.metadataCache?.getFileCache?.(file)?.frontmatter?.pb_managed===MARKER)return true;}catch(_){}
+  if(parts.length===2&&ID_PATTERN.test(parts[1].slice(0,-3)))return true;
+  return null; // project Markdown with unknown ownership
+}
+function apiIndexedCandidate(file,paths,store){
+  let metadata;
+  try{metadata=store.app.metadataCache?.getFileCache?.(file);}catch(_){}
+  if(metadata?.frontmatter?.pb_managed===MARKER)return true;
+  // Ordinary notes can be ignored when indexed. A malformed or not-yet
+  // indexed candidate is conservative: its warning/data may have changed.
+  if(metadata&&(metadata.frontmatter||metadata.sections?.some(s=>s.type!=="yaml")&&!metadata.sections?.some(s=>s.type==="yaml")))return false;
+  return paths.some(path=>{
+    const parts=path.split("/");
+    return parts.length===3||parts.length===4&&parts[2]==="Tasks";
+  });
+}
 class ProjectBoard extends Plugin {
   lang(){return resolveLang(this.display?.lang);}
   onload(){
-    this.unloaded=false;this.relatedRenameBatch=null;this.relatedViewDirty=false;this.settingsDirty=false;this.display=readDisplay(this.app);this.vaultEventSeq=0;this.queueFirstAt=0;
+    this.unloaded=false;this.api=null;this.apiChanged=false;this.apiReads=new Set();this.apiPendingNotes=new Map();this.apiLateNotes=new WeakSet();this.relatedRenameBatch=null;this.relatedViewDirty=false;this.settingsDirty=false;this.display=readDisplay(this.app);this.vaultEventSeq=0;this.queueFirstAt=0;
     this.store=new ProjectStore(this.app);this.todoStore=new TodoStore(this.app,this.store);this.categoryColorsStore=new CategoryColorsStore(this.app,this.store);
     this.registerView(TYPE,leaf=>new BoardView(leaf,this));
     const show=()=>this.activate().catch(e=>new Notice(errText(e,this.lang(),"openBoardFailed")));
@@ -8537,9 +8873,16 @@ class ProjectBoard extends Plugin {
     this.addCommand({id:"open-board",name:t(this.lang(),"cmdOpenBoard"),callback:show});
     const isTodoScope=p=>!!p&&(p===TODO_FOLDER||p.startsWith(TODO_FOLDER+"/"));
     const queue=(file,oldPath,event)=>{
+      if(this.unloaded)return;
       const p=file?.path;
       const inProject=!!p&&isScope(p)||!!oldPath&&isScope(oldPath),inTodo=isTodoScope(p)||isTodoScope(oldPath),inSettings=isSettingsScope(p)||isSettingsScope(oldPath);
       if(inProject||inTodo){
+        const current=apiDataEvent(file,p,this.store,event),previous=apiDataEvent(file,oldPath,this.store,event);
+        if(current===true||previous===true){this.apiChanged=true;this.apiPendingNotes.delete(file);this.apiLateNotes.delete(file);}
+        else if(current===null||previous===null){
+          this.apiPendingNotes.set(file,{paths:[...(current===null?[p]:[]),...(previous===null?[oldPath]:[])],indexed:null});
+          this.apiLateNotes.delete(file);
+        }
         if(inProject)this.store.invalidate(p,oldPath);
         if(inTodo)this.todoStore.invalidate(p,oldPath);
         this.vaultEventSeq=(this.vaultEventSeq||0)+1;
@@ -8564,11 +8907,29 @@ class ProjectBoard extends Plugin {
       if(event==="rename")this.queueRelatedRename(file,oldPath);
       queue(file,oldPath,event);
     }));
+    if(this.app.metadataCache?.on)this.registerEvent(this.app.metadataCache.on("changed",(file,data)=>{
+      if(this.unloaded)return;
+      const pending=this.apiPendingNotes.get(file),late=this.apiLateNotes.has(file);
+      if(!pending&&!late||typeof data!=="string")return;
+      const changed=isScope(file.path)&&this.store.parseEntry(file,data).kind!=="ignored";
+      if(pending)pending.indexed=changed;
+      if(pending&&changed)this.apiChanged=true;
+      if(late){
+        this.apiLateNotes.delete(file);
+        if(changed){this.apiChanged=true;this.scheduleVaultReload();}
+      }
+    }));
     // Obsidian must be open for a reminder: check after start and whenever it comes back to the front.
     this.app.workspace.onLayoutReady?.(()=>this.planReminder(5000));
     if(typeof document!=="undefined")this.registerDomEvent?.(document,"visibilitychange",()=>{if(document.visibilityState==="visible")this.planReminder(5000);});
     // A desktop window left open overnight is never hidden, but it does regain focus.
     if(typeof window!=="undefined")this.registerDomEvent?.(window,"focus",()=>this.planReminder(5000));
+    this.api=createReadApi(this);
+    this.triggerApi("khitshu:api-ready",this.api);
+  }
+  triggerApi(name,...args){
+    // Subscribers are independent of Khitshu's load, refresh and shutdown.
+    try{this.app.workspace.trigger?.(name,...args);}catch(_){}
   }
   scheduleVaultReload(){
     const now=Date.now();if(!this.queueFirstAt)this.queueFirstAt=now;
@@ -8584,6 +8945,15 @@ class ProjectBoard extends Plugin {
         if(leaf.view instanceof BoardView&&(force||leaf.view.loadedEventSeq!==seq))leaf.view.reload({forceRender:!!force});
       }
       if(refreshSettings)this.settingsTab?.refreshCategoryColors?.();
+      for(const [file,note] of this.apiPendingNotes){
+        if(note.indexed===true||note.indexed===null&&apiIndexedCandidate(file,note.paths,this.store))this.apiChanged=true;
+        else if(note.indexed===null)this.apiLateNotes.add(file);
+      }
+      this.apiPendingNotes.clear();
+      if(this.apiChanged&&!this.unloaded&&this.api){
+        this.apiChanged=false;
+        this.triggerApi("khitshu:changed");
+      }
     },wait);
   }
   queueRelatedRename(file,oldPath){
@@ -8696,8 +9066,12 @@ class ProjectBoard extends Plugin {
     await ws.revealLeaf(leaf);
   }
   onunload(){
+    const hadApi=!!this.api;
+    this.api=null;this.apiChanged=false;
+    for(const cancel of this.apiReads||[])cancel();this.apiReads?.clear();this.apiPendingNotes?.clear();this.apiLateNotes=new WeakSet();
     // Leave open boards in place; Obsidian restores them when the plugin is reloaded or updated.
     clearTimeout(this.timer);this.timer=null;this.queueFirstAt=0;clearTimeout(this.remindTimer);this.remindTimer=null;this.unloaded=true;if(this.store){this.store.unloaded=true;for(const m of [...this.store.activeDaysModals])try{m.close(true);}catch(_){}this.store.activeDaysModals.clear();this.store.renameActive=false;this.store.savedRelatedSeq.clear();this.store.clearCache();}this.todoStore?.clearCache();this.categoryColorsStore?.clearCache();this.settingsTab?.hide();this.reminder?.hide?.();
+    if(hadApi)this.triggerApi("khitshu:api-closed");
   }
 }
 module.exports=ProjectBoard;

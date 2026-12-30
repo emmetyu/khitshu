@@ -11,9 +11,11 @@
 - Seven views: Cards, Board, Gantt, To-dos, Overview, Today and Calendar
 - Projects, one level of subtasks, and milestones
 - Project templates you can create and edit on screen, with dates calculated from a start date or a deadline
+- Note templates for subtasks, and subtasks that can be left out of project progress
 - Related notes that follow along when you rename them in Obsidian
 - Drag cards on the Board to change their status or reorder them within a column
 - Category colors, so projects and subtasks in the same category share a color badge
+- A read-only interface that lets other plugins read your projects and to-dos
 - Due reminders, checked when Obsidian is open
 - PDF reports
 - Traditional Chinese and English interface, on desktop, tablet and phone
@@ -72,6 +74,20 @@ If a template has days, choose **Forward from start date** or **Back from deadli
 
 Editing a template does not change projects you have already created. To rename or delete a template, use Obsidian's file explorer on the notes in `Project Board Templates/`.
 
+## Note templates and progress for subtasks
+
+If your subtask notes often share a format, such as reading notes, write one note in your vault to use as a template.
+
+- **Note template**: choose a note below the title when you add a subtask. Its properties and body are copied into the new note, and the original stays unchanged. The next subtask in the same project starts with the template you used last.
+- **Variables**: `{{title}}` is the subtask title, `{{date}}` is the date and `{{time}}` is the time. You can set a format, such as `{{date:YYYY-MM}}`.
+- **Exclude from project progress**: the subtask no longer affects the project's average progress or stops the project from being marked done. This suits items such as reference material.
+
+Properties that Khitshu manages itself, such as `title`, `status`, `progress` and those starting with `pb_`, are not copied from the template.
+
+## Connecting other plugins
+
+Other Obsidian plugins can read Khitshu projects, subtasks, milestones and to-dos, and get a notification when they change. They cannot change your data through this interface. Plugin developers can read the [API guide](API.en.md).
+
 ## Where your data is stored
 
 Everything is a Markdown file in your vault and still opens if you disable or remove the plugin.
@@ -102,8 +118,7 @@ The folder names are fixed for now. Khitshu needs no account, makes no connectio
 - Appearance and reminder settings are stored per device and do not sync. Category colors are stored in a note and sync with your vault.
 - If you rename a category, choose its color again.
 - Calculated template dates include weekends and holidays.
-- If a new template has the same name as a built-in one, and you had already entered dates in that built-in template and then switched to another, those unsaved dates are not kept. Enter them again.
-- If another device adds an item with a duplicate name to a template before you edit it, an item you unchecked may be checked again. Look over the checkboxes before you create the project.
+- Note templates apply only when you add a subtask and do not change existing notes. Commands from other plugins, such as Templater, are not run.
 
 ## License
 

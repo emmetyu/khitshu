@@ -1,3 +1,33 @@
+# V0.24.1 — 子任務筆記範本，自選是否計入進度
+
+更新前請先備份整個 Vault。這一版包含沒有另外公開的 0.23.0 和 0.24.0。
+
+**0.24.1 小修正**
+
+- iPhone 上捲動表單時，關閉鈕不再蓋住分頁和欄位。
+- 新增和編輯子任務的畫面改用子任務的用字，勾選框也恢復正常大小。
+- 修正同步剛建立資料夾、範本只有註解屬性，或範本被刪除後重建時，子任務可能無法儲存的問題。
+
+**0.24.0 子任務筆記範本與進度**
+
+- 新增子任務時可以選一則筆記當範本，帶入它的屬性和內文，並自動填入名稱、日期和時間。同一個專案會記住上次用的範本。
+- 子任務可以設成「不計入專案進度」，不影響專案的進度平均，也不會擋住專案設為已完成。
+- 專案的「開啟筆記」改名為「開啟專案筆記」。關聯筆記分兩行顯示檔名和資料夾，比較好分辨。
+
+**0.23.0 唯讀串接接口**
+
+- 其他外掛可以讀取起厝的專案、子任務、里程碑和待辦，但不能修改。寫外掛的人請看[串接文件](https://github.com/emmetyu/khitshu/blob/main/API.md)。
+- 修正 0.22.0 的兩個已知問題：同名範本取代內建範本時，填過的日期會盡量保留，無法保留時先問你；另一台裝置加了同名項目而影響勾選時，會列出來請你確認。
+
+如果退回 0.24.0 以前的版本，筆記照常可用，但「不計入專案進度」的子任務會重新算進平均。
+
+**English:** This version also includes 0.23.0 and 0.24.0, which were not released here. Back up your whole vault before updating.
+
+- **0.24.1:** On iPhone, the close button no longer covers tabs and fields when you scroll a form. The new and edit subtask screens now use subtask wording, and checkboxes are back to their normal size. Fixes cases where a subtask could not be saved because its folder had just been synced, the template had only comments in its properties, or the template had been deleted and created again.
+- **0.24.0:** Choose a note as a template when you add a subtask. Its properties and body are copied, with the title, date and time filled in. Each project remembers the last template used. Subtasks can be excluded from project progress. Open note on a project is now Open project note, and related notes show the file name and folder on separate lines.
+- **0.23.0:** Other plugins can read projects, subtasks, milestones and to-dos, but cannot change them. See the [API guide](https://github.com/emmetyu/khitshu/blob/main/API.en.md). Also fixes the two known issues in 0.22.0.
+- If you go back to a version before 0.24.0, your notes still work, but excluded subtasks count toward the average again.
+
 # V0.22.0 — 在畫面裡做範本，自動推算日期
 
 更新前請先備份整個 Vault。這一版包含沒有另外公開的 0.20.0 和 0.21.0。

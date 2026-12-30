@@ -295,8 +295,8 @@
 .pb-board .pb-error,.pb-modal .pb-muted,.pb-modal .pb-meta,.pb-modal .pb-progress-label,.pb-modal .pb-error,
 .pb-modal .pb-link-row span,.pb-board .pb-todo-info small{font-size:calc(14px * var(--pb-scale));line-height:1.4;}
 .pb-board .pb-field label,.pb-modal .pb-field label{font-size:calc(13px * var(--pb-scale));line-height:1.4;}
-.pb-board .pb-field input,.pb-board .pb-field select,.pb-board .pb-field textarea,
-.pb-modal .pb-field input,.pb-modal .pb-field select,.pb-modal .pb-field textarea{
+.pb-board .pb-field input:not([type=checkbox]),.pb-board .pb-field select,.pb-board .pb-field textarea,
+.pb-modal .pb-field input:not([type=checkbox]),.pb-modal .pb-field select,.pb-modal .pb-field textarea{
  font-size:max(16px,calc(15px * var(--pb-scale)));min-height:44px;max-width:100%;min-width:0;}
 .pb-board .pb-field input[type=date],.pb-modal .pb-field input[type=date]{width:100%;min-width:0;max-width:100%;padding-inline:6px;}
 .pb-board button,.pb-modal button{font-size:calc(15px * var(--pb-scale));line-height:1.35;min-height:44px;height:auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
@@ -985,4 +985,36 @@ body.theme-dark .pb-board[data-pb-look=blueprint] .pb-mini.pb-mini-has-cat{
 .pb-modal.pb-days-modal .pb-days-confirm-actions button{flex:1 1 auto;}
 .pb-modal.pb-days-modal .pb-days-missing-title{font-weight:600;margin:0 0 4px;}
 .pb-modal.pb-days-modal :is(.pb-days-item-error,.pb-days-cleared-hint,.pb-days-status,.pb-days-builtin,.pb-days-missing,.pb-days-reload-panel,.pb-days-confirm-panel,.pb-tpl-name-hint,.pb-tpl-dup-box,.pb-tpl-item-head,.pb-tpl-item-active,.pb-tpl-item-deleted,.pb-days-problem)[hidden]{display:none!important;}
+
+
+.pb-note-source,.pb-modal .pb-picker-results .pb-pick-item {
+  white-space:pre-line;overflow-wrap:anywhere;max-width:100%;height:auto;
+}
+.pb-note-source {font-size:.9em;color:var(--text-muted);}
+.pb-note-label > :is(strong,small) {display:block;white-space:normal;overflow-wrap:anywhere;}
+.pb-note-label > strong {font-size:1.08em;}
+.pb-note-label > small {font-size:.85em;color:var(--text-muted);}
+.pb-related button.pb-note-label,.pb-modal .pb-link-row button {min-height:44px;}
+.pb-card > .pb-actions {flex-wrap:wrap;}
+.pb-card > .pb-actions button.pb-ui-button {
+  min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;height:auto;
+}
+/* V0.24.1 — AH4: form checkboxes stay 24x24 square with >=44px clickable label area. */
+.pb-modal .pb-field label:has(> input[type=checkbox]){min-height:44px;cursor:pointer;}
+.pb-modal .pb-field input[type=checkbox]{width:24px;height:24px;min-width:24px;min-height:24px;max-width:24px;max-height:24px;padding:0;flex:none;box-sizing:border-box;}
+/* V0.24.1 — AH5: prevent close button from covering scrolled tabs, fields, or text across mobile, iPad, and desktop modals. */
+body.is-mobile .pb-dialog-container .modal.pb-dialog-frame{padding-top:max(48px,var(--size-4-4,16px));}
+body.is-mobile .pb-dialog-container .pb-dialog-frame > .modal-close-button{z-index:4;}
+.pb-dialog-frame > .pb-modal > h2:first-child{margin-top:0;min-height:36px;padding-inline-end:48px;}
+.pb-dialog-frame .pb-sheet .pb-card-top{min-height:36px;padding-inline-end:48px;overflow-wrap:anywhere;}
+body.is-phone .pb-dialog-container .modal.pb-dialog-frame{padding-top:8px;}
+body.is-phone .pb-dialog-container .pb-dialog-frame > .modal-content{scroll-padding-top:52px;}
+body.is-phone .pb-dialog-container .pb-dialog-frame > .pb-modal > h2:first-child,
+body.is-phone .pb-dialog-container .pb-sheet .pb-card-top{
+  position:sticky;top:0;z-index:3;
+  min-height:44px;padding-bottom:4px;padding-inline-end:48px;
+  background:var(--pb-dialog-surface,var(--background-primary));
+  box-shadow:0 -16px 0 16px var(--pb-dialog-surface,var(--background-primary));
+}
+
 

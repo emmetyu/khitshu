@@ -104,7 +104,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
 <p class="say">Khí-tshù，台語「蓋房子」的意思</p>
 <p class="lead">在 Obsidian 裡管理專案的外掛。專案、子任務和待辦，都是你 Vault 裡的 Markdown 筆記。</p>
 <a class="btn" href="#install">看安裝方式</a>
-<p class="ver">0.22.0 測試版，繁體中文與英文介面</p>
+<p class="ver">0.24.1 測試版，繁體中文與英文介面</p>
 </div>
 <div class="house">
 <svg viewBox="0 2 104 78" role="img" aria-label="依進度蓋起來的房屋線稿">
@@ -143,13 +143,15 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
 <div class="txt"><h3>拖到別欄換狀態，同一欄裡排先後</h3><p>看板分成規劃中、進行中、待審查和已完成。電腦用滑鼠拖，手機長按再拖。在同一欄裡拖，會出現一條線標示要放的位置。</p><p>不想用拖的，也可以點開卡片，在裡面換狀態，或按「上移」「下移」「移到最上面」。排過的欄位隨時能恢復預設順序。</p></div>
 <div class="pair"><figure><img loading="lazy" width="2480" height="1080" src="images/kanban-light.webp" alt="看板檢視的四個狀態欄，一張卡片正拖到同欄最上面，藍圖外觀淺色"><figcaption><b>藍圖外觀，淺色</b></figcaption></figure><figure><img loading="lazy" width="2480" height="1080" src="images/kanban-dark.webp" alt="看板檢視的四個狀態欄，一張卡片正拖到同欄最上面，藍圖外觀深色"><figcaption><b>藍圖外觀，深色</b></figcaption></figure></div>
 
-<div class="view"><div class="txt"><h3>時間排得開不開，看甘特圖</h3><p>展開專案就看得到子任務的起訖日期，菱形是里程碑。範圍可以選 2、4、12 或 26 週。專案的進度取子任務的平均，日期也可以跟著子任務自動彙整。</p></div>
+<div class="view"><div class="txt"><h3>時間排得開不開，看甘特圖</h3><p>展開專案就看得到子任務的起訖日期，菱形是里程碑。範圍可以選 2、4、12 或 26 週。專案的進度取子任務的平均，<a href="#subtasks">參考用的子任務可以不計入</a>，日期也可以跟著子任務自動彙整。</p></div>
 <div class="pair"><figure><img loading="lazy" width="2160" height="1764" src="images/gantt-light.webp" alt="甘特圖，一個專案、三個子任務與兩個里程碑，藍圖外觀淺色"><figcaption><b>藍圖外觀，淺色</b></figcaption></figure><figure><img loading="lazy" width="2160" height="1764" src="images/gantt-dark.webp" alt="甘特圖，一個專案、三個子任務與兩個里程碑，藍圖外觀深色"><figcaption><b>藍圖外觀，深色</b></figcaption></figure></div></div>
 
 <div class="view"><div class="txt"><h3>手機上先看今天</h3><p>「今日」把今天到期、已經逾期和自己排進今天的待辦放在一起。打開 Obsidian 時，有項目快到期也會提醒，每台裝置每天最多自動提醒一次，可以關掉。</p></div>
 <div class="pair phones"><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-light.webp" alt="手機寬度的卡片檢視，藍圖外觀淺色"><figcaption><b>卡片，藍圖淺色</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-dark.webp" alt="手機寬度的卡片檢視，藍圖外觀深色"><figcaption><b>卡片，藍圖深色</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-light.webp" alt="手機寬度的今日檢視，藍圖外觀淺色"><figcaption><b>今日，藍圖淺色</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-dark.webp" alt="手機寬度的今日檢視，藍圖外觀深色"><figcaption><b>今日，藍圖深色</b></figcaption></figure></div></div>
 <div class="view" id="templates"><div class="txt"><h3>常做的專案，存成範本</h3><p>把固定會做的子任務和里程碑存成範本，下次新增專案時直接帶入。範本在畫面裡就能新增和編輯，不必改筆記屬性。</p><p>替項目填上第幾天，起厝就能從開始日往後排，或從截止日往回推。日期可以先看過、改過再建立專案。</p></div>
 <div class="pair"><figure><img loading="lazy" width="1280" height="1768" src="images/template-dates.webp" alt="新增專案的範本區，選了從截止日往回推，下方列出各子任務推算出的開始日和到期日"><figcaption><b>從截止日往回推</b>，選好活動日期，前面的日期就排好了</figcaption></figure><figure><img loading="lazy" width="1280" height="1692" src="images/template-edit.webp" alt="編輯範本的畫面，可以改分類、說明，以及每個子任務的名稱、順序和天數"><figcaption><b>編輯範本</b>，改名稱、順序和天數</figcaption></figure></div></div>
+<div class="view" id="subtasks"><div class="txt"><h3>子任務的筆記，也能套範本</h3><p>讀書筆記、訪談紀錄這類格式固定的筆記，先寫好一則當範本。新增子任務時選它，屬性和內文就會帶進去，名稱和日期也會填好。同一個專案會記住上次用的範本。</p><p>只是參考用的子任務，可以勾「不計入專案進度」。它不影響專案的進度平均，也不會擋住專案完成。</p></div>
+<div class="pair"><figure><img loading="lazy" width="1280" height="1540" src="images/subtask-form.webp" alt="新增子任務的畫面，筆記範本選了閱讀筆記，並勾選不計入專案進度"><figcaption><b>新增子任務</b>，選好筆記範本</figcaption></figure><figure><img loading="lazy" width="1520" height="1454" src="images/subtask-list.webp" alt="四張子任務卡片，兩個章節的卡片標示不計入進度"><figcaption><b>子任務卡片</b>，標出哪些不計入進度</figcaption></figure></div></div>
 </div></section>
 
 <section class="band" id="notes"><div class="in">
@@ -223,6 +225,9 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <section class="band soft" id="changes"><div class="in">
 <div class="head"><h2>更新紀錄</h2><p>完整內容請看 <a href="https://github.com/emmetyu/khitshu/releases">Releases</a>，每一版的安裝檔也在那裡。</p></div>
 <dl class="more">
+<div><dt>0.24.1</dt><dd>修正 iPhone 表單的關閉鈕蓋住欄位，以及幾個子任務表單的小問題。</dd></div>
+<div><dt>0.24.0</dt><dd>子任務可以套用筆記範本，也可以不計入專案進度。隨 0.24.1 一起公開。</dd></div>
+<div><dt>0.23.0</dt><dd>其他外掛可以讀取起厝的專案和待辦，但不能修改，見<a href="https://github.com/emmetyu/khitshu/blob/main/API.md">串接文件</a>。隨 0.24.1 一起公開。</dd></div>
 <div><dt>0.22.0</dt><dd>在畫面裡新增和編輯範本，不必改筆記屬性。</dd></div>
 <div><dt>0.21.0</dt><dd>在畫面裡替範本的每個項目填天數。隨 0.22.0 一起公開。</dd></div>
 <div><dt>0.20.0</dt><dd>用範本建立專案時，可以從開始日或截止日推算日期。隨 0.22.0 一起公開。</dd></div>
@@ -239,7 +244,7 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 </div></section>
 </main>
 
-<footer class="band"><div class="in"><p>起厝 Khitshu 0.22.0</p><p>授權：<a href="#license">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>與 Obsidian 官方無關的第三方外掛</p></div></footer>
+<footer class="band"><div class="in"><p>起厝 Khitshu 0.24.1</p><p>授權：<a href="#license">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>與 Obsidian 官方無關的第三方外掛</p></div></footer>
 </div>
 
 <div id="en" lang="en" hidden>
@@ -251,7 +256,7 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <p class="say"><span lang="zh-Hant-TW">起厝</span> (Khí-tshù) means “building a house” in Taiwanese</p>
 <p class="lead">An Obsidian plugin for managing projects. Your projects, subtasks and to-dos are all Markdown notes in your own vault.</p>
 <a class="btn" href="#install-en">See how to install</a>
-<p class="ver">Version 0.22.0, in testing. Interface in Traditional Chinese and English</p>
+<p class="ver">Version 0.24.1, in testing. Interface in Traditional Chinese and English</p>
 </div>
 <div class="house">
 <svg viewBox="0 2 104 78" role="img" aria-label="Line drawing of a house that is built up as progress grows">
@@ -290,13 +295,15 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <div class="txt"><h3>Drag between columns to change status, or within one to set the order</h3><p>The Board has four columns: Planned, Active, In review and Done. Drag with a mouse, or press and hold on a phone. Within a column, a line shows where the card will land.</p><p>If you’d rather not drag, open a card to change its status or use Move up, Move down and Move to top. You can reset a column to its default order at any time.</p></div>
 <div class="pair"><figure><img loading="lazy" width="2480" height="1080" src="images/kanban-light-en.webp" alt="Board view with four status columns and a card being dragged to the top of its column, Blueprint light"><figcaption><b>Blueprint, light</b></figcaption></figure><figure><img loading="lazy" width="2480" height="1080" src="images/kanban-dark-en.webp" alt="Board view with four status columns and a card being dragged to the top of its column, Blueprint dark"><figcaption><b>Blueprint, dark</b></figcaption></figure></div>
 
-<div class="view"><div class="txt"><h3>See whether the schedule fits</h3><p>Expand a project in Gantt to see the dates of its subtasks. Diamonds are milestones. Show 2, 4, 12 or 26 weeks at a time. A project’s progress is the average of its subtasks, and its dates can follow them too.</p></div>
+<div class="view"><div class="txt"><h3>See whether the schedule fits</h3><p>Expand a project in Gantt to see the dates of its subtasks. Diamonds are milestones. Show 2, 4, 12 or 26 weeks at a time. A project’s progress is the average of its subtasks (you can <a href="#subtasks-en">leave some out</a>), and its dates can follow them too.</p></div>
 <div class="pair"><figure><img loading="lazy" width="2160" height="1764" src="images/gantt-light-en.webp" alt="Gantt view of one project with three subtasks and two milestones, Blueprint light"><figcaption><b>Blueprint, light</b></figcaption></figure><figure><img loading="lazy" width="2160" height="1764" src="images/gantt-dark-en.webp" alt="Gantt view of one project with three subtasks and two milestones, Blueprint dark"><figcaption><b>Blueprint, dark</b></figcaption></figure></div></div>
 
 <div class="view"><div class="txt"><h3>Start with Today on your phone</h3><p>Today gathers what is due, what is overdue and the to-dos you planned for the day. Khitshu can also remind you of upcoming dates when you open Obsidian, automatically at most once a day on each device. You can turn this off.</p></div>
 <div class="pair phones"><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-light-en.webp" alt="Cards view at phone width, Blueprint light"><figcaption><b>Cards, Blueprint light</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-cards-dark-en.webp" alt="Cards view at phone width, Blueprint dark"><figcaption><b>Cards, Blueprint dark</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-light-en.webp" alt="Today view at phone width, Blueprint light"><figcaption><b>Today, Blueprint light</b></figcaption></figure><figure><img loading="lazy" width="780" height="1520" src="images/phone-myday-dark-en.webp" alt="Today view at phone width, Blueprint dark"><figcaption><b>Today, Blueprint dark</b></figcaption></figure></div></div>
 <div class="view" id="templates-en"><div class="txt"><h3>Turn repeat projects into templates</h3><p>Save the subtasks and milestones you always need as a template, then fill them in when you create a project. You can create and edit templates on screen, without touching note properties.</p><p>Give each item a day number, and Khitshu works out the dates forward from a start date or back from a deadline. Check and change them before you create the project.</p></div>
 <div class="pair"><figure><img loading="lazy" width="1280" height="1768" src="images/template-dates-en.webp" alt="The template area when creating a project, set to Back from deadline, with calculated start and due dates for each subtask"><figcaption><b>Back from deadline</b>: pick the event date and the earlier dates are filled in</figcaption></figure><figure><img loading="lazy" width="1280" height="1692" src="images/template-edit-en.webp" alt="The Edit template screen, with the category, description, and each subtask’s title, order and days"><figcaption><b>Edit template</b>: change titles, order and days</figcaption></figure></div></div>
+<div class="view" id="subtasks-en"><div class="txt"><h3>Templates for subtask notes, too</h3><p>For notes that always share a format, such as reading notes or interviews, write one as a template. Choose it when you add a subtask, and its properties and body are copied in, with the title and date filled in. Each project remembers the last template you used.</p><p>For subtasks that are only for reference, tick “Exclude from project progress”. They don’t affect the project’s average or keep it from being marked done.</p></div>
+<div class="pair"><figure><img loading="lazy" width="1280" height="1540" src="images/subtask-form-en.webp" alt="The New subtask screen with a reading note template selected and Exclude from project progress ticked"><figcaption><b>New subtask</b> with a note template</figcaption></figure><figure><img loading="lazy" width="1520" height="1454" src="images/subtask-list-en.webp" alt="Four subtask cards; the two chapter cards are labeled Excluded from progress"><figcaption><b>Subtask cards</b> show which ones are excluded</figcaption></figure></div></div>
 </div></section>
 
 <section class="band" id="notes-en"><div class="in">
@@ -370,6 +377,9 @@ Project Board Exports/        <span>exported PDFs</span></pre></div>
 <section class="band soft" id="changes-en"><div class="in">
 <div class="head"><h2>What’s new</h2><p>See <a href="https://github.com/emmetyu/khitshu/releases">Releases</a> for full notes and the files for each version.</p></div>
 <dl class="more">
+<div><dt>0.24.1</dt><dd>Fixes the close button covering fields on iPhone, and several small issues in the subtask form.</dd></div>
+<div><dt>0.24.0</dt><dd>Use note templates for subtasks, and leave subtasks out of project progress. Released together with 0.24.1.</dd></div>
+<div><dt>0.23.0</dt><dd>Other plugins can read your projects and to-dos, but not change them. See the <a href="https://github.com/emmetyu/khitshu/blob/main/API.en.md">API guide</a>. Released together with 0.24.1.</dd></div>
 <div><dt>0.22.0</dt><dd>Create and edit templates on screen, without changing note properties.</dd></div>
 <div><dt>0.21.0</dt><dd>Set the days for each template item on screen. Released together with 0.22.0.</dd></div>
 <div><dt>0.20.0</dt><dd>Calculate dates from a start date or a deadline when you use a template. Released together with 0.22.0.</dd></div>
@@ -386,7 +396,7 @@ Project Board Exports/        <span>exported PDFs</span></pre></div>
 </div></section>
 </main>
 
-<footer class="band"><div class="in"><p>起厝 Khitshu 0.22.0</p><p>License: <a href="#license-en">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>A third-party plugin, not affiliated with Obsidian</p></div></footer>
+<footer class="band"><div class="in"><p>起厝 Khitshu 0.24.1</p><p>License: <a href="#license-en">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>A third-party plugin, not affiliated with Obsidian</p></div></footer>
 </div>
 
 <script>
