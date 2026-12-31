@@ -81,6 +81,11 @@ const I18N = Object.freeze({
     settingLookDesc: "原本跟隨 Obsidian 主題；藍圖依深淺色切換白圖與夜間藍圖，使用精簡卡片，點卡片看完整內容，搜尋、篩選、PDF 收在「工具」。",
     optLookClassic: "原本",
     optLookBlueprint: "藍圖",
+    settingThemeName: "明暗",
+    settingThemeDesc: "只影響起厝的畫面與視窗，Obsidian 的標題列、工具列與通知不會改變；設定只存在這台裝置。",
+    optThemeAuto: "跟隨 Obsidian",
+    optThemeLight: "淺色",
+    optThemeDark: "深色",
     settingFontName: "介面字體大小",
     settingFontDesc: "調整起厝的文字尺寸。",
     settingFontFamilyName: "介面字型",
@@ -618,6 +623,10 @@ const I18N = Object.freeze({
     fieldSearchNotes: "搜尋及加入筆記",
     fieldSearchNotesPlaceholder: "輸入檔名或路徑",
     linkedNotesCount: "已關聯 {n} / 30 份筆記",
+    searchResultsTitle: "搜尋結果",
+    pickerAddAction: "＋ 加入",
+    linkedNotesHeading: "已關聯的筆記（{n} / 30）",
+    noLinkedNotesYet: "尚未關聯筆記",
     removeBtn: "移除",
     matchingNotesOne: "符合 {n} 份（最多顯示 50 份）",
     matchingNotesOther: "符合 {n} 份（最多顯示 50 份）",
@@ -688,6 +697,49 @@ const I18N = Object.freeze({
     projectSavedWithTasksOther: "專案已儲存，並建立 {n} 個子任務。",
     projectSaveFailed: "無法儲存專案。",
     subtaskSaveFailed: "無法儲存子任務。",
+    createSubtasksFromNotesBtn: "從筆記建立子任務",
+    todosLoadFailedBtn: "待辦讀取失敗",
+    batchModalTitle: "從筆記建立子任務",
+    batchModalIntro: "從現有筆記一次替「{project}」建立子任務，並將各筆記放入對應子任務的關聯資料。原筆記不會被修改。",
+    batchSearchNotesLabel: "搜尋筆記並加入",
+    batchSearchPlaceholder: "輸入檔名或路徑",
+    batchSearchTooMany: "符合 {n} 篇筆記，僅顯示前 50 篇，請輸入更多字縮小範圍。",
+    batchSearchNoMatch: "找不到符合的可加入筆記。",
+    batchFolderLabel: "從資料夾加入筆記",
+    batchFolderRoot: "Vault 最上層",
+    batchFolderIncludeSub: "包含子資料夾",
+    batchFolderPreview: "將加入 {addable} 篇筆記（此範圍共 {total} 篇）。",
+    batchFolderPreviewNone: "此資料夾沒有可加入的筆記。",
+    batchAddFolderBtn: "加入資料夾筆記（{n}）",
+    batchListHeading: "確認要建立的子任務",
+    batchSelectAllBtn: "全選",
+    batchDeselectAllBtn: "全不選",
+    batchListEmpty: "尚未加入筆記。請從上方搜尋或選擇資料夾加入。",
+    batchSummary: "清單共 {total} 篇，已勾選 {selected} 篇（單次上限 50 篇）。",
+    batchOverLimit: "一次最多建立 50 個子任務，目前已勾選 {n} 個，請取消勾選部分項目再建立。",
+    batchCreateBtnZero: "建立子任務",
+    batchCreateBtnOne: "建立 1 個子任務",
+    batchCreateBtnOther: "建立 {n} 個子任務",
+    batchCreatingProgress: "建立中 {done} / {total}",
+    batchCreatedNoticeOne: "已建立 1 個子任務。",
+    batchCreatedNoticeOther: "已建立 {n} 個子任務。",
+    batchExistingLinked: "已有子任務：{names}",
+    batchDupTitleHint: "名稱重複，檔名將自動加上編號 (2)、(3)。",
+    batchNoteDeleted: "原筆記已刪除或已移至保留資料夾，已取消勾選。",
+    batchRowCreated: "已建立：{path}",
+    batchRowTitleAria: "{path} 的子任務名稱",
+    batchRowCheckAria: "選取 {path}",
+    batchSyncDupNotice: "另一端已新增關聯到部分筆記的子任務，清單已更新並取消勾選該項目，尚未建立任何檔案，請確認後再建立。",
+    batchPartialHeader: "建立中途停止：{message}",
+    batchPartialCreated: "已建立（{n}）",
+    batchPartialRemaining: "尚未建立（{n}）",
+    batchDiscardTitle: "確定要放棄目前的清單嗎？已加入但尚未建立的筆記不會建立子任務。",
+    batchDiscardStay: "繼續編輯",
+    batchDiscardConfirm: "放棄並關閉",
+    errBatchLimit: "一次最多建立 50 個子任務，目前選取了 {n} 個。",
+    errBatchNoteMissing: "原筆記不存在或無法使用：{path}",
+    errBatchUnloaded: "外掛已停用，已停止建立剩餘子任務。",
+    errBatchTitleNewline: "子任務名稱不可包含換行。",
     fieldTemplate: "專案範本",
     optNoTemplate: "不使用範本",
     templateTasksLabel: "子任務（不需要的可以取消勾選）",
@@ -830,6 +882,11 @@ const I18N = Object.freeze({
     settingLookDesc: "Classic follows your Obsidian theme. Blueprint uses a light drawing or night blueprint with compact cards; open a card for full details, and find search, filters, and PDF in Tools.",
     optLookClassic: "Classic",
     optLookBlueprint: "Blueprint",
+    settingThemeName: "Light or dark",
+    settingThemeDesc: "Affects only Khitshu's views and dialogs. Obsidian's title bar, toolbars, and notices stay unchanged. Stored on this device only.",
+    optThemeAuto: "Follow Obsidian",
+    optThemeLight: "Light",
+    optThemeDark: "Dark",
     settingFontName: "Text size",
     settingFontDesc: "Adjust text size in Khitshu.",
     settingFontFamilyName: "Font",
@@ -1367,6 +1424,10 @@ const I18N = Object.freeze({
     fieldSearchNotes: "Search and link notes",
     fieldSearchNotesPlaceholder: "Type filename or path",
     linkedNotesCount: "Linked {n} / 30 notes",
+    searchResultsTitle: "Search results",
+    pickerAddAction: "+ Add",
+    linkedNotesHeading: "Linked notes ({n} / 30)",
+    noLinkedNotesYet: "No linked notes yet",
     removeBtn: "Remove",
     matchingNotesOne: "{n} match (showing up to 50)",
     matchingNotesOther: "{n} matches (showing up to 50)",
@@ -1437,6 +1498,49 @@ const I18N = Object.freeze({
     projectSavedWithTasksOther: "Project saved with {n} subtasks.",
     projectSaveFailed: "Could not save project.",
     subtaskSaveFailed: "Could not save subtask.",
+    createSubtasksFromNotesBtn: "Create subtasks from notes",
+    todosLoadFailedBtn: "To-dos unavailable",
+    batchModalTitle: "Create subtasks from notes",
+    batchModalIntro: "Create subtasks in \"{project}\" from existing notes, linking each note in Related materials. Original notes are never modified.",
+    batchSearchNotesLabel: "Search notes to add",
+    batchSearchPlaceholder: "Type filename or path",
+    batchSearchTooMany: "{n} matching notes (showing first 50). Type more characters to narrow results.",
+    batchSearchNoMatch: "No matching notes available to add.",
+    batchFolderLabel: "Add notes from folder",
+    batchFolderRoot: "Vault root",
+    batchFolderIncludeSub: "Include subfolders",
+    batchFolderPreview: "{addable} note(s) will be added ({total} in scope).",
+    batchFolderPreviewNone: "No notes available to add in this folder.",
+    batchAddFolderBtn: "Add folder notes ({n})",
+    batchListHeading: "Subtasks to create",
+    batchSelectAllBtn: "Select all",
+    batchDeselectAllBtn: "Deselect all",
+    batchListEmpty: "No notes added yet. Search or choose a folder above to add notes.",
+    batchSummary: "{total} in list, {selected} selected (limit 50 per batch).",
+    batchOverLimit: "You can create at most 50 subtasks at once ({n} selected). Uncheck some items before continuing.",
+    batchCreateBtnZero: "Create subtasks",
+    batchCreateBtnOne: "Create 1 subtask",
+    batchCreateBtnOther: "Create {n} subtasks",
+    batchCreatingProgress: "Creating {done} / {total}",
+    batchCreatedNoticeOne: "Created 1 subtask.",
+    batchCreatedNoticeOther: "Created {n} subtasks.",
+    batchExistingLinked: "Already linked to subtask: {names}",
+    batchDupTitleHint: "Duplicate title; filename will be numbered automatically.",
+    batchNoteDeleted: "Source note was deleted or moved into a reserved folder and has been unchecked.",
+    batchRowCreated: "Created: {path}",
+    batchRowTitleAria: "Subtask title for {path}",
+    batchRowCheckAria: "Select {path}",
+    batchSyncDupNotice: "Another device already linked subtasks to some of these notes. The list has been updated and those items unchecked without writing any files. Review and confirm again.",
+    batchPartialHeader: "Stopped mid-batch: {message}",
+    batchPartialCreated: "Created ({n})",
+    batchPartialRemaining: "Not created ({n})",
+    batchDiscardTitle: "Discard this list? Added notes that have not been created yet will not be saved.",
+    batchDiscardStay: "Keep editing",
+    batchDiscardConfirm: "Discard and close",
+    errBatchLimit: "At most 50 subtasks can be created at once ({n} selected).",
+    errBatchNoteMissing: "Source note is missing or unavailable: {path}",
+    errBatchUnloaded: "Plugin was unloaded; stopped creating remaining subtasks.",
+    errBatchTitleNewline: "Subtask title cannot contain line breaks.",
     fieldTemplate: "Project template",
     optNoTemplate: "No template",
     templateTasksLabel: "Subtasks (uncheck any you don't need)",
@@ -1568,6 +1672,25 @@ const ZH_COLLATOR=typeof Intl!=="undefined"&&Intl.Collator?new Intl.Collator("zh
 const ZH_NUM_COLLATOR=typeof Intl!=="undefined"&&Intl.Collator?new Intl.Collator("zh-Hant",{numeric:true}):null;
 const cmpZh=(a,b)=>ZH_COLLATOR?ZH_COLLATOR.compare(a,b):a.localeCompare(b,"zh-Hant");
 const cmpZhNum=(a,b)=>ZH_NUM_COLLATOR?ZH_NUM_COLLATOR.compare(a,b):a.localeCompare(b,"zh-Hant",{numeric:true});
+// Cross-device deterministic natural path sort (numbers compared numerically, independent of OS ICU collator).
+function cmpNaturalPath(a,b){
+  const sa=String(a??"").normalize("NFC").split(/(\d+)/),sb=String(b??"").normalize("NFC").split(/(\d+)/);
+  const len=Math.min(sa.length,sb.length);
+  for(let i=0;i<len;i++){
+    const xa=sa[i],xb=sb[i];
+    if(xa===xb)continue;
+    if(/^\d+$/.test(xa)&&/^\d+$/.test(xb)){
+      const na=BigInt(xa),nb=BigInt(xb);
+      if(na!==nb)return na<nb?-1:1;
+      if(xa.length!==xb.length)return xa.length-xb.length;
+    }else{
+      const la=xa.toLowerCase(),lb=xb.toLowerCase();
+      if(la!==lb)return la<lb?-1:1;
+      if(xa!==xb)return xa<xb?-1:1;
+    }
+  }
+  return sa.length-sb.length;
+}
 const READ_CONCURRENCY=8;
 async function mapLimit(items,limit,fn){
   const out=new Array(items.length);
@@ -1883,7 +2006,7 @@ function readRecord(path, fm) {
   if(fm.pb_kind==="task"&&typeof fm.pb_note_template==="string"&&/\.md$/i.test(fm.pb_note_template)){
     try{pb_note_template=cleanPath(fm.pb_note_template);}catch(_){}
   }
-  return { pb_note_template,pb_exclude_progress:fm.pb_kind==="task"&&fm.pb_exclude_progress===true,id: fm.project_id, path, parent_id:fm.pb_kind==="task"?fm.pb_parent_id:"", ...values, pb_board_order:validBoardOrderString(fm.pb_board_order), created_at: fm.created_at, updated_at: fm.updated_at };
+  return { pb_note_template,pb_exclude_progress:fm.pb_kind==="task"&&fm.pb_exclude_progress===true,pb_from_notes:fm.pb_kind==="task"&&fm.pb_from_notes===true,id: fm.project_id, path, parent_id:fm.pb_kind==="task"?fm.pb_parent_id:"", ...values, pb_board_order:validBoardOrderString(fm.pb_board_order), created_at: fm.created_at, updated_at: fm.updated_at };
 }
 function parseFrontmatter(raw) {
   const info = getFrontMatterInfo(raw);
@@ -2028,7 +2151,7 @@ async function renameWithLinks(app,file,target){
   if(file.path!==target||app.vault.getAbstractFileByPath(target)!==file)throw pbError("errRenamePartial",{path:file.path});
 }
 class ProjectStore {
-  constructor(app) { this.app = app;this.pendingWrites=new Set();this.writes=new WriteQueue();this.cache=new Map();this.cacheGen=new Map();this.clearGen=0;this.renameSeq=0;this.renameActive=false;this.savedRelatedSeq=new Map();this.savedRelatedRev=0;this.unloaded=false;this.activeDaysModals=new Set(); }
+  constructor(app) { this.app = app;this.pendingWrites=new Set();this.writes=new WriteQueue();this.cache=new Map();this.cacheGen=new Map();this.clearGen=0;this.renameSeq=0;this.renameActive=false;this.savedRelatedSeq=new Map();this.savedRelatedRev=0;this.unloaded=false;this.activeDaysModals=new Set();this.batchActive=0;this.onBatchDone=null; }
   recordSavedRelated(kind,id,prevNotes,nextNotes,prevFolder="",nextFolder=""){
     if(!this.renameActive||!this.renameSeq)return;
     const seq=this.renameSeq,key=kind+":"+id,prevSet=new Set(prevNotes||[]),nextSet=new Set(nextNotes||[]);
@@ -2277,6 +2400,138 @@ class ProjectStore {
     this.invalidate(path);
     return readRecord(path,fm);
   }
+  async createSubtasksFromNotes({parent,items,excludeProgress=false,knownExistingPaths=new Set(),lang="zh",onProgress=null}){
+    if(!parent)throw pbError("errProjectNotFound");
+    const list=Array.isArray(items)?items:[];
+    if(!list.length)return {created:[],remaining:[],failedItem:null,error:null,syncConflicts:null};
+    if(list.length>50)throw pbError("errBatchLimit",{n:list.length});
+    for(const item of list){
+      const title=typeof item?.title==="string"?item.title.trim():"";
+      if(!title||title.length>120)throw pbError("errSubtaskTitleLength");
+      if(/[\r\n]/.test(title))throw pbError("errBatchTitleNewline");
+    }
+    const deduped=[],seenFiles=new Set(),seenPaths=new Set();
+    for(const item of list){
+      const f=item?.file,p=f?.path||item?.path||"";
+      if((f&&seenFiles.has(f))||(p&&seenPaths.has(p)))continue;
+      if(f)seenFiles.add(f);
+      if(p)seenPaths.add(p);
+      deduped.push(item);
+    }
+    const knownSnapshot=new Set(knownExistingPaths||[]);
+    return this.withWrite(null,parent.id,()=>this.createSubtasksFromNotesUnlocked({parent,items:deduped,excludeProgress:!!excludeProgress,knownExistingPaths:knownSnapshot,lang,onProgress}));
+  }
+  async createSubtasksFromNotesUnlocked({parent,items,excludeProgress,knownExistingPaths,lang,onProgress}){
+    this.batchActive=(this.batchActive||0)+1;
+    const created=[];
+    let createdFolder=null,base="";
+    try{
+      if(this.unloaded)throw pbError("errBatchUnloaded");
+      const all=await this.list({fresh:true});
+      const unknown=all.issues?.find(x=>x.reason==="unreadable");
+      if(unknown)throw pbError("errProjectUncertainPath",{path:unknown.path});
+      const current=all.projects.find(p=>p.id===parent.id);
+      const conflict=conflictError(current);if(conflict)throw conflict;
+      if(!current)throw pbError("errProjectNotFound");
+      if(isLegacy(current))throw pbError("errConvertLegacyFirst");
+      if(!sameVersion(current,parent))throw pbError("errProjectUpdatedClose");
+      if(current.status==="done")throw pbError("errParentMustBeActive");
+      // Re-check linked notes against latest disk state before writing anything.
+      const existingByNote=new Map();
+      for(const tk of current.tasks||[]){
+        for(const np of tk.pb_related_notes||[]){
+          const arr=existingByNote.get(np)||[];
+          arr.push(tk.title);
+          existingByNote.set(np,arr);
+        }
+      }
+      const newlyLinked=[];
+      for(const item of items){
+        const np=item.file?.path||item.path;
+        if(existingByNote.has(np)&&!knownExistingPaths.has(np))newlyLinked.push(np);
+      }
+      if(newlyLinked.length){
+        return {created:[],remaining:items.slice(),failedItem:null,error:null,syncConflicts:{existingByNote,newlyLinked,latestParent:current}};
+      }
+      const ids=new Set(all.ids||all.projects.flatMap(p=>[p.id,...p.tasks.map(tk=>tk.id)]));
+      const parentPath=current.path,parentDir=projectFolder(current);
+      base=parentDir+"/Tasks";
+      const initialProjectFiles=new Set(this.projectFiles().filter(f=>!f.path.includes("/Tasks/")).map(f=>f.path));
+      if(await this.ensureFolder(base))createdFolder=this.app.vault.getAbstractFileByPath(base);
+      let lastMs=Date.now()-1;
+      for(let i=0;i<items.length;i++){
+        const item=items[i];
+        try{
+          if(this.unloaded)throw pbError("errBatchUnloaded");
+          // Re-read ONLY the parent project note (not the whole Vault) and check for newly appeared project-level duplicates.
+          const pFile=this.app.vault.getAbstractFileByPath(parentPath);
+          if(!(pFile instanceof TFile)||pFile.path!==parentPath)throw pbError("errProjectNotFound");
+          let pRec;
+          try{pRec=readRecord(pFile.path,parseFrontmatter(await this.app.vault.read(pFile)));}
+          catch(_){throw pbError("errProjectUncertainPath",{path:parentPath});}
+          if(pRec.status==="done")throw pbError("errParentMustBeActive");
+          if(!sameVersion(pRec,current))throw pbError("errProjectUpdatedClose");
+          for(const f of this.projectFiles()){
+            if(f.path===parentPath||f.path.includes("/Tasks/")||initialProjectFiles.has(f.path))continue;
+            let dupRec=null;
+            try{dupRec=readRecord(f.path,parseFrontmatter(await this.app.vault.read(f)));}catch(_){}
+            if(dupRec&&dupRec.id===current.id)throw pbError("conflictReadOnly",{paths:[parentPath,f.path].sort().join("\n")});
+          }
+          // Verify source note by path/object only; never read or modify source note content.
+          const src=item.file;
+          const notePath=src?.path||item.path||"";
+          if(!src||!availableNote(src)||this.app.vault.getAbstractFileByPath(src.path)!==src){
+            throw pbError("errBatchNoteMissing",{path:notePath});
+          }
+          const effectiveTitle=item.titleEdited===false&&src.path!==item.path?batchNoteBaseName(src.path):item.title;
+          const values=normalize({
+            title:effectiveTitle,
+            category:current.category,
+            status:"planned",
+            progress:0,
+            description:"",
+            pb_start_date:"",
+            pb_due_date:"",
+            pb_priority:"normal",
+            pb_archived:false,
+            pb_related_notes:[src.path],
+            pb_related_folder:"",
+            pb_schedule_mode:"manual",
+            pb_milestones:[]
+          },true);
+          const targetPath=this.freeName(base+"/"+safeName(values.title,lang),".md");
+          if(this.app.vault.getAbstractFileByPath(targetPath))throw pbError("errFolderTaken",{path:targetPath});
+          const nowMs=Math.max(Date.now(),lastMs+1);
+          lastMs=nowMs;
+          const now=new Date(nowMs).toISOString();
+          let id="";
+          for(let k=0;k<10;k++){
+            const candidate="pb-"+nowMs.toString(36)+"-"+Math.random().toString(36).slice(2,12).padEnd(10,"0");
+            if(!ids.has(candidate)){id=candidate;ids.add(candidate);break;}
+          }
+          if(!id)throw pbError("errUniqueProjectId");
+          const fm={pb_managed:MARKER,project_id:id,pb_kind:"task",pb_parent_id:current.id,...values,pb_from_notes:true,created_at:now,updated_at:now};
+          if(excludeProgress)fm.pb_exclude_progress=true;
+          const content="---\n"+stringifyYaml(fm).trimEnd()+"\n---\n\n# "+t(lang,"subtaskNoteHeading")+"\n\n";
+          onProgress?.(i+1,items.length);
+          await this.app.vault.create(targetPath,content);
+          this.recordSavedRelated("project",id,[],[src.path],"","");
+          this.invalidate(targetPath);
+          created.push({item,record:readRecord(targetPath,fm),path:targetPath,notePath:src.path});
+        }catch(e){
+          if(!created.length&&createdFolder)await this.discardEmptyFolder(base,createdFolder);
+          return {created,remaining:items.slice(i),failedItem:item,error:e,syncConflicts:null};
+        }
+      }
+      return {created,remaining:[],failedItem:null,error:null,syncConflicts:null};
+    }catch(e){
+      if(!created.length&&createdFolder)await this.discardEmptyFolder(base,createdFolder);
+      throw e;
+    }finally{
+      this.batchActive=Math.max(0,(this.batchActive||1)-1);
+      if(this.batchActive===0)this.onBatchDone?.(created.length);
+    }
+  }
   async update(expected,input){
     return this.withWrite(expected.id,expected.parent_id||expected.id,()=>this.updateUnlocked(expected,input));
   }
@@ -2519,7 +2774,7 @@ const VIEW_LABELS={cards:"viewCards",kanban:"viewKanban",gantt:"viewGantt",todo:
 
 // Display preferences are local to this Obsidian installation and vault.
 const DISPLAY_KEY="project-board-display-v1";
-const DISPLAY_DEFAULT=Object.freeze({lang:"auto",font:100,density:"standard",columns:"auto",timeline:"auto",fontFamily:"system",iconSize:"medium",cardMode:"standard",look:"classic",remind:"7"});
+const DISPLAY_DEFAULT=Object.freeze({lang:"auto",font:100,density:"standard",columns:"auto",timeline:"auto",fontFamily:"system",iconSize:"medium",cardMode:"standard",look:"classic",theme:"auto",remind:"7"});
 function displayValues(raw){
   if(typeof raw==="string"){try{raw=JSON.parse(raw);}catch{raw=null;}}
   raw=raw&&typeof raw==="object"?raw:{};
@@ -2532,9 +2787,55 @@ function displayValues(raw){
     iconSize:["small","medium","large"].includes(raw.iconSize)?raw.iconSize:"medium",
     cardMode:["compact","standard","detailed"].includes(raw.cardMode)?raw.cardMode:"standard",
     look:["classic","blueprint"].includes(raw.look)?raw.look:"classic",
+    theme:["auto","light","dark"].includes(raw.theme)?raw.theme:"auto",
     remind:["off","0","3","7"].includes(raw.remind)?raw.remind:"7"};
 }
 function readDisplay(app){try{return displayValues(app.loadLocalStorage(DISPLAY_KEY));}catch{return {...DISPLAY_DEFAULT};}}
+function hostTheme(el){
+  const doc=el?.ownerDocument||(typeof document!=="undefined"?document:null);
+  return doc?.body?.classList?.contains?.("theme-dark")?"dark":"light";
+}
+function resolveTheme(prefs,el){
+  const host=hostTheme(el),choice=prefs?.theme==="light"||prefs?.theme==="dark"?prefs.theme:"auto";
+  const effective=choice==="auto"?host:choice;
+  const override=choice!=="auto"&&choice!==host?choice:"";
+  return {host,choice,effective,override};
+}
+function applyThemeAttrs(el,prefs){
+  if(!el||typeof el.setAttribute!=="function")return;
+  const {choice,effective,override}=resolveTheme(prefs,el);
+  el.setAttribute("data-pb-theme",choice);
+  el.setAttribute("data-pb-effective-theme",effective);
+  if(override)el.setAttribute("data-pb-theme-override",override);
+  else if(typeof el.removeAttribute==="function")el.removeAttribute("data-pb-theme-override");
+  else if("data-pb-theme-override" in el)delete el["data-pb-theme-override"];
+}
+const APP_MODALS=new WeakMap();
+function modalSetFor(app){
+  if(!app||typeof app!=="object")return null;
+  let s=APP_MODALS.get(app);
+  if(!s){s=new Set();APP_MODALS.set(app,s);}
+  return s;
+}
+function trackModal(modal){
+  const app=modal?.displayApp||modal?.app,set=modalSetFor(app);
+  if(!set)return;
+  set.add(modal);
+  if(!modal._pbUntrackWrapped&&typeof modal.onClose==="function"){
+    modal._pbUntrackWrapped=true;
+    const orig=modal.onClose;
+    modal.onClose=function(...args){set.delete(this);return orig.apply(this,args);};
+  }
+}
+function syncOpenModals(app,prefs){
+  const set=APP_MODALS.get(app);
+  if(!set)return;
+  for(const m of [...set]){
+    if(m.contentEl?.isConnected===false){set.delete(m);continue;}
+    applyThemeAttrs(m.contentEl,prefs);
+    if(m.modalEl)applyThemeAttrs(m.modalEl,prefs);
+  }
+}
 function applyDisplay(root,prefs){
   root.setAttribute("data-pb-font",String(prefs.font));
   root.setAttribute("data-pb-density",prefs.density);
@@ -2542,6 +2843,7 @@ function applyDisplay(root,prefs){
   root.setAttribute("data-pb-icon-size",prefs.iconSize);
   root.setAttribute("data-pb-card-mode",prefs.cardMode);
   root.setAttribute("data-pb-look",prefs.look);
+  applyThemeAttrs(root,prefs);
 }
 // Only our actual Obsidian Modal instances get a coloured/safe-area frame.
 // The settings preview may share content styles, but must never colour the host settings modal.
@@ -2549,7 +2851,9 @@ function applyModalDisplay(modal,prefs){
   applyDisplay(modal.contentEl,prefs);
   modal.modalEl?.classList.add("pb-dialog-frame");
   modal.modalEl?.setAttribute("data-pb-look",prefs.look);
+  if(modal.modalEl)applyThemeAttrs(modal.modalEl,prefs);
   modal.containerEl?.classList.add("pb-dialog-container");
+  trackModal(modal);
 }
 // Keep language labels recognizable in any UI language.
 const LANG_SETTING_NAME="語言 / Language";
@@ -2559,6 +2863,7 @@ function displayGroups(lang){
   return [
     [l("groupAppearance"),[
       ["look",l("settingLookName"),l("settingLookDesc"),[["classic",l("optLookClassic")],["blueprint",l("optLookBlueprint")]]],
+      ["theme",l("settingThemeName"),l("settingThemeDesc"),[["auto",l("optThemeAuto")],["light",l("optThemeLight")],["dark",l("optThemeDark")]]],
       ["font",l("settingFontName"),l("settingFontDesc"),Array.from({length:13},(_,i)=>{const n=80+i*5;return [String(n),n+"%"];})],
       ["fontFamily",l("settingFontFamilyName"),l("settingFontFamilyDesc"),[["system",l("optFontSystem")],["sans",l("optFontSans")],["serif",l("optFontSerif")]]],
       ["iconSize",l("settingIconSizeName"),l("settingIconSizeDesc"),[["small",l("optIconSmall")],["medium",l("optIconMedium")],["large",l("optIconLarge")]]]
@@ -2598,6 +2903,7 @@ class BoardSettingTab extends PluginSettingTab{
     const preview=root.createDiv({cls:"pb-settings-preview pb-modal"});
     const err=root.createEl("p",{cls:"pb-settings-error",attr:{role:"alert"}});
     const optionText=(key,value)=>groups.flatMap(([,rows])=>rows).find(([k])=>k===key)[3].find(([v])=>v===value)[1];
+    this._syncTheme=()=>{if(active())applyThemeAttrs(preview,this.plugin.display);};
     const sync=()=>{
       const prefs=this.plugin.display,cur=this.plugin.lang();
       for(const [key,control] of controls)control.setValue(String(prefs[key]));
@@ -2786,10 +3092,29 @@ class BoardSettingTab extends PluginSettingTab{
   refreshCategoryColors(){return this._refreshCategoryColors?.();}
   hide(){
     // The host owns containerEl. Only remove the contents we created.
-    this._refreshCategoryColors=null;this._syncCatLook=null;
+    this._refreshCategoryColors=null;this._syncCatLook=null;this._syncTheme=null;
     if(this.root){this.root.empty();this.root.remove();this.root=null;}
   }
 }
+
+const GRAPHEME_SEG=typeof Intl!=="undefined"&&typeof Intl.Segmenter==="function"?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
+function splitGraphemes(str){
+  if(!str)return [];
+  if(GRAPHEME_SEG){
+    const out=[];
+    for(const s of GRAPHEME_SEG.segment(str))out.push(s.segment);
+    return out;
+  }
+  const pts=[...str],out=[];
+  for(let i=0;i<pts.length;i++){
+    const ch=pts[i];
+    if(out.length&&(/[\u0300-\u036F\u1AB0-\u1AFF\u1DC0-\u1DFF\u20D0-\u20FF\uFE00-\uFE0F\uFE20-\uFE2F\u200D\u{1F3FB}-\u{1F3FF}]/u.test(ch)||out[out.length-1].endsWith("\u200D"))){
+      out[out.length-1]+=ch;
+    }else out.push(ch);
+  }
+  return out;
+}
+const WORD_CHAR_RE=/^[A-Za-z0-9\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF'_-]+$/;
 
 // Project templates: built-in ones live here; the user's own are plain notes, named by file name.
 const TEMPLATE_FOLDER="Project Board Templates", TEMPLATE_MARKER="project-board-template-v1";
@@ -3294,9 +3619,29 @@ function noteLabel(root,tag,app,path,lang){
   }
   return el;
 }
+function isTouchHost(){
+  return typeof document!=="undefined"&&(document.body?.classList?.contains("is-mobile")||document.body?.classList?.contains("is-phone"));
+}
+function renderPickerOption(container,path,lang,onClick,disabled=false){
+  const button=container.createEl("button",{cls:"pb-pick-item",attr:{type:"button",title:path,"aria-label":t(lang,"addNoteAria",{path})}});
+  const info=button.createEl("span",{cls:"pb-pick-info"});
+  const index=path.lastIndexOf("/");
+  const base=path.slice(index+1).replace(/\.md$/i,"");
+  info.createEl("strong",{text:base});
+  if(index>0)info.createEl("small",{text:path.slice(0,index)});
+  button.createEl("span",{cls:"pb-pick-action",text:t(lang,"pickerAddAction"),attr:{"aria-hidden":"true"}});
+  if(disabled)button.disabled=true;
+  button.addEventListener("click",onClick);
+  return button;
+}
 function relatedNotePicker(root,app,lang,initial=[]){
     const related=field(root,t(lang,"fieldSearchNotes"),"input",{type:"search",placeholder:t(lang,"fieldSearchNotesPlaceholder")});
-    const results=root.createDiv({cls:"pb-picker-results"});
+    const searchBox=root.createDiv({cls:"pb-picker-box"});
+    searchBox.hidden=true;
+    const searchHead=searchBox.createDiv({cls:"pb-picker-head"});
+    searchHead.createEl("span",{cls:"pb-picker-title",text:t(lang,"searchResultsTitle")});
+    const searchMeta=searchHead.createEl("span",{cls:"pb-muted pb-picker-meta"});
+    const results=searchBox.createDiv({cls:"pb-picker-results"});
     const links=root.createDiv({cls:"pb-links"});
     let selected=[...initial];
     const added=new Map();
@@ -3312,33 +3657,63 @@ function relatedNotePicker(root,app,lang,initial=[]){
       return selected.slice();
     };
     const updateLinks=()=>{
-      links.empty();links.createEl("p",{cls:"pb-muted",text:t(lang,"linkedNotesCount",{n:selected.length})});
-      for(const path of selected){
+      links.empty();
+      links.createEl("div",{cls:"pb-links-head",text:t(lang,"linkedNotesHeading",{n:selected.length})});
+      if(!selected.length){
+        links.createEl("p",{cls:"pb-muted pb-links-empty",text:t(lang,"noLinkedNotesYet")});
+        return [];
+      }
+      const rmButtons=[];
+      for(const [idx,path] of selected.entries()){
         const row=links.createDiv({cls:"pb-link-row"});
         noteLabel(row,"span",app,path,lang);
-        const remove=row.createEl("button",{text:t(lang,"removeBtn")});
-        remove.addEventListener("click",()=>{selected=selected.filter(x=>x!==path);added.delete(path);updateLinks();searchNotes();});
-      }
-    };
-    const searchNotes=()=>{
-      results.empty();
-      const q=related.value.trim().toLocaleLowerCase();
-      if(!q)return;
-      const matches=getNotePaths(app).filter(path=>path.toLowerCase().endsWith(".md")&&path.toLocaleLowerCase().includes(q)&&!selected.includes(path));
-      results.createEl("p",{cls:"pb-muted",text:matches.length?t(lang,matches.length===1?"matchingNotesOne":"matchingNotesOther",{n:matches.length}):t(lang,"noMatchingNotes")});
-      for(const path of matches.slice(0,50)){
-        const button=results.createEl("button",{cls:"pb-pick-item",attr:{type:"button","aria-label":t(lang,"addNoteAria",{path})}});
-        button.createEl("strong",{text:path.split("/").pop()});
-        button.createEl("small",{text:path});
-        button.addEventListener("click",()=>{
-          if(selected.length>=30){new Notice(t(lang,"errRelatedLimit"));return;}
-          if(!selected.includes(path)){selected.push(path);const file=app.vault.getAbstractFileByPath(path);if(file instanceof TFile)added.set(path,file);}
-          updateLinks();searchNotes();
+        const remove=row.createEl("button",{text:t(lang,"removeBtn"),attr:{type:"button"}});
+        rmButtons.push(remove);
+        remove.addEventListener("click",()=>{
+          selected=selected.filter(x=>x!==path);added.delete(path);
+          const nextRm=updateLinks();
+          const nextSearch=searchNotes({preserveScroll:true});
+          if(nextRm.length){nextRm[Math.min(idx,nextRm.length-1)].focus?.({preventScroll:true});}
+          else if(nextSearch.length){nextSearch[0].focus?.({preventScroll:true});}
+          else if(!isTouchHost()){related.focus?.({preventScroll:true});}
         });
       }
+      return rmButtons;
     };
-    related.addEventListener("input",searchNotes);updateLinks();searchNotes();
-  return {get:()=>{const before=selected.join("\0"),paths=followAdded();if(before!==paths.join("\0")){updateLinks();searchNotes();}return paths;},set:paths=>{followAdded();selected=paths.slice();for(const key of added.keys())if(!selected.includes(key))added.delete(key);updateLinks();searchNotes();}};
+    const searchNotes=({preserveScroll=false,focusIdx=-1}={})=>{
+      const prevScroll=preserveScroll?(results.scrollTop||0):0;
+      results.empty();
+      const q=related.value.trim().toLocaleLowerCase();
+      if(!q){searchBox.hidden=true;searchMeta.textContent="";return [];}
+      searchBox.hidden=false;
+      const matches=getNotePaths(app).filter(path=>path.toLowerCase().endsWith(".md")&&path.toLocaleLowerCase().includes(q)&&!selected.includes(path));
+      searchMeta.textContent=matches.length?t(lang,matches.length===1?"matchingNotesOne":"matchingNotesOther",{n:matches.length}):t(lang,"matchingNotesOther",{n:0});
+      if(!matches.length){
+        results.createEl("p",{cls:"pb-muted pb-picker-empty",text:t(lang,"noMatchingNotes")});
+        results.scrollTop=0;
+        if(focusIdx>=0&&!isTouchHost())related.focus?.({preventScroll:true});
+        return [];
+      }
+      const buttons=[];
+      for(const [i,path] of matches.slice(0,50).entries()){
+        const btn=renderPickerOption(results,path,lang,()=>{
+          if(selected.length>=30){new Notice(t(lang,"errRelatedLimit"));return;}
+          if(!selected.includes(path)){selected.push(path);const file=app.vault.getAbstractFileByPath(path);if(file instanceof TFile)added.set(path,file);}
+          updateLinks();
+          searchNotes({preserveScroll:true,focusIdx:i});
+        });
+        buttons.push(btn);
+      }
+      results.scrollTop=prevScroll;
+      if(focusIdx>=0){
+        if(buttons[focusIdx])buttons[focusIdx].focus?.({preventScroll:true});
+        else if(!isTouchHost())related.focus?.({preventScroll:true});
+        results.scrollTop=prevScroll;
+      }
+      return buttons;
+    };
+    related.addEventListener("input",()=>searchNotes());updateLinks();searchNotes();
+  return {get:()=>{const before=selected.join("\0"),paths=followAdded();if(before!==paths.join("\0")){updateLinks();searchNotes({preserveScroll:true});}return paths;},set:paths=>{followAdded();selected=paths.slice();for(const key of added.keys())if(!selected.includes(key))added.delete(key);updateLinks();searchNotes({preserveScroll:true});}};
 }
 // Date inputs cannot represent ISO year zero or expanded years. Keep overflow
 // distinct from an intentional blank, including when a task is unchecked.
@@ -5172,7 +5547,9 @@ function templateContent(template,fm,path,lang){
 function noteTemplatePicker(root,store,parent,lang){
   const app=store.app,vault=app.vault;
   const newest=(a,b)=>a.created_at===b.created_at?(a.id<b.id?1:-1):(a.created_at<b.created_at?1:-1);
-  const latest=[...(parent.tasks||[])].sort(newest)[0];
+  const sortedParent=[...(parent.tasks||[])].sort(newest);
+  const latest=sortedParent[0];
+  const latestTemplate=sortedParent.find(task=>!task.pb_from_notes);
   const select=field(root,t(lang,"noteTemplate"),"select");
   const info=root.createDiv({cls:"pb-note-source",attr:{"aria-live":"polite"}});
   const panel=root.createDiv();
@@ -5221,12 +5598,14 @@ function noteTemplatePicker(root,store,parent,lang){
     choose(availableNote(file)&&file.path===path?file:null);
     if(path&&!selected)info.textContent=t(lang,"relatedMissing",{path});
   };
-  preset(latest);
+  preset(latestTemplate);
   let checkbox,changed=false;
   store.list().then(({projects})=>{
     const tasks=projects.flatMap(p=>p.tasks).sort(newest);
-    const last=tasks.find(task=>task.parent_id===parent.id);
-    if(last&&revision===1&&panel.hidden&&last.pb_note_template!==latest?.pb_note_template)preset(last);
+    const parentTasks=tasks.filter(task=>task.parent_id===parent.id);
+    const last=parentTasks[0];
+    const lastTemplate=parentTasks.find(task=>!task.pb_from_notes);
+    if(lastTemplate&&revision===1&&panel.hidden&&lastTemplate.pb_note_template!==latestTemplate?.pb_note_template)preset(lastTemplate);
     if(last&&checkbox&&!changed)checkbox.checked=!!last.pb_exclude_progress;
     const files=tasks.filter(task=>task.pb_note_template)
       .map(task=>vault.getAbstractFileByPath(task.pb_note_template)).filter(availableNote);
@@ -5988,6 +6367,644 @@ class ProjectModal extends Modal {
     };
   }
   onClose(){this.noteOptions?.dispose();this.closed=true;this.contentEl.empty();}
+}
+
+function batchNoteBaseName(path){
+  const name=String(path||"").split("/").pop()||"";
+  return name.replace(/\.md$/i,"");
+}
+function batchNoteFolder(path){
+  const idx=String(path||"").lastIndexOf("/");
+  return idx>0?path.slice(0,idx):"";
+}
+function batchFolderPaths(app){
+  const reserved=new Set([FOLDER,TODO_FOLDER,TEMPLATE_FOLDER,SETTINGS_FOLDER,EXPORT_FOLDER]);
+  const allowed=p=>p&&p!=="/"&&!reserved.has(p.split("/")[0]);
+  const set=new Set();
+  for(const f of app.vault.getAllLoadedFiles()){
+    if(f instanceof TFolder&&allowed(f.path))set.add(f.path);
+  }
+  for(const f of app.vault.getMarkdownFiles()){
+    if(!availableNote(f))continue;
+    let cur=batchNoteFolder(f.path);
+    while(cur){
+      if(allowed(cur))set.add(cur);
+      cur=batchNoteFolder(cur);
+    }
+  }
+  return [...set].sort(cmpNaturalPath);
+}
+function batchFolderFiles(app,folderPath,includeSub){
+  const prefix=folderPath?folderPath+"/":"";
+  return app.vault.getMarkdownFiles()
+    .filter(f=>{
+      if(!availableNote(f))return false;
+      if(!folderPath)return includeSub?true:!f.path.includes("/");
+      if(!f.path.startsWith(prefix))return false;
+      return includeSub?true:!f.path.slice(prefix.length).includes("/");
+    })
+    .sort((a,b)=>cmpNaturalPath(a.path,b.path));
+}
+
+class BatchSubtasksModal extends Modal {
+  constructor(app,store,parent,onSaved){
+    super(app);
+    this.app=app;this.displayApp=app;this.store=store;this.parent=parent;this.latestParent=parent;this.onSaved=onSaved;
+    this.busy=false;this.closed=false;this.uidSeq=0;this.rows=[];
+    this.existingByNote=new Map();this.knownExistingPaths=new Set();
+    this.excludeChanged=false;this.createdHistory=[];
+    this.confirmOpen=false;this._confirmJustOpened=false;this._confirmTimer=null;
+    this._onKeyDown=null;this._eventRefs=[];
+  }
+  alive(){return !this.closed&&!this.store?.unloaded;}
+  hasUnsaved(){return this.rows.some(r=>!r.created);}
+  clearConfirmGuard(){
+    if(this._confirmTimer){clearTimeout(this._confirmTimer);this._confirmTimer=null;}
+    this._confirmJustOpened=false;
+  }
+  showConfirm(){
+    this.confirmOpen=true;
+    if(this.confirmEl)this.confirmEl.hidden=false;
+    this._confirmJustOpened=true;
+    if(this._confirmTimer)clearTimeout(this._confirmTimer);
+    this._confirmTimer=setTimeout(()=>{this._confirmJustOpened=false;this._confirmTimer=null;},150);
+    this.confirmStayBtn?.focus?.();
+  }
+  hideConfirm(){
+    this.confirmOpen=false;
+    this.clearConfirmGuard();
+    if(this.confirmEl)this.confirmEl.hidden=true;
+  }
+  close(force=false){
+    const forced=force===true;
+    if(!forced&&this.busy)return;
+    if(!forced&&this.hasUnsaved()){
+      if(!this.confirmOpen)this.showConfirm();
+      return;
+    }
+    super.close();
+  }
+  rebuildExistingMap(parentRec){
+    this.existingByNote=new Map();
+    for(const tk of parentRec?.tasks||[]){
+      for(const np of tk.pb_related_notes||[]){
+        const list=this.existingByNote.get(np)||[];
+        if(!list.includes(tk.title))list.push(tk.title);
+        this.existingByNote.set(np,list);
+      }
+    }
+  }
+  rowTitleError(row){
+    const raw=row.title;
+    if(/[\r\n]/.test(raw))return t(this.lang,"errBatchTitleNewline");
+    const trimmed=raw.trim();
+    if(!trimmed||trimmed.length>120)return t(this.lang,"errSubtaskTitleLength");
+    return "";
+  }
+  rowOwnsFile(r,file){
+    if(r.created){
+      const live=r.file&&availableNote(r.file)&&this.app.vault.getAbstractFileByPath(r.file.path)===r.file;
+      if(live)return r.file===file||r.file.path===file.path;
+      const lastPath=r.file?.path||r.path;
+      return !!lastPath&&lastPath===file.path;
+    }
+    return !r.deleted&&(r.file===file||r.file?.path===file.path||r.path===file.path);
+  }
+  addFiles(files){
+    let added=0;
+    for(const file of files){
+      if(!availableNote(file))continue;
+      if(this.rows.some(r=>this.rowOwnsFile(r,file)))continue;
+      const deadRow=this.rows.find(r=>r.deleted&&!r.created&&(r.file===file||r.path===file.path));
+      if(deadRow){
+        deadRow.file=file;
+        deadRow.path=file.path;
+        deadRow.deleted=false;
+        if(!deadRow.titleEdited)deadRow.title=batchNoteBaseName(file.path);
+        const existing=this.existingByNote.get(file.path);
+        if(existing)this.knownExistingPaths.add(file.path);
+        deadRow.checked=!existing;
+        added++;
+        continue;
+      }
+      const existing=this.existingByNote.get(file.path);
+      if(existing)this.knownExistingPaths.add(file.path);
+      this.rows.push({
+        uid:++this.uidSeq,file,path:file.path,
+        title:batchNoteBaseName(file.path),titleEdited:false,
+        checked:!existing,deleted:false,created:false,createdPath:""
+      });
+      added++;
+    }
+    if(added){
+      this.rows.sort((a,b)=>cmpNaturalPath(a.file?.path||a.path,b.file?.path||b.path));
+      this.hideConfirm();
+      this.renderList();
+      this.renderSearch(this._searchAddOpts||{});
+      this.updateFolderPreview();
+    }
+    return added;
+  }
+  onVaultCreate(file){
+    if(!this.alive()||!file||!availableNote(file))return;
+    // Only revive a deleted row matching this exact path (AJ4); never rebuild search or folders on unrelated/self-created files (AJ8).
+    const deadRow=this.rows.find(r=>r.deleted&&!r.created&&r.path===file.path);
+    if(!deadRow)return;
+    if(this.rows.some(r=>this.rowOwnsFile(r,file)))return;
+    deadRow.file=file;
+    deadRow.deleted=false;
+    if(!deadRow.titleEdited)deadRow.title=batchNoteBaseName(file.path);
+    if(this.existingByNote.has(deadRow.path)&&!this.knownExistingPaths.has(deadRow.path)){
+      deadRow.checked=false;
+      this.knownExistingPaths.add(deadRow.path);
+    }else if(!this.existingByNote.has(deadRow.path)){
+      deadRow.checked=deadRow.checkedBeforeDelete!==undefined?!!deadRow.checkedBeforeDelete:true;
+    }
+    this.rows.sort((a,b)=>cmpNaturalPath(a.file?.path||a.path,b.file?.path||b.path));
+    this.renderList();
+    this.updateFolderPreview();
+  }
+  syncVaultChange(){
+    if(!this.alive())return;
+    let changed=false;
+    const ownedFiles=new Set(),ownedPaths=new Set(),liveRows=new Set(),toRemove=new Set();
+    // Pass 1: claim live files of all rows—including already-created rows (AJ9)—and last valid paths of deleted created rows (AL5).
+    for(const row of this.rows){
+      const live=row.file&&availableNote(row.file)&&this.app.vault.getAbstractFileByPath(row.file.path)===row.file;
+      if(row.created){
+        if(live){
+          row.path=row.file.path;
+          ownedFiles.add(row.file);
+          ownedPaths.add(row.file.path);
+        }else{
+          const lastPath=row.file?.path||row.path;
+          if(lastPath)ownedPaths.add(lastPath);
+        }
+        continue;
+      }
+      if(!live)continue;
+      liveRows.add(row);
+      ownedFiles.add(row.file);
+      ownedPaths.add(row.file.path);
+      if(row.deleted){
+        row.deleted=false;
+        if(!this.existingByNote.has(row.file.path)&&row.checkedBeforeDelete!==undefined)row.checked=!!row.checkedBeforeDelete;
+        changed=true;
+      }
+      if(row.file.path!==row.path){
+        row.path=row.file.path;
+        if(!row.titleEdited)row.title=batchNoteBaseName(row.file.path);
+        if(this.existingByNote.has(row.path)){
+          row.checked=false;
+          this.knownExistingPaths.add(row.path);
+        }
+        changed=true;
+      }
+    }
+    // Pass 2: handle rows whose TFile is gone; only revive if the file at row.path is NOT already owned by another row.
+    for(const row of this.rows){
+      if(row.created||liveRows.has(row))continue;
+      const recreated=row.path?this.app.vault.getAbstractFileByPath(row.path):null;
+      if(availableNote(recreated)&&recreated.path===row.path){
+        if(ownedFiles.has(recreated)||ownedPaths.has(recreated.path)){
+          // Another live row (active or already-created) now owns this path: drop the superseded dead row (AJ6/AJ9).
+          toRemove.add(row);
+          changed=true;
+        }else{
+          row.file=recreated;
+          ownedFiles.add(recreated);
+          ownedPaths.add(recreated.path);
+          if(row.deleted){
+            row.deleted=false;
+            if(!row.titleEdited)row.title=batchNoteBaseName(recreated.path);
+            if(this.existingByNote.has(row.path)&&!this.knownExistingPaths.has(row.path)){
+              row.checked=false;
+              this.knownExistingPaths.add(row.path);
+            }else if(!this.existingByNote.has(row.path)){
+              row.checked=row.checkedBeforeDelete!==undefined?!!row.checkedBeforeDelete:true;
+            }
+          }
+          changed=true;
+        }
+      }else if(!row.deleted){
+        row.checkedBeforeDelete=row.checked;
+        row.deleted=true;
+        row.checked=false;
+        changed=true;
+      }
+    }
+    if(toRemove.size)this.rows=this.rows.filter(r=>!toRemove.has(r));
+    if(changed){
+      this.rows.sort((a,b)=>cmpNaturalPath(a.file?.path||a.path,b.file?.path||b.path));
+      this.renderList();
+    }
+    this.populateFolders();
+    this.renderSearch({preserveScroll:true});
+    this.updateFolderPreview();
+  }
+  populateFolders(){
+    if(!this.folderSelect)return;
+    const prev=this.folderSelect.value;
+    this.folderSelect.empty();
+    addOption(this.folderSelect,"",t(this.lang,"batchFolderRoot"));
+    const folders=batchFolderPaths(this.app);
+    for(const fp of folders)addOption(this.folderSelect,fp,fp);
+    this.folderSelect.value=folders.includes(prev)?prev:"";
+  }
+  updateFolderPreview(){
+    if(!this.folderSelect||!this.folderPreviewEl||!this.addFolderBtn)return;
+    const all=batchFolderFiles(this.app,this.folderSelect.value,!!this.includeSubBox?.checked);
+    const addable=all.filter(f=>!this.rows.some(r=>this.rowOwnsFile(r,f)));
+    this.folderPreviewEl.textContent=addable.length
+      ?t(this.lang,"batchFolderPreview",{addable:addable.length,total:all.length})
+      :t(this.lang,"batchFolderPreviewNone");
+    this.addFolderBtn.textContent=t(this.lang,"batchAddFolderBtn",{n:addable.length});
+    this.addFolderBtn.disabled=this.busy||!addable.length;
+  }
+  renderSearch({preserveScroll=false,focusIdx=-1}={}){
+    if(!this.searchResultsEl||!this.searchListEl||!this.searchInput)return;
+    const prevScroll=preserveScroll?(this.searchListEl.scrollTop||0):0;
+    this.searchListEl.empty();
+    const q=this.searchInput.value.trim().toLocaleLowerCase();
+    if(!q){this.searchResultsEl.hidden=true;if(this.searchMetaEl)this.searchMetaEl.textContent="";return;}
+    this.searchResultsEl.hidden=false;
+    const matches=this.app.vault.getMarkdownFiles()
+      .filter(f=>availableNote(f)&&f.path.toLocaleLowerCase().includes(q)&&!this.rows.some(r=>this.rowOwnsFile(r,f)))
+      .sort((a,b)=>cmpNaturalPath(a.path,b.path));
+    if(this.searchMetaEl){
+      this.searchMetaEl.textContent=matches.length>50
+        ?t(this.lang,"batchSearchTooMany",{n:matches.length})
+        :t(this.lang,matches.length===1?"matchingNotesOne":"matchingNotesOther",{n:matches.length});
+    }
+    if(!matches.length){
+      this.searchListEl.createEl("p",{cls:"pb-muted pb-picker-empty",text:t(this.lang,"batchSearchNoMatch")});
+      this.searchListEl.scrollTop=0;
+      if(focusIdx>=0&&!isTouchHost())this.searchInput.focus?.({preventScroll:true});
+      return;
+    }
+    const buttons=[];
+    for(const [i,file] of matches.slice(0,50).entries()){
+      const btn=renderPickerOption(this.searchListEl,file.path,this.lang,()=>{
+        if(this.busy)return;
+        this._searchAddOpts={preserveScroll:true,focusIdx:i};
+        try{this.addFiles([file]);}finally{this._searchAddOpts=null;}
+      },this.busy);
+      buttons.push(btn);
+    }
+    this.searchListEl.scrollTop=prevScroll;
+    if(focusIdx>=0){
+      if(buttons[focusIdx])buttons[focusIdx].focus?.({preventScroll:true});
+      else if(!isTouchHost())this.searchInput.focus?.({preventScroll:true});
+      this.searchListEl.scrollTop=prevScroll;
+    }
+  }
+  duplicateKeys(){
+    const counts=new Map();
+    const existingKeys=new Set((this.latestParent?.tasks||[]).map(tk=>String(tk.title||"").trim().normalize("NFC").toLowerCase()).filter(Boolean));
+    for(const r of this.rows){
+      if(!r.checked||r.deleted||r.created)continue;
+      const k=r.title.trim().normalize("NFC").toLowerCase();
+      if(k)counts.set(k,(counts.get(k)||0)+1);
+    }
+    return {counts,existingKeys};
+  }
+  updateControls(){
+    const activeRows=this.rows.filter(r=>!r.deleted&&!r.created);
+    const checkedRows=activeRows.filter(r=>r.checked);
+    const n=checkedRows.length;
+    if(this.summaryEl){
+      this.summaryEl.textContent=t(this.lang,"batchSummary",{total:this.rows.length,selected:n});
+    }
+    if(this.overLimitEl){
+      if(n>50){
+        this.overLimitEl.textContent=t(this.lang,"batchOverLimit",{n});
+        this.overLimitEl.hidden=false;
+      }else{
+        this.overLimitEl.textContent="";
+        this.overLimitEl.hidden=true;
+      }
+    }
+    if(this.selectAllBtn)this.selectAllBtn.disabled=this.busy||!activeRows.length;
+    if(this.deselectAllBtn)this.deselectAllBtn.disabled=this.busy||!checkedRows.length;
+    if(this.searchInput)this.searchInput.disabled=this.busy;
+    if(this.folderSelect)this.folderSelect.disabled=this.busy;
+    if(this.includeSubBox)this.includeSubBox.disabled=this.busy;
+    if(this.excludeBox)this.excludeBox.disabled=this.busy;
+    if(this.cancelBtn)this.cancelBtn.disabled=this.busy;
+    if(this.createBtn){
+      if(!this.busy){
+        this.createBtn.textContent=n===0?t(this.lang,"batchCreateBtnZero"):t(this.lang,n===1?"batchCreateBtnOne":"batchCreateBtnOther",{n});
+      }
+      this.createBtn.disabled=this.busy||n===0||n>50;
+    }
+    this.updateFolderPreview();
+  }
+  refreshRowMessages(){
+    const {counts,existingKeys}=this.duplicateKeys();
+    for(const row of this.rows){
+      if(!row.errEl||!row.dupEl)continue;
+      const err=(row.checked&&!row.deleted&&!row.created)?this.rowTitleError(row):"";
+      row.errEl.textContent=err;
+      row.errEl.hidden=!err;
+      const k=row.title.trim().normalize("NFC").toLowerCase();
+      const dup=!err&&row.checked&&!row.deleted&&!row.created&&!!k&&((counts.get(k)||0)>1||existingKeys.has(k));
+      row.dupEl.textContent=dup?t(this.lang,"batchDupTitleHint"):"";
+      row.dupEl.hidden=!dup;
+    }
+  }
+  renderList(){
+    if(!this.listEl)return;
+    this.listEl.empty();
+    if(!this.rows.length){
+      this.listEl.createEl("p",{cls:"pb-muted",text:t(this.lang,"batchListEmpty")});
+      this.updateControls();
+      return;
+    }
+    for(const row of this.rows){
+      const card=this.listEl.createDiv({cls:"pb-batch-row",attr:{"data-created":String(row.created),"data-deleted":String(row.deleted)}});
+      const head=card.createDiv({cls:"pb-batch-row-head"});
+      const checkLabel=head.createEl("label",{cls:"pb-batch-check-wrap",attr:{"aria-label":t(this.lang,"batchRowCheckAria",{path:row.path})}});
+      const box=checkLabel.createEl("input",{attr:{type:"checkbox","aria-label":t(this.lang,"batchRowCheckAria",{path:row.path})}});
+      box.checked=row.checked;
+      box.disabled=this.busy||row.deleted||row.created;
+      const titleInput=head.createEl("input",{cls:"pb-batch-title-input",attr:{type:"text","aria-label":t(this.lang,"batchRowTitleAria",{path:row.path})}});
+      titleInput.value=row.title;
+      titleInput.disabled=this.busy||row.deleted||row.created;
+      const removeBtn=head.createEl("button",{cls:"pb-batch-remove-btn",text:t(this.lang,"removeBtn"),attr:{type:"button"}});
+      removeBtn.disabled=this.busy||row.created;
+      removeBtn.hidden=row.created;
+
+      const meta=card.createDiv({cls:"pb-batch-row-meta"});
+      const lbl=meta.createEl("span",{cls:"pb-note-label",attr:{title:row.path,"aria-label":row.path}});
+      lbl.createEl("strong",{text:batchNoteBaseName(row.path)});
+      const dir=batchNoteFolder(row.path);
+      if(dir)lbl.createEl("small",{text:dir});
+
+      if(row.created){
+        card.createEl("p",{cls:"pb-muted pb-batch-row-note",text:t(this.lang,"batchRowCreated",{path:row.createdPath})});
+      }else if(row.deleted){
+        card.createEl("p",{cls:"pb-error pb-batch-row-note",text:t(this.lang,"batchNoteDeleted")});
+      }else if(this.existingByNote.has(row.path)){
+        const names=this.existingByNote.get(row.path).join(t(this.lang,"listSep"));
+        card.createEl("p",{cls:"pb-muted pb-batch-row-note",text:t(this.lang,"batchExistingLinked",{names})});
+      }
+      const dupEl=card.createEl("p",{cls:"pb-muted pb-batch-row-note"});dupEl.hidden=true;
+      const errEl=card.createEl("p",{cls:"pb-error pb-batch-row-err",attr:{role:"alert"}});errEl.hidden=true;
+      row.boxEl=box;row.titleEl=titleInput;row.removeEl=removeBtn;row.dupEl=dupEl;row.errEl=errEl;
+
+      box.addEventListener("change",()=>{
+        if(this.busy||row.deleted||row.created){box.checked=row.checked;return;}
+        row.checked=!!box.checked;
+        this.refreshRowMessages();
+        this.updateControls();
+      });
+      titleInput.addEventListener("input",()=>{
+        row.title=titleInput.value;
+        row.titleEdited=true;
+        this.refreshRowMessages();
+        this.updateControls();
+      });
+      removeBtn.addEventListener("click",()=>{
+        if(this.busy||row.created)return;
+        this.rows=this.rows.filter(r=>r!==row);
+        this.renderList();
+        this.renderSearch({preserveScroll:true});
+        this.updateFolderPreview();
+      });
+    }
+    this.refreshRowMessages();
+    this.updateControls();
+  }
+  renderPartial(error,remaining){
+    if(!this.partialEl)return;
+    this.partialEl.empty();
+    this.partialEl.hidden=false;
+    this.partialEl.createEl("p",{cls:"pb-error",text:t(this.lang,"batchPartialHeader",{message:errText(error,this.lang,"subtaskSaveFailed")})});
+    this.partialEl.createEl("strong",{text:t(this.lang,"batchPartialCreated",{n:this.createdHistory.length})});
+    if(this.createdHistory.length){
+      const ul=this.partialEl.createEl("ul");
+      for(const c of this.createdHistory)ul.createEl("li",{text:c.record.title+" — "+c.path});
+    }
+    this.partialEl.createEl("strong",{text:t(this.lang,"batchPartialRemaining",{n:remaining.length})});
+    if(remaining.length){
+      const ul=this.partialEl.createEl("ul");
+      for(const item of remaining)ul.createEl("li",{text:(item.title||"").trim()+" — "+(item.file?.path||item.path)});
+    }
+  }
+  async submit(){
+    if(this.busy||this.closed)return;
+    const selected=this.rows.filter(r=>r.checked&&!r.deleted&&!r.created);
+    if(!selected.length)return;
+    if(selected.length>50){
+      this.updateControls();
+      this.overLimitEl?.scrollIntoView?.({block:"nearest"});
+      return;
+    }
+    this.refreshRowMessages();
+    const firstBad=selected.find(r=>!!this.rowTitleError(r));
+    if(firstBad){
+      firstBad.titleEl?.focus?.();
+      firstBad.titleEl?.scrollIntoView?.({block:"nearest"});
+      return;
+    }
+    this.hideConfirm();
+    if(this.syncNoticeEl)this.syncNoticeEl.hidden=true;
+    if(this.partialEl)this.partialEl.hidden=true;
+    if(this.errorEl)this.errorEl.textContent="";
+    this.busy=true;
+    this.renderList();
+    const setProgress=(done,total)=>{
+      const text=t(this.lang,"batchCreatingProgress",{done,total});
+      if(this.statusEl){this.statusEl.textContent=text;this.statusEl.hidden=false;}
+      if(this.createBtn)this.createBtn.textContent=text;
+    };
+    setProgress(0,selected.length);
+    let createdInRun=0;
+    try{
+      const res=await this.store.createSubtasksFromNotes({
+        parent:this.parent,
+        items:selected.map(r=>({uid:r.uid,file:r.file,path:r.file?.path||r.path,title:r.title,titleEdited:!!r.titleEdited})),
+        excludeProgress:!!this.excludeBox?.checked,
+        knownExistingPaths:new Set(this.knownExistingPaths),
+        lang:this.lang,
+        onProgress:setProgress
+      });
+      if(res.syncConflicts){
+        this.latestParent=res.syncConflicts.latestParent;
+        this.rebuildExistingMap(this.latestParent);
+        for(const np of res.syncConflicts.newlyLinked){
+          this.knownExistingPaths.add(np);
+          for(const r of this.rows){if(!r.created&&(r.file?.path||r.path)===np)r.checked=false;}
+        }
+        if(this.syncNoticeEl){this.syncNoticeEl.textContent=t(this.lang,"batchSyncDupNotice");this.syncNoticeEl.hidden=false;}
+        return;
+      }
+      createdInRun=res.created.length;
+      if(res.created.length){
+        const byUid=new Map(res.created.map(c=>[c.item.uid,c]));
+        for(const r of this.rows){
+          const hit=byUid.get(r.uid);
+          if(hit){r.created=true;r.createdPath=hit.path;r.path=hit.notePath;if(!r.titleEdited)r.title=hit.record.title;r.checked=false;}
+        }
+        this.createdHistory.push(...res.created);
+      }
+      if(res.error){
+        if(!this.closed)this.renderPartial(res.error,res.remaining);
+        else new Notice(t(this.lang,"batchPartialHeader",{message:errText(res.error,this.lang,"subtaskSaveFailed")}));
+        if(createdInRun>0)this.onSaved?.();
+        return;
+      }
+      const total=this.createdHistory.length;
+      new Notice(t(this.lang,total===1?"batchCreatedNoticeOne":"batchCreatedNoticeOther",{n:total}));
+      this.busy=false;
+      if(!this.closed)this.close(true);
+      this.onSaved?.();
+    }catch(e){
+      const text=errText(e,this.lang,"subtaskSaveFailed");
+      if(!this.closed){
+        if(this.createdHistory.length)this.renderPartial(e,selected.map(r=>({uid:r.uid,file:r.file,path:r.file?.path||r.path,title:r.title})));
+        else if(this.errorEl)this.errorEl.textContent=text;
+      }else new Notice(text);
+    }finally{
+      this.busy=false;
+      if(!this.closed){
+        if(this.statusEl)this.statusEl.hidden=true;
+        this.renderList();
+      }
+    }
+  }
+  onOpen(){
+    this.closed=false;
+    this.store.activeDaysModals?.add(this);
+    const root=this.contentEl,prefs=readDisplay(this.displayApp),lang=this.lang=resolveLang(prefs.lang);
+    root.empty();root.addClass("pb-modal");root.addClass("pb-batch-notes-modal");applyModalDisplay(this,prefs);
+    this.rebuildExistingMap(this.parent);
+    root.createEl("h2",{text:t(lang,"batchModalTitle")});
+    root.createEl("p",{cls:"pb-muted",text:t(lang,"batchModalIntro",{project:this.parent.title})});
+
+    // 1. Search notes
+    const searchSec=root.createDiv({cls:"pb-batch-section"});
+    this.searchInput=field(searchSec,t(lang,"batchSearchNotesLabel"),"input",{type:"search",placeholder:t(lang,"batchSearchPlaceholder")});
+    this.searchResultsEl=searchSec.createDiv({cls:"pb-picker-box"});
+    this.searchResultsEl.hidden=true;
+    const searchHead=this.searchResultsEl.createDiv({cls:"pb-picker-head"});
+    searchHead.createEl("span",{cls:"pb-picker-title",text:t(lang,"searchResultsTitle")});
+    this.searchMetaEl=searchHead.createEl("span",{cls:"pb-muted pb-picker-meta"});
+    this.searchListEl=this.searchResultsEl.createDiv({cls:"pb-picker-results"});
+    this.searchInput.addEventListener("input",()=>this.renderSearch());
+
+    // 2. Folder picker
+    const folderSec=root.createDiv({cls:"pb-batch-section"});
+    this.folderSelect=field(folderSec,t(lang,"batchFolderLabel"),"select");
+    this.includeSubBox=field(folderSec,t(lang,"batchFolderIncludeSub"),"input",{type:"checkbox"});
+    this.includeSubBox.checked=false;
+    this.folderPreviewEl=folderSec.createEl("p",{cls:"pb-muted"});
+    this.addFolderBtn=folderSec.createEl("button",{text:t(lang,"batchAddFolderBtn",{n:0}),attr:{type:"button"}});
+    this.populateFolders();
+    this.folderSelect.addEventListener("change",()=>this.updateFolderPreview());
+    this.includeSubBox.addEventListener("change",()=>this.updateFolderPreview());
+    this.addFolderBtn.addEventListener("click",()=>{
+      if(this.busy)return;
+      const files=batchFolderFiles(this.app,this.folderSelect.value,!!this.includeSubBox.checked);
+      this.addFiles(files);
+    });
+
+    // 3. Common setting: exclude from project progress (remember latest subtask)
+    const commonSec=root.createDiv({cls:"pb-batch-section"});
+    this.excludeBox=field(commonSec,t(lang,"excludeProgress"),"input",{type:"checkbox"});
+    const newest=(a,b)=>a.created_at===b.created_at?(a.id<b.id?1:-1):(a.created_at<b.created_at?1:-1);
+    const initialLatest=[...(this.parent.tasks||[])].sort(newest)[0];
+    this.excludeBox.checked=!!initialLatest?.pb_exclude_progress;
+    this.excludeBox.addEventListener("change",()=>{this.excludeChanged=true;});
+
+    // Async refresh of latest parent tasks (never overrides user's toggle if changed; never marks unseen duplicates known while submit is busy)
+    this.ready=this.store.list().then(({projects})=>{
+      if(!this.alive()||this.busy)return;
+      const latestP=projects.find(p=>p.id===this.parent.id);
+      if(!latestP)return;
+      this.latestParent=latestP;
+      this.rebuildExistingMap(latestP);
+      const last=[...(latestP.tasks||[])].sort(newest)[0];
+      if(last&&!this.excludeChanged)this.excludeBox.checked=!!last.pb_exclude_progress;
+      // Uncheck rows whose existing subtask link was only discovered now (keep rows user knowingly checked after seeing the hint)
+      for(const r of this.rows){
+        if(r.created)continue;
+        const pth=r.file?.path||r.path;
+        if(this.existingByNote.has(pth)&&!this.knownExistingPaths.has(pth)){
+          r.checked=false;
+          this.knownExistingPaths.add(pth);
+        }
+      }
+      this.renderList();
+    }).catch(()=>{});
+
+    // 4. Confirmation list
+    const listSec=root.createDiv({cls:"pb-batch-section"});
+    listSec.createEl("h3",{text:t(lang,"batchListHeading")});
+    const toolbar=listSec.createDiv({cls:"pb-batch-toolbar"});
+    this.selectAllBtn=toolbar.createEl("button",{text:t(lang,"batchSelectAllBtn"),attr:{type:"button"}});
+    this.deselectAllBtn=toolbar.createEl("button",{text:t(lang,"batchDeselectAllBtn"),attr:{type:"button"}});
+    this.selectAllBtn.addEventListener("click",()=>{
+      if(this.busy)return;
+      for(const r of this.rows)if(!r.deleted&&!r.created)r.checked=true;
+      this.renderList();
+    });
+    this.deselectAllBtn.addEventListener("click",()=>{
+      if(this.busy)return;
+      for(const r of this.rows)if(!r.deleted&&!r.created)r.checked=false;
+      this.renderList();
+    });
+    this.summaryEl=listSec.createEl("p",{cls:"pb-muted"});
+    this.overLimitEl=listSec.createEl("p",{cls:"pb-error pb-batch-over-limit",attr:{role:"alert"}});this.overLimitEl.hidden=true;
+    this.syncNoticeEl=listSec.createEl("p",{cls:"pb-error pb-batch-sync-notice",attr:{role:"alert"}});this.syncNoticeEl.hidden=true;
+    this.listEl=listSec.createDiv({cls:"pb-batch-list"});
+
+    this.partialEl=root.createDiv({cls:"pb-batch-partial",attr:{role:"alert"}});this.partialEl.hidden=true;
+    this.statusEl=root.createEl("p",{cls:"pb-muted pb-batch-status",attr:{role:"status","aria-live":"polite"}});this.statusEl.hidden=true;
+    this.errorEl=root.createEl("p",{cls:"pb-error",attr:{role:"alert","aria-live":"polite"}});
+
+    this.confirmEl=root.createDiv({cls:"pb-batch-confirm",attr:{role:"alert"}});this.confirmEl.hidden=true;
+    this.confirmEl.createEl("p",{text:t(lang,"batchDiscardTitle")});
+    const confirmBtns=this.confirmEl.createDiv({cls:"pb-batch-confirm-actions"});
+    this.confirmStayBtn=confirmBtns.createEl("button",{text:t(lang,"batchDiscardStay"),attr:{type:"button"}});
+    this.confirmLeaveBtn=confirmBtns.createEl("button",{text:t(lang,"batchDiscardConfirm"),cls:"mod-warning",attr:{type:"button"}});
+    this.confirmStayBtn.addEventListener("click",()=>this.hideConfirm());
+    this.confirmLeaveBtn.addEventListener("click",()=>this.close(true));
+
+    root.addClass("pb-has-footer");
+    const actions=root.createDiv({cls:"pb-actions"});
+    this.cancelBtn=actions.createEl("button",{text:t(lang,"cancel"),attr:{type:"button"}});
+    this.createBtn=actions.createEl("button",{text:t(lang,"batchCreateBtnZero"),cls:"mod-cta",attr:{type:"button"}});
+    this.cancelBtn.addEventListener("click",()=>this.close());
+    this.createBtn.addEventListener("click",()=>this.submit());
+
+    this._onKeyDown=e=>{
+      if(e.key!=="Escape"||this.closed)return;
+      e.preventDefault();e.stopPropagation();
+      if(this.busy)return;
+      if(this._confirmJustOpened){this.clearConfirmGuard();return;}
+      if(this.confirmOpen){this.hideConfirm();return;}
+      this.close();
+      this.clearConfirmGuard();
+    };
+    if(typeof document!=="undefined")document.addEventListener("keydown",this._onKeyDown,true);
+    if(this.app.vault.offref){
+      this._eventRefs.push(this.app.vault.on("create",file=>this.onVaultCreate(file)));
+      this._eventRefs.push(this.app.vault.on("rename",()=>this.syncVaultChange()));
+      this._eventRefs.push(this.app.vault.on("delete",()=>this.syncVaultChange()));
+    }
+    this.renderList();
+  }
+  onClose(){
+    this.closed=true;
+    this.clearConfirmGuard();
+    this.store.activeDaysModals?.delete(this);
+    if(this._onKeyDown&&typeof document!=="undefined")document.removeEventListener("keydown",this._onKeyDown,true);
+    this._onKeyDown=null;
+    for(const ref of this._eventRefs)try{this.app.vault.offref(ref);}catch(_){}
+    this._eventRefs=[];
+    this.contentEl.empty();
+  }
 }
 
 class MilestoneModal extends Modal{
@@ -7387,19 +8404,76 @@ class ResetLaneOrderModal extends Modal{
 }
 // Full card for the blueprint look, where the board itself shows short cards.
 class CardModal extends Modal{
-  constructor(app,view,p){super(app);this.view=view;this.record=p;}
+  constructor(app,view,p){super(app);this.view=view;this.record=p;this.buttonHeld=false;this.deferredRefresh=false;this.buttonFlushTimer=null;this._buttonGuardClean=null;}
+  setupButtonGuard(){
+    this._buttonGuardClean?.();this._buttonGuardClean=null;
+    const root=this.contentEl;
+    if(!root||typeof root.addEventListener!=="function")return;
+    const doc=root.ownerDocument,win=doc?.defaultView;
+    const flushNow=()=>{
+      clearTimeout(this.buttonFlushTimer);this.buttonFlushTimer=null;
+      this.buttonHeld=false;
+      const pending=this.deferredRefresh;
+      this.deferredRefresh=false;
+      if(pending&&this.view.sheet===this)this.refresh();
+    };
+    const scheduleFlush=()=>{
+      if(!this.buttonHeld)return;
+      clearTimeout(this.buttonFlushTimer);
+      this.buttonFlushTimer=setTimeout(flushNow,0);
+    };
+    const onDown=e=>{
+      if(e?.button!==undefined&&e.button!==0)return;
+      if(e?.target?.closest?.("button")){
+        this.buttonHeld=true;
+        clearTimeout(this.buttonFlushTimer);this.buttonFlushTimer=null;
+      }
+    };
+    const onClick=()=>{if(this.buttonHeld)scheduleFlush();};
+    const onUp=()=>{if(this.buttonHeld)scheduleFlush();};
+    const onCancel=()=>{if(this.buttonHeld)flushNow();};
+    root.addEventListener("pointerdown",onDown,{capture:true,passive:true});
+    root.addEventListener("mousedown",onDown,{capture:true,passive:true});
+    root.addEventListener("touchstart",onDown,{capture:true,passive:true});
+    root.addEventListener("click",onClick);
+    win?.addEventListener?.("pointerup",onUp,{capture:true,passive:true});
+    win?.addEventListener?.("mouseup",onUp,{capture:true,passive:true});
+    win?.addEventListener?.("touchend",onUp,{capture:true,passive:true});
+    win?.addEventListener?.("pointercancel",onCancel,{capture:true,passive:true});
+    win?.addEventListener?.("touchcancel",onCancel,{capture:true,passive:true});
+    win?.addEventListener?.("blur",onCancel);
+    doc?.addEventListener?.("visibilitychange",onCancel);
+    doc?.documentElement?.addEventListener?.("mouseleave",onCancel);
+    this._buttonGuardClean=()=>{
+      clearTimeout(this.buttonFlushTimer);this.buttonFlushTimer=null;
+      this.buttonHeld=false;this.deferredRefresh=false;
+      root.removeEventListener?.("pointerdown",onDown,{capture:true});
+      root.removeEventListener?.("mousedown",onDown,{capture:true});
+      root.removeEventListener?.("touchstart",onDown,{capture:true});
+      root.removeEventListener?.("click",onClick);
+      win?.removeEventListener?.("pointerup",onUp,{capture:true});
+      win?.removeEventListener?.("mouseup",onUp,{capture:true});
+      win?.removeEventListener?.("touchend",onUp,{capture:true});
+      win?.removeEventListener?.("pointercancel",onCancel,{capture:true});
+      win?.removeEventListener?.("touchcancel",onCancel,{capture:true});
+      win?.removeEventListener?.("blur",onCancel);
+      doc?.removeEventListener?.("visibilitychange",onCancel);
+      doc?.documentElement?.removeEventListener?.("mouseleave",onCancel);
+    };
+  }
   key(p){
     const ord=this.view.kanbanOrderState(p);
     return JSON.stringify([this.view.lang(),p,this.view.categoryColor(p.category),ord?[ord.idx,ord.len,ord.busy]:null,filterTodos(this.view.todos,isTask(p)?p.id:todoScopeIds([p],p.id),"all")]);
   }
   // Follow file changes while open, so the sheet never shows older numbers than the board.
   refresh(){
+    if(this.buttonHeld){this.deferredRefresh=true;return;}
     const p=this.view.projects.flatMap(x=>[x,...x.tasks]).find(x=>x.id===this.record.id);
     if(!p){this.close();new Notice(t(this.view.lang(),"sheetClosedUnavailable"));return;}
     if(this.key(p)===this.shown)return;
     this.record=p;this.draw();
   }
-  onOpen(){this.view.sheet=this;this.draw();}
+  onOpen(){this.view.sheet=this;this.setupButtonGuard();this.draw();}
   draw(){
     this.shown=this.key(this.record);
     const root=this.contentEl,scrollers=[root,this.modalEl].filter(Boolean),tops=scrollers.map(e=>e.scrollTop);
@@ -7416,15 +8490,71 @@ class CardModal extends Modal{
       btn?.focus?.();
     }
   }
-  onClose(){if(this.view.sheet===this)this.view.sheet=null;this.contentEl.empty();}
+  onClose(){this._buttonGuardClean?.();this._buttonGuardClean=null;if(this.view.sheet===this)this.view.sheet=null;this.contentEl.empty();}
 }
 class BoardView extends ItemView {
-  constructor(leaf, plugin){super(leaf);this.plugin=plugin;this.store=plugin.store;this.filter={query:"",status:"",category:"",archive:"active",priority:""};this.projects=[];this.categoryColors=new Map();this.alive=false;this.serial=0;this.mode="cards";this.columns=plugin.display.columns;this.timelineDays=28;this.timelineStart=dayIndex(localToday())-7;this.pending=new Set();this.lanePending=new Set();this.selectedProject="";this.lane="auto";this.expanded=new Set();this.filtersOpen=false;this.narrow=false;this.timelineLayout=plugin.display.timeline;this.todos=[];this.todoScope="all";this.todoFilter="open";this.todoQuery="";this.calendarMode="month";this.calendarAnchor=dayIndex(localToday());this.calendarSelected=this.calendarAnchor;this.toolsOpen=false;this.noticeState=null;this.loadedEventSeq=-1;this.lastDataSig=null;}
+  constructor(leaf, plugin){super(leaf);this.plugin=plugin;this.store=plugin.store;this.filter={query:"",status:"",category:"",archive:"active",priority:""};this.projects=[];this.categoryColors=new Map();this.alive=false;this.serial=0;this.mode="cards";this.columns=plugin.display.columns;this.timelineDays=28;this.timelineStart=dayIndex(localToday())-7;this.pending=new Set();this.lanePending=new Set();this.selectedProject="";this.lane="auto";this.expanded=new Set();this.filtersOpen=false;this.narrow=false;this.timelineLayout=plugin.display.timeline;this.todos=[];this.todoScope="all";this.todoFilter="open";this.todoQuery="";this.calendarMode="month";this.calendarAnchor=dayIndex(localToday());this.calendarSelected=this.calendarAnchor;this.toolsOpen=false;this.noticeState=null;this.loadedEventSeq=-1;this.lastDataSig=null;this.buttonHeld=false;this.deferredRender=null;this.buttonFlushTimer=null;this._buttonGuardClean=null;}
   categoryColor(category){const k=normalizeCategoryKey(category);return k?(this.categoryColors?.get(k)||""):"";}
   lang(){return this.plugin.lang();}
   getViewType(){return TYPE;}
   getDisplayText(){return APP_NAME;}
   getIcon(){return "layout-grid";}
+  setupButtonGuard(){
+    this._buttonGuardClean?.();this._buttonGuardClean=null;
+    const grid=this.grid;
+    if(!grid||typeof grid.addEventListener!=="function")return;
+    const doc=grid.ownerDocument,win=doc?.defaultView;
+    const flushNow=()=>{
+      clearTimeout(this.buttonFlushTimer);this.buttonFlushTimer=null;
+      this.buttonHeld=false;
+      const pending=this.deferredRender;
+      this.deferredRender=null;
+      if(pending&&this.alive&&this.grid)this.renderCards(pending.listPosition);
+    };
+    const scheduleFlush=()=>{
+      if(!this.buttonHeld)return;
+      clearTimeout(this.buttonFlushTimer);
+      this.buttonFlushTimer=setTimeout(flushNow,0);
+    };
+    const onDown=e=>{
+      if(e?.button!==undefined&&e.button!==0)return;
+      if(e?.target?.closest?.("button")){
+        this.buttonHeld=true;
+        clearTimeout(this.buttonFlushTimer);this.buttonFlushTimer=null;
+      }
+    };
+    const onClick=()=>{if(this.buttonHeld)scheduleFlush();};
+    const onUp=()=>{if(this.buttonHeld)scheduleFlush();};
+    const onCancel=()=>{if(this.buttonHeld)flushNow();};
+    grid.addEventListener("pointerdown",onDown,{capture:true,passive:true});
+    grid.addEventListener("mousedown",onDown,{capture:true,passive:true});
+    grid.addEventListener("touchstart",onDown,{capture:true,passive:true});
+    grid.addEventListener("click",onClick);
+    win?.addEventListener?.("pointerup",onUp,{capture:true,passive:true});
+    win?.addEventListener?.("mouseup",onUp,{capture:true,passive:true});
+    win?.addEventListener?.("touchend",onUp,{capture:true,passive:true});
+    win?.addEventListener?.("pointercancel",onCancel,{capture:true,passive:true});
+    win?.addEventListener?.("touchcancel",onCancel,{capture:true,passive:true});
+    win?.addEventListener?.("blur",onCancel);
+    doc?.addEventListener?.("visibilitychange",onCancel);
+    doc?.documentElement?.addEventListener?.("mouseleave",onCancel);
+    this._buttonGuardClean=()=>{
+      clearTimeout(this.buttonFlushTimer);this.buttonFlushTimer=null;
+      this.buttonHeld=false;this.deferredRender=null;
+      grid.removeEventListener?.("pointerdown",onDown,{capture:true});
+      grid.removeEventListener?.("mousedown",onDown,{capture:true});
+      grid.removeEventListener?.("touchstart",onDown,{capture:true});
+      grid.removeEventListener?.("click",onClick);
+      win?.removeEventListener?.("pointerup",onUp,{capture:true});
+      win?.removeEventListener?.("mouseup",onUp,{capture:true});
+      win?.removeEventListener?.("touchend",onUp,{capture:true});
+      win?.removeEventListener?.("pointercancel",onCancel,{capture:true});
+      win?.removeEventListener?.("touchcancel",onCancel,{capture:true});
+      win?.removeEventListener?.("blur",onCancel);
+      doc?.removeEventListener?.("visibilitychange",onCancel);
+      doc?.documentElement?.removeEventListener?.("mouseleave",onCancel);
+    };
+  }
   async onOpen(){
     this.alive=true;this.lastDataSig=null;
     const root=this.contentEl,lang=this.lang();
@@ -7434,8 +8564,28 @@ class BoardView extends ItemView {
       this.resizeObserver=new ResizeObserver(()=>{
         const before=this.narrow;this.updateNarrow();
         if(before!==this.narrow&&this.grid)this.renderCards();
+        else if(this.grid&&this.plugin.display.look==="blueprint")this.scheduleFitMiniTitles();
       });
       this.resizeObserver.observe(root);
+    }
+    const doc=root.ownerDocument;
+    if(doc?.fonts){
+      const onFonts=()=>{if(this.alive&&!this.plugin.unloaded&&this.plugin.display.look==="blueprint")this.scheduleFitMiniTitles(true);};
+      this._fontsDoneHandler=onFonts;
+      doc.fonts.addEventListener?.("loadingdone",onFonts);
+      doc.fonts.ready?.then?.(onFonts)?.catch?.(()=>{});
+    }
+    if(typeof MutationObserver!=="undefined"&&doc?.head){
+      this.styleObserver=new MutationObserver(records=>{
+        if(!this.alive||this.plugin.unloaded||this.plugin.display.look!=="blueprint")return;
+        for(const rec of records){
+          if(rec.type==="characterData"&&rec.target?.parentNode?.nodeName==="STYLE"){this.scheduleFitMiniTitles(true);return;}
+          if(rec.type==="attributes"){const nm=rec.target?.nodeName;if(nm==="STYLE"||nm==="LINK"){this.scheduleFitMiniTitles(true);return;}}
+          for(const n of rec.addedNodes)if(n.nodeName==="STYLE"||n.nodeName==="LINK"){this.scheduleFitMiniTitles(true);return;}
+          for(const n of rec.removedNodes)if(n.nodeName==="STYLE"||n.nodeName==="LINK"){this.scheduleFitMiniTitles(true);return;}
+        }
+      });
+      this.styleObserver.observe(doc.head,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["href","disabled","media"]});
     }
     const header=root.createDiv({cls:"pb-header"});
     const title=header.createDiv();
@@ -7500,9 +8650,17 @@ class BoardView extends ItemView {
       b.addEventListener("click",()=>this.exportPDF(kind,b));
       this.exportButtons.push([kind,b]);
     }
+    this.batchNotesButton=exportbar.createEl("button",{cls:"pb-batch-notes-bar-btn"});
+    this.batchNotesButton.hidden=true;
+    buttonLabel(this.batchNotesButton,t(lang,"createSubtasksFromNotesBtn"),"file-plus-2");
+    this.batchNotesButton.addEventListener("click",()=>{
+      const parent=this.projects.find(p=>p.id===this.selectedProject);
+      if(parent)this.createSubtasksFromNotes(parent);
+    });
     this.notice=root.createEl("p",{cls:"pb-error",attr:{role:"status","aria-live":"polite"}});
     this.issueHost=root.createDiv({cls:"pb-file-issues"});this.issueHost.hidden=true;
     this.grid=root.createDiv({cls:"pb-grid"});
+    this.setupButtonGuard();
     this.updateChrome();
     await this.reload();
   }
@@ -7578,6 +8736,7 @@ class BoardView extends ItemView {
     for(const [v,k] of [["auto","optColumnsAuto"],["1","optColumns1"],["2","optColumns2"],["3","optColumns3"],["list","optColumnsList"]])addOption(this.layoutField,v,t(lang,k));
     this.layoutField.value=this.columns;
     for(const [kind,b] of this.exportButtons)buttonLabel(b,t(lang,kind==="report"?"exportReportPdf":"exportViewPdf"),"file-down");
+    if(this.batchNotesButton)buttonLabel(this.batchNotesButton,t(lang,"createSubtasksFromNotesBtn"),"file-plus-2");
     this.renderNotice();
   }
   updateNarrow(){
@@ -7651,21 +8810,187 @@ class BoardView extends ItemView {
     };
     walkRestore(this.grid);
   }
+  applyThemeOnly(){
+    if(!this.alive)return;
+    applyThemeAttrs(this.contentEl,this.plugin.display);
+    if(this.drag?.layer)applyThemeAttrs(this.drag.layer,this.plugin.display);
+    if(this.sheet){
+      applyThemeAttrs(this.sheet.contentEl,this.plugin.display);
+      if(this.sheet.modalEl)applyThemeAttrs(this.sheet.modalEl,this.plugin.display);
+    }
+    if(this.plugin.display.look==="blueprint")this.scheduleFitMiniTitles();
+  }
   applyDisplaySettings(previous){
+    const next=this.plugin.display;
+    const onlyTheme=previous.lang===next.lang&&previous.font===next.font&&previous.density===next.density
+      &&previous.columns===next.columns&&previous.timeline===next.timeline&&previous.fontFamily===next.fontFamily
+      &&previous.iconSize===next.iconSize&&previous.cardMode===next.cardMode&&previous.look===next.look;
+    if(onlyTheme){this.applyThemeOnly();return;}
     const langChanged=resolveLang(previous.lang)!==this.lang();
     const top=this.contentEl.scrollTop,snap=this.alive&&this.grid?this.captureViewState():null;
-    applyDisplay(this.contentEl,this.plugin.display);this.updateNarrow();
-    if(previous.columns!==this.plugin.display.columns){this.columns=this.plugin.display.columns;if(this.layoutField)this.layoutField.value=this.columns;}
-    if(previous.timeline!==this.plugin.display.timeline)this.timelineLayout=this.plugin.display.timeline;
-    if(previous.look!==this.plugin.display.look||langChanged)this.lastScrolledTab="";
+    applyDisplay(this.contentEl,next);this.updateNarrow();
+    if(this.drag?.layer){this.drag.layer.setAttribute("data-pb-look",next.look);applyThemeAttrs(this.drag.layer,next);}
+    if(previous.columns!==next.columns){this.columns=next.columns;if(this.layoutField)this.layoutField.value=this.columns;}
+    if(previous.timeline!==next.timeline)this.timelineLayout=next.timeline;
+    if(previous.look!==next.look||langChanged)this.lastScrolledTab="";
     if(this.alive&&this.grid){
       if(langChanged)this.updateChrome();
-      this.renderCards();this.restoreViewState(snap,previous.cardMode===this.plugin.display.cardMode);
+      this.renderCards();this.restoreViewState(snap,previous.cardMode===next.cardMode);
       this.sheet?.draw();
       if(top)this.contentEl.scrollTop=top;
     }
   }
-  async onClose(){this.alive=false;this.lastDataSig=null;this.cancelDrag();this.sheet?.close();this.serial++;this.resizeObserver?.disconnect();this.contentEl.empty();}
+  async onClose(){this.alive=false;this.lastDataSig=null;this._fitMiniCache?.clear();this.cancelFitMiniTitles();if(this._fontsDoneHandler){this.contentEl?.ownerDocument?.fonts?.removeEventListener?.("loadingdone",this._fontsDoneHandler);this._fontsDoneHandler=null;}this.styleObserver?.disconnect();this.styleObserver=null;this._buttonGuardClean?.();this._buttonGuardClean=null;this.cancelDrag();this.sheet?.close();this.serial++;this.resizeObserver?.disconnect();this.contentEl.empty();}
+  cancelFitMiniTitles(){
+    if(this._fitMiniRaf==null)return;
+    const win=this.contentEl?.ownerDocument?.defaultView;
+    if(this._fitMiniIsRaf&&win?.cancelAnimationFrame)win.cancelAnimationFrame(this._fitMiniRaf);
+    else clearTimeout(this._fitMiniRaf);
+    this._fitMiniRaf=null;this._fitMiniIsRaf=false;
+  }
+  scheduleFitMiniTitles(clearCache=false){
+    if(clearCache)this._fitMiniCache?.clear();
+    if(!this.alive||this.plugin.unloaded||!this.grid||this.plugin.display.look!=="blueprint")return;
+    if(this._fitMiniRaf!=null)return;
+    const win=this.contentEl?.ownerDocument?.defaultView;
+    if(win?.requestAnimationFrame){
+      this._fitMiniIsRaf=true;
+      this._fitMiniRaf=win.requestAnimationFrame(()=>{this._fitMiniRaf=null;this._fitMiniIsRaf=false;this.fitMiniTitles();});
+    }else{
+      this._fitMiniIsRaf=false;
+      this._fitMiniRaf=setTimeout(()=>{this._fitMiniRaf=null;this._fitMiniIsRaf=false;this.fitMiniTitles();},0);
+    }
+  }
+  fitMiddleEllipsis(text,maxWidth,measure,forceTruncate=false){
+    if(!text||!(maxWidth>0)||typeof measure!=="function")return null;
+    if(!forceTruncate&&measure(text)<=maxWidth)return null;
+    const g=splitGraphemes(text),n=g.length;
+    if(n<=2)return null;
+    let lo=1,hi=n;
+    while(lo<hi){
+      const mid=(lo+hi+1)>>1;
+      if(measure(g.slice(0,mid).join(""))<=maxWidth)lo=mid;
+      else hi=mid-1;
+    }
+    let k=lo;
+    if(k>=n){
+      if(!forceTruncate)return null;
+      k=Math.max(1,n-1);
+    }
+    let line1End=k;
+    if(line1End<n&&WORD_CHAR_RE.test(g[line1End-1])&&WORD_CHAR_RE.test(g[line1End])){
+      let back=line1End-1;
+      while(back>0&&WORD_CHAR_RE.test(g[back-1]))back--;
+      if(back>0)line1End=back;
+    }
+    let l1Trim=line1End;
+    while(l1Trim>1&&/^\s+$/.test(g[l1Trim-1]))l1Trim--;
+    let restStart=line1End;
+    while(restStart<n&&/^\s+$/.test(g[restStart]))restStart++;
+    const line1=g.slice(0,l1Trim).join("");
+    if(restStart>=n){
+      if(!forceTruncate)return null;
+      return {line1,line2:"…"};
+    }
+    const rest=g.slice(restStart).join("");
+    if(!forceTruncate&&measure(rest)<=maxWidth)return null;
+    const ell="…";
+    const targetW=forceTruncate?Math.max(20,maxWidth-1):maxWidth;
+    if(measure(ell+g[n-1])>targetW)return {line1,line2:ell};
+    const minStart=Math.min(n-1,restStart+1);
+    let sLo=minStart,sHi=n-1;
+    while(sLo<sHi){
+      const mid=(sLo+sHi)>>1;
+      if(measure(ell+g.slice(mid).join(""))<=targetW)sHi=mid;
+      else sLo=mid+1;
+    }
+    let start=sLo;
+    while(start<n-1&&/^\s+$/.test(g[start]))start++;
+    return {line1,line2:ell+g.slice(start).join("")};
+  }
+  fitMiniTitles(){
+    if(!this.alive||this.plugin.unloaded||!this.grid||this.plugin.display.look!=="blueprint")return;
+    if(this.mode!=="cards"&&this.mode!=="kanban"||this.mode==="cards"&&this.columns==="list")return;
+    if(typeof this.grid.querySelectorAll!=="function")return;
+    const doc=this.grid.ownerDocument,win=doc?.defaultView;
+    if(!doc||!win||typeof win.getComputedStyle!=="function")return;
+    const nodes=[...this.grid.querySelectorAll(".pb-mini h3")];
+    if(!nodes.length)return;
+    if(!this._measureCtx){
+      const c=doc.createElement?.("canvas");
+      this._measureCtx=c?.getContext?.("2d")||null;
+    }
+    const ctx=this._measureCtx;
+    if(!ctx)return;
+    // Phase 1: single batched read pass (zero DOM writes)
+    const cs=win.getComputedStyle(nodes[0]);
+    const fontStr=(cs.fontStyle||"normal")+" "+(cs.fontWeight||"650")+" "+(cs.fontSize||"18px")+" "+(cs.fontFamily||"sans-serif");
+    const ls=cs.letterSpacing&&cs.letterSpacing!=="normal"?cs.letterSpacing:"0px";
+    const fontKey=fontStr+"|"+ls;
+    const items=[];
+    for(const el of nodes){
+      const full=el._pbFullTitle??el.getAttribute("title")??el.textContent??"";
+      el._pbFullTitle=full;
+      const w=el.clientWidth;
+      if(!(w>0))continue;
+      const middle=el.getAttribute("data-pb-middle")==="1";
+      if(el._pbFitW===w&&el._pbFitFont===fontKey)continue;
+      const overflow=!middle&&(el.scrollHeight>el.clientHeight+1);
+      items.push({el,full,w,middle,overflow});
+    }
+    if(!items.length)return;
+    // Phase 2: pure JS offscreen measurement (zero DOM reads or writes)
+    ctx.font=fontStr;
+    if("letterSpacing" in ctx)ctx.letterSpacing=ls;
+    const measure=s=>ctx.measureText(s).width;
+    if(!this._fitMiniCache)this._fitMiniCache=new Map();
+    const cache=this._fitMiniCache;
+    if(cache.size>1000)cache.clear();
+    const writes=[],restored=[];
+    for(const it of items){
+      if(!it.middle&&!it.overflow){
+        it.el._pbFitW=it.w;it.el._pbFitFont=fontKey;
+        continue;
+      }
+      const ck=fontKey+"\0"+it.w+"\0"+(it.overflow?1:0)+"\0"+it.full;
+      let res;
+      if(cache.has(ck)){
+        res=cache.get(ck);
+      }else{
+        res=this.fitMiddleEllipsis(it.full,Math.max(20,it.w-1),measure,it.overflow);
+        cache.set(ck,res);
+      }
+      writes.push({it,res});
+    }
+    // Phase 3: single batched write pass
+    const applyLines=(el,res)=>{
+      el.setAttribute("data-pb-middle","1");
+      el.textContent="";
+      const s1=doc.createElement("span");s1.className="pb-mini-line";s1.textContent=res.line1;
+      const s2=doc.createElement("span");s2.className="pb-mini-line";s2.textContent=res.line2;
+      el.append(s1,s2);
+    };
+    for(const {it,res} of writes){
+      it.el._pbFitW=it.w;it.el._pbFitFont=fontKey;
+      if(!res){
+        if(it.middle){
+          it.el.removeAttribute("data-pb-middle");
+          it.el.textContent=it.full;
+          restored.push(it);
+        }
+        continue;
+      }
+      applyLines(it.el,res);
+    }
+    // Boundary safeguard when widening restores a title that still overflows by ~1px in DOM
+    if(restored.length){
+      const stillOver=restored.filter(it=>it.el.scrollHeight>it.el.clientHeight+1);
+      for(const it of stillOver){
+        const res=this.fitMiddleEllipsis(it.full,Math.max(20,it.w-2),measure,true);
+        if(res)applyLines(it.el,res);
+      }
+    }
+  }
   categories(){return [...new Set(this.projects.flatMap(p=>[p.category,...p.tasks.map(t=>t.category)]))].sort(cmpZh);}
   detachedDiv(cls){
     if(typeof document!=="undefined"&&typeof HTMLElement!=="undefined"&&this.grid instanceof HTMLElement&&typeof document.createElement==="function"){
@@ -7686,6 +9011,11 @@ class BoardView extends ItemView {
   allowChange(p){const error=conflictError(p);if(error){new Notice(errText(error,this.lang()));return false;}return true;}
   editMilestones(p){if(this.allowChange(p))new MilestoneModal(this.app,this.store,p,()=>this.reload()).open();}
   edit(p,parent=null){if(this.allowChange(p||parent))new ProjectModal(this.app,this.store,p,()=>this.reload(),this.categories(),parent).open();}
+  createSubtasksFromNotes(p){
+    if(!p||isTask(p)||isLegacy(p)||!this.allowChange(p))return;
+    if(p.status==="done"){new Notice(t(this.lang(),"doneParentHint"));return;}
+    new BatchSubtasksModal(this.app,this.store,p,()=>this.reload()).open();
+  }
   async reload({clearCache=false,forceRender=false}={}){
     if(!this.alive)return;
     if(clearCache){this.store.clearCache();this.plugin.todoStore.clearCache();this.plugin.categoryColorsStore?.clearCache();this.lastDataSig=null;}
@@ -7718,11 +9048,15 @@ class BoardView extends ItemView {
       this.populateScope();
       this.renderNotice();
       this.populateCategories();
-      this.renderCards(listPosition);
+      if(this.buttonHeld)this.deferredRender={listPosition};
+      else{this.deferredRender=null;this.renderCards(listPosition);}
     } catch(e){
       if(!this.alive||serial!==this.serial)return;
       this.loadedEventSeq=seq;
-      this.projects=[];this.todos=[];this.noticeState={fatal:e};this.lastDataSig=null;this.renderCards();this.renderNotice();
+      this.projects=[];this.todos=[];this.noticeState={fatal:e};this.lastDataSig=null;
+      if(this.buttonHeld)this.deferredRender={listPosition:null};
+      else{this.deferredRender=null;this.renderCards();}
+      this.renderNotice();
     }
     // Outside the load above: a problem in the open sheet must never blank the board.
     try{this.sheet?.refresh();}catch(e){this.sheet?.close();new Notice(errText(e,this.lang(),"sheetUpdateFailed"));}
@@ -7752,12 +9086,14 @@ class BoardView extends ItemView {
   }
   renderCards(listPosition=null){
     if(!this.alive)return;
+    this.deferredRender=null;
     const lang=this.lang();
     if(this.drag)new Notice(t(lang,"dragCancelledUpdated"));
     this.cancelDrag();
     this.contentEl.setAttribute("data-pb-mode",this.mode);
     if(["todo","dashboard","myday","calendar"].includes(this.mode)){
       buttonLabel(this.addButton,t(lang,["dashboard","calendar"].includes(this.mode)?"newProject":"newTodo"),"plus");this.addButton.disabled=false;
+      if(this.batchNotesButton)this.batchNotesButton.hidden=true;
       this.grid.empty();this.grid.setAttribute("data-mode",this.mode);
       this.layoutField.hidden=true;if(this.layoutField.parentElement?.parentElement)this.layoutField.parentElement.parentElement.hidden=true;
       for(const [mode,b] of this.viewButtons)b.setAttribute("aria-pressed",String(mode===this.mode));
@@ -7777,6 +9113,16 @@ class BoardView extends ItemView {
     const source=parent?parent.tasks:this.projects;
     buttonLabel(this.addButton,t(lang,parent?"newSubtask":"newProject"),"plus");
     this.addButton.disabled=!!parent&&(isLegacy(parent)||parent.status==="done"||!!conflictError(parent));
+    if(this.batchNotesButton){
+      const showBatch=!!parent&&!isLegacy(parent);
+      this.batchNotesButton.hidden=!showBatch;
+      if(showBatch){
+        const disabled=parent.status==="done"||!!conflictError(parent);
+        this.batchNotesButton.disabled=disabled;
+        if(parent.status==="done")this.batchNotesButton.setAttribute("title",t(lang,"doneParentHint"));
+        else this.batchNotesButton.removeAttribute?.("title");
+      }
+    }
     const visible=filterProjects(source,this.filter);
     const done=source.filter(p=>p.status==="done").length;
     this.setSummary([
@@ -7800,6 +9146,7 @@ class BoardView extends ItemView {
     this.ensureActiveTabVisible(false);
     if(this.mode==="kanban"){
       this.renderKanban(visible,source);
+      if(this.plugin.display.look==="blueprint")this.fitMiniTitles();
       if(kanbanSnap)this.restoreViewState(kanbanSnap,true);
       if(kanbanTop)this.contentEl.scrollTop=kanbanTop;
       if(kanbanLeft&&this.board)this.board.scrollLeft=kanbanLeft;
@@ -7813,6 +9160,7 @@ class BoardView extends ItemView {
     for(const p of visible){
       if(listMode)this.renderListRow(this.grid,p);else this.renderCard(this.grid,p,false);
     }
+    if(!listMode&&this.plugin.display.look==="blueprint")this.fitMiniTitles();
     if(cardsSnap)this.restoreViewState(cardsSnap,true);
     if(cardsTop)this.contentEl.scrollTop=cardsTop;
     if(listTop){
@@ -7868,7 +9216,7 @@ class BoardView extends ItemView {
       card.setAttribute("aria-label",aria+" · "+label);
     }
     card.createDiv({cls:"pb-mini-next",text:next.text,attr:{"data-tone":next.tone}});
-    card.createEl("h3",{text:p.title});
+    const heading=card.createEl("h3",{text:p.title,attr:{title:p.title}});heading._pbFullTitle=p.title;
     if(catColor){
       const catRow=card.createDiv({cls:"pb-mini-cat"});
       catRow.createEl("span",{cls:"pb-cat-badge",text:p.category,attr:{"data-pb-cat-color":catColor,title:p.category}});
@@ -8047,15 +9395,22 @@ class BoardView extends ItemView {
       const ms=milestones(p);
       const milestoneButton=shortcuts.createEl("button",{text:t(lang,"milestonesBtn",{done:ms.filter(m=>m.done).length,total:ms.length})});
       iconButton(milestoneButton,"flag");if(conflict)milestoneButton.disabled=true;milestoneButton.addEventListener("click",act(()=>this.editMilestones(p)));
-      const ownTodos=filterTodos(this.todos,isTask(p)?p.id:todoScopeIds([p],p.id),"all");
-      const todo=shortcuts.createEl("button",{text:t(lang,"todosBtn",{done:ownTodos.filter(x=>x.done).length,total:ownTodos.length})});
+      const todoFailed=this.noticeState?.todoError!==undefined;
+      const ownTodos=todoFailed?[]:filterTodos(this.todos,isTask(p)?p.id:todoScopeIds([p],p.id),"all");
+      const todo=shortcuts.createEl("button",{text:todoFailed?t(lang,"todosLoadFailedBtn"):t(lang,"todosBtn",{done:ownTodos.filter(x=>x.done).length,total:ownTodos.length})});
       iconButton(todo,"list-checks");todo.addEventListener("click",act(()=>{this.todoScope=p.id;this.todoFilter="open";this.todoQuery="";this.mode="todo";this.renderCards();}));
       const next=ms.find(m=>!m.done);
       if(next)card.createEl("small",{cls:"pb-milestone-caption",text:t(lang,next.date<localToday()?"nextMilestoneOverdue":"nextMilestone",{date:next.date,title:next.title})});
       const tools=card.createEl("details",{cls:"pb-card-tools"});if(mode==="detailed")tools.open=true;
       tools.createEl("summary",{text:t(lang,"moreActions")});
       if(!sheet&&kanban)this.renderOrderButtons(tools,p,false);
-      if(!isTask(p)&&!isLegacy(p)){const addTask=tools.createEl("button",{text:t(lang,"addSubtaskBtn")});if(conflict)addTask.disabled=true;addTask.addEventListener("click",act(()=>this.edit(null,p)));}
+      if(!isTask(p)&&!isLegacy(p)){
+        const addTask=tools.createEl("button",{text:t(lang,"addSubtaskBtn")});if(conflict)addTask.disabled=true;addTask.addEventListener("click",act(()=>this.edit(null,p)));
+        const batchTask=tools.createEl("button",{text:t(lang,"createSubtasksFromNotesBtn"),cls:"pb-batch-notes-btn"});
+        if(conflict||p.status==="done"){batchTask.disabled=true;if(p.status==="done")batchTask.setAttribute("title",t(lang,"doneParentHint"));}
+        batchTask.addEventListener("click",act(()=>this.createSubtasksFromNotes(p)));
+        if(p.status==="done")tools.createEl("small",{cls:"pb-muted pb-done-parent-hint",text:t(lang,"doneParentHint")});
+      }
       const organize=tools.createEl("button",{text:t(lang,isLegacy(p)?"convertLegacyBtn":"organizePathBtn")});
       if(conflict)organize.disabled=true;
       organize.addEventListener("click",act(()=>{if(this.allowChange(p))new ReorganizeModal(this.app,this.store,p,()=>this.reload()).open();}));
@@ -8190,6 +9545,7 @@ class BoardView extends ItemView {
     // Attached to body: the board's own container styles would otherwise shift fixed positions.
     const layer=doc.body.createDiv({cls:"pb-drag-layer"});
     layer.setAttribute("data-pb-look",this.plugin.display.look);
+    applyThemeAttrs(layer,this.plugin.display);
     layer.style.setProperty("--pb-scale",String(this.plugin.display.font/100));
     const line=layer.createDiv({cls:"pb-drop-line"});line.hidden=true;
     const targets=[];let tray=null;
@@ -8493,12 +9849,13 @@ class BoardView extends ItemView {
     const ctx={lang,today,owners:ownerMap(this.projects)};
     this.setSummary([t(lang,"summaryDashboardAll"),d.today]," · ");
     const stats=host.createDiv({cls:"pb-metrics"});
+    const todoFailed=this.noticeState?.todoError!==undefined;
     let openTodos=0;for(const x of d.available)if(!x.done)openTodos++;
     for(const [key,label,value] of [
       ["parents",t(lang,"metricProjects"),d.parents.length],
       ["tasks",t(lang,"metricSubtasks"),d.tasks.length],
       ["average",t(lang,"metricAvgProgress"),d.average===null?"—":d.average+"%"],
-      ["openTodos",t(lang,"metricOpenTodos"),openTodos],
+      ["openTodos",t(lang,"metricOpenTodos"),todoFailed?"—":openTodos],
       ["overdue",t(lang,"metricOverdue"),d.overdue.length],
       ["dueToday",t(lang,"metricDueToday"),d.due.length]
     ]){
@@ -8863,8 +10220,15 @@ function apiIndexedCandidate(file,paths,store){
 class ProjectBoard extends Plugin {
   lang(){return resolveLang(this.display?.lang);}
   onload(){
-    this.unloaded=false;this.api=null;this.apiChanged=false;this.apiReads=new Set();this.apiPendingNotes=new Map();this.apiLateNotes=new WeakSet();this.relatedRenameBatch=null;this.relatedViewDirty=false;this.settingsDirty=false;this.display=readDisplay(this.app);this.vaultEventSeq=0;this.queueFirstAt=0;
+    this.unloaded=false;this.api=null;this.apiChanged=false;this.apiReads=new Set();this.apiPendingNotes=new Map();this.apiLateNotes=new WeakSet();this.relatedRenameBatch=null;this.relatedViewDirty=false;this.settingsDirty=false;this.batchDeferredReload=false;this.display=readDisplay(this.app);this.vaultEventSeq=0;this.queueFirstAt=0;
     this.store=new ProjectStore(this.app);this.todoStore=new TodoStore(this.app,this.store);this.categoryColorsStore=new CategoryColorsStore(this.app,this.store);
+    this.store.onBatchDone=createdCount=>{
+      const deferred=this.batchDeferredReload;
+      this.batchDeferredReload=false;
+      if(this.unloaded)return;
+      if(createdCount>0){this.apiChanged=true;this.scheduleVaultReload();}
+      else if(deferred)this.scheduleVaultReload();
+    };
     this.registerView(TYPE,leaf=>new BoardView(leaf,this));
     const show=()=>this.activate().catch(e=>new Notice(errText(e,this.lang(),"openBoardFailed")));
     this.addRibbonIcon("layout-grid",APP_NAME,show);
@@ -8924,8 +10288,35 @@ class ProjectBoard extends Plugin {
     if(typeof document!=="undefined")this.registerDomEvent?.(document,"visibilitychange",()=>{if(document.visibilityState==="visible")this.planReminder(5000);});
     // A desktop window left open overnight is never hidden, but it does regain focus.
     if(typeof window!=="undefined")this.registerDomEvent?.(window,"focus",()=>this.planReminder(5000));
+    this.lastHostTheme=hostTheme();
+    if(this.app.workspace?.on)this.registerEvent(this.app.workspace.on("css-change",()=>this.onCssChange()));
+    this.themeObserver=null;
+    if(typeof MutationObserver!=="undefined"&&typeof document!=="undefined"&&document.body){
+      this.themeObserver=new MutationObserver(()=>this.syncHostTheme());
+      this.themeObserver.observe(document.body,{attributes:true,attributeFilter:["class"]});
+    }
     this.api=createReadApi(this);
     this.triggerApi("khitshu:api-ready",this.api);
+  }
+  onCssChange(){
+    if(this.unloaded)return;
+    this.syncHostTheme();
+    if(this.display?.look==="blueprint"){
+      for(const leaf of this.app.workspace.getLeavesOfType(TYPE)){
+        if(leaf.view instanceof BoardView&&leaf.view.alive)leaf.view.scheduleFitMiniTitles(true);
+      }
+    }
+  }
+  syncHostTheme(){
+    if(this.unloaded)return;
+    const next=hostTheme();
+    if(next===this.lastHostTheme)return;
+    this.lastHostTheme=next;
+    for(const leaf of this.app.workspace.getLeavesOfType(TYPE)){
+      if(leaf.view instanceof BoardView&&leaf.view.alive)leaf.view.applyThemeOnly();
+    }
+    syncOpenModals(this.app,this.display);
+    this.settingsTab?._syncTheme?.();
   }
   triggerApi(name,...args){
     // Subscribers are independent of Khitshu's load, refresh and shutdown.
@@ -8934,9 +10325,11 @@ class ProjectBoard extends Plugin {
   scheduleVaultReload(){
     const now=Date.now();if(!this.queueFirstAt)this.queueFirstAt=now;
     clearTimeout(this.timer);this.timer=null;
-    // A folder rename can produce many child events plus our own modify
-    // events. Wait for the ordered rename work, then refresh once.
-    if(this.relatedRenameBatch)return;
+    // A folder rename or batch creation can produce many child events. Wait for the batch work, then refresh once.
+    if(this.relatedRenameBatch||this.store?.batchActive>0){
+      if(this.store?.batchActive>0)this.batchDeferredReload=true;
+      return;
+    }
     const wait=Math.max(0,Math.min(150,this.queueFirstAt+1000-now));
     this.timer=setTimeout(()=>{
       this.timer=null;this.queueFirstAt=0;if(this.unloaded)return;
@@ -9058,6 +10451,7 @@ class ProjectBoard extends Plugin {
     this.display=next;
     if(previous.remind!==next.remind){this.remindSettingRevision=(this.remindSettingRevision||0)+1;this.invalidateReminderCheck();}
     for(const leaf of this.app.workspace.getLeavesOfType(TYPE))if(leaf.view instanceof BoardView)leaf.view.applyDisplaySettings(previous);
+    syncOpenModals(this.app,next);
   }
   async activate(){
     const ws=this.app.workspace;
@@ -9069,6 +10463,7 @@ class ProjectBoard extends Plugin {
     const hadApi=!!this.api;
     this.api=null;this.apiChanged=false;
     for(const cancel of this.apiReads||[])cancel();this.apiReads?.clear();this.apiPendingNotes?.clear();this.apiLateNotes=new WeakSet();
+    this.themeObserver?.disconnect();this.themeObserver=null;
     // Leave open boards in place; Obsidian restores them when the plugin is reloaded or updated.
     clearTimeout(this.timer);this.timer=null;this.queueFirstAt=0;clearTimeout(this.remindTimer);this.remindTimer=null;this.unloaded=true;if(this.store){this.store.unloaded=true;for(const m of [...this.store.activeDaysModals])try{m.close(true);}catch(_){}this.store.activeDaysModals.clear();this.store.renameActive=false;this.store.savedRelatedSeq.clear();this.store.clearCache();}this.todoStore?.clearCache();this.categoryColorsStore?.clearCache();this.settingsTab?.hide();this.reminder?.hide?.();
     if(hadApi)this.triggerApi("khitshu:api-closed");

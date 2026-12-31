@@ -1,3 +1,36 @@
+# V0.26.0 — 從筆記批次建立子任務，自選淺色或深色
+
+更新前請先備份整個 Vault。這一版包含沒有另外公開的 0.25.0 和 0.25.1。
+
+**0.26.0 介面明暗自選**
+
+- 起厝的畫面可以選「跟隨 Obsidian」「淺色」或「深色」，預設跟隨 Obsidian。位置：設定 → 第三方外掛 → 起厝 Khitshu → 明暗。設定只存在目前這台裝置。
+- 藍圖外觀的卡片名稱太長時，改成省略中間、保留結尾，版本號之類的結尾看得到。
+
+**0.25.1 關聯筆記比較好分辨**
+
+- 表單裡的「搜尋結果」和「已關聯的筆記」分成兩塊，各有標題和外框。
+- 藍圖外觀的卡片名稱最多顯示兩行。
+
+**0.25.0 從筆記一次建立多個子任務**
+
+- 在專案的「更多操作」選「從筆記建立子任務」，用搜尋或整個資料夾加入筆記，一次最多建立 50 個。原本的筆記不會被修改。
+- 已經有子任務連到的筆記會標示出來，預設不勾選。中途失敗時，已建立的會保留，可以接著建立剩下的。
+- 待辦讀取失敗時會直接說明，不再顯示成 0。
+- 修正按下按鈕時剛好遇到畫面更新，可能沒有反應的問題。
+
+**已知問題**
+
+- 佈景主題使用網頁字型時，藍圖卡片的長名稱結尾偶爾會被裁掉，重新整理畫面就會恢復。
+- 起厝的明暗和 Obsidian 選得不同時，甘特圖逾期專案的外框不是紅色，但仍有虛線和「逾期」標籤。
+
+**English:** This version also includes 0.25.0 and 0.25.1, which were not released here. Back up your whole vault before updating.
+
+- **0.26.0:** Choose Follow Obsidian, Light or Dark for Khitshu's own screens under Settings → Community plugins → 起厝 Khitshu → Light or dark. The setting is stored on each device. Long card titles in the Blueprint look now keep their ending and are shortened in the middle.
+- **0.25.1:** Search results and linked notes are now two separate sections in forms. Blueprint card titles can take up to two lines.
+- **0.25.0:** Create up to 50 subtasks at once from existing notes, under More actions on a project. Add notes by searching or by folder. The original notes are not changed, notes already linked to a subtask are marked, and if something fails partway you can continue with the rest. Khitshu also tells you when to-dos could not be read instead of showing 0, and fixes button clicks that could be lost while the view was updating.
+- **Known issues:** With themes that use web fonts, the end of a long Blueprint title may occasionally be cut off until you refresh the view. When Khitshu is set to the opposite of Obsidian's light or dark mode, overdue projects in Gantt do not have a red outline, but still have a dashed line and an overdue label.
+
 # V0.24.1 — 子任務筆記範本，自選是否計入進度
 
 更新前請先備份整個 Vault。這一版包含沒有另外公開的 0.23.0 和 0.24.0。

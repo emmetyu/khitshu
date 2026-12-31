@@ -104,7 +104,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
 <p class="say">Khí-tshù，台語「蓋房子」的意思</p>
 <p class="lead">在 Obsidian 裡管理專案的外掛。專案、子任務和待辦，都是你 Vault 裡的 Markdown 筆記。</p>
 <a class="btn" href="#install">看安裝方式</a>
-<p class="ver">0.24.1 測試版，繁體中文與英文介面</p>
+<p class="ver">0.26.0 測試版，繁體中文與英文介面</p>
 </div>
 <div class="house">
 <svg viewBox="0 2 104 78" role="img" aria-label="依進度蓋起來的房屋線稿">
@@ -119,7 +119,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
 <main>
 <section class="band" id="looks"><div class="in">
 <div class="head"><h2>外觀有兩種，剛裝好是「原本」</h2>
-<p>「原本」和「藍圖」都有淺色和深色，會跟著 Obsidian 的深淺色模式切換。換外觀不會改動筆記，每台裝置可以各選各的。想換成藍圖，到這裡選：</p>
+<p>「原本」和「藍圖」都有淺色和深色，預設跟著 Obsidian 切換，也可以在設定的「明暗」固定用其中一種。換外觀不會改動筆記，每台裝置可以各選各的。想換成藍圖，到這裡選：</p>
 <p class="path">設定 → 第三方外掛 → 起厝 Khitshu → 外觀 → 藍圖</p></div>
 
 <h3>原本（預設）</h3>
@@ -152,6 +152,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-betwee
 <div class="pair"><figure><img loading="lazy" width="1280" height="1768" src="images/template-dates.webp" alt="新增專案的範本區，選了從截止日往回推，下方列出各子任務推算出的開始日和到期日"><figcaption><b>從截止日往回推</b>，選好活動日期，前面的日期就排好了</figcaption></figure><figure><img loading="lazy" width="1280" height="1692" src="images/template-edit.webp" alt="編輯範本的畫面，可以改分類、說明，以及每個子任務的名稱、順序和天數"><figcaption><b>編輯範本</b>，改名稱、順序和天數</figcaption></figure></div></div>
 <div class="view" id="subtasks"><div class="txt"><h3>子任務的筆記，也能套範本</h3><p>讀書筆記、訪談紀錄這類格式固定的筆記，先寫好一則當範本。新增子任務時選它，屬性和內文就會帶進去，名稱和日期也會填好。同一個專案會記住上次用的範本。</p><p>只是參考用的子任務，可以勾「不計入專案進度」。它不影響專案的進度平均，也不會擋住專案完成。</p></div>
 <div class="pair"><figure><img loading="lazy" width="1280" height="1540" src="images/subtask-form.webp" alt="新增子任務的畫面，筆記範本選了閱讀筆記，並勾選不計入專案進度"><figcaption><b>新增子任務</b>，選好筆記範本</figcaption></figure><figure><img loading="lazy" width="1520" height="1454" src="images/subtask-list.webp" alt="四張子任務卡片，兩個章節的卡片標示不計入進度"><figcaption><b>子任務卡片</b>，標出哪些不計入進度</figcaption></figure></div></div>
+<div class="view" id="from-notes"><div class="txt"><h3>手上有一批筆記，一次變成子任務</h3><p>搜尋筆記，或直接加入整個資料夾，起厝就替每則筆記建立一個子任務，並把筆記連過去。一次最多 50 個，建立前可以改名稱、取消不要的。</p><p>已經有子任務的筆記會標示出來，預設不勾選。原本的筆記不會被修改。</p></div>
+<div class="pair"><figure><img loading="lazy" width="1280" height="1780" src="images/batch-subtasks.webp" alt="確認要建立的子任務清單，五則筆記勾選了四則，已有子任務的那一則沒有勾選"><figcaption><b>從筆記建立子任務</b>，確認清單再建立</figcaption></figure><figure><img loading="lazy" width="1280" height="1784" src="images/related-notes.webp" alt="編輯專案的關聯資料分頁，上方是搜尋結果，下方是已關聯的筆記"><figcaption><b>關聯資料</b>，搜尋結果和已關聯的筆記分開列</figcaption></figure></div></div>
 </div></section>
 
 <section class="band" id="notes"><div class="in">
@@ -218,13 +220,16 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <li><b>子任務只有一層</b>子任務底下不能再分子任務。</li>
 <li><b>自訂順序只用在看板</b>卡片、甘特圖、今日等其他檢視和 PDF，仍照原本的順序。</li>
 <li><b>PDF 不能選字或搜尋</b>匯出的頁面是圖片，適合閱讀和列印。</li>
-<li><b>外觀設定各裝置分開</b>字級、外觀和提醒設定存在各自的裝置，不會同步。分類顏色會跟著 Vault 同步。</li>
+<li><b>外觀設定各裝置分開</b>字級、外觀、明暗和提醒設定存在各自的裝置，不會同步。分類顏色會跟著 Vault 同步。</li>
 </ul>
 </div></section>
 
 <section class="band soft" id="changes"><div class="in">
 <div class="head"><h2>更新紀錄</h2><p>完整內容請看 <a href="https://github.com/emmetyu/khitshu/releases">Releases</a>，每一版的安裝檔也在那裡。</p></div>
 <dl class="more">
+<div><dt>0.26.0</dt><dd>淺色或深色可以自己選，不必跟著 Obsidian。藍圖卡片的長名稱會保留結尾。</dd></div>
+<div><dt>0.25.1</dt><dd>關聯筆記的搜尋結果和已關聯清單分開顯示。隨 0.26.0 一起公開。</dd></div>
+<div><dt>0.25.0</dt><dd>從現有筆記一次建立多個子任務。隨 0.26.0 一起公開。</dd></div>
 <div><dt>0.24.1</dt><dd>修正 iPhone 表單的關閉鈕蓋住欄位，以及幾個子任務表單的小問題。</dd></div>
 <div><dt>0.24.0</dt><dd>子任務可以套用筆記範本，也可以不計入專案進度。隨 0.24.1 一起公開。</dd></div>
 <div><dt>0.23.0</dt><dd>其他外掛可以讀取起厝的專案和待辦，但不能修改，見<a href="https://github.com/emmetyu/khitshu/blob/main/API.md">串接文件</a>。隨 0.24.1 一起公開。</dd></div>
@@ -244,7 +249,7 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 </div></section>
 </main>
 
-<footer class="band"><div class="in"><p>起厝 Khitshu 0.24.1</p><p>授權：<a href="#license">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>與 Obsidian 官方無關的第三方外掛</p></div></footer>
+<footer class="band"><div class="in"><p>起厝 Khitshu 0.26.0</p><p>授權：<a href="#license">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>與 Obsidian 官方無關的第三方外掛</p></div></footer>
 </div>
 
 <div id="en" lang="en" hidden>
@@ -256,7 +261,7 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <p class="say"><span lang="zh-Hant-TW">起厝</span> (Khí-tshù) means “building a house” in Taiwanese</p>
 <p class="lead">An Obsidian plugin for managing projects. Your projects, subtasks and to-dos are all Markdown notes in your own vault.</p>
 <a class="btn" href="#install-en">See how to install</a>
-<p class="ver">Version 0.24.1, in testing. Interface in Traditional Chinese and English</p>
+<p class="ver">Version 0.26.0, in testing. Interface in Traditional Chinese and English</p>
 </div>
 <div class="house">
 <svg viewBox="0 2 104 78" role="img" aria-label="Line drawing of a house that is built up as progress grows">
@@ -271,7 +276,7 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <main>
 <section class="band" id="looks-en"><div class="in">
 <div class="head"><h2>Two looks, and you start with Classic</h2>
-<p>Classic and Blueprint each have a light and a dark version, and follow the light or dark mode you use in Obsidian. Switching looks never changes your notes, and each device can use its own. To switch to Blueprint, go to:</p>
+<p>Classic and Blueprint each have a light and a dark version. They follow Obsidian by default, or you can choose one yourself under “Light or dark”, just below Look. Switching looks never changes your notes, and each device can use its own. To switch to Blueprint, go to:</p>
 <p class="path">Settings → Community plugins → 起厝 Khitshu → Look → Blueprint</p></div>
 
 <h3>Classic (default)</h3>
@@ -304,6 +309,8 @@ Project Board Exports/  <span>匯出的 PDF</span></pre></div>
 <div class="pair"><figure><img loading="lazy" width="1280" height="1768" src="images/template-dates-en.webp" alt="The template area when creating a project, set to Back from deadline, with calculated start and due dates for each subtask"><figcaption><b>Back from deadline</b>: pick the event date and the earlier dates are filled in</figcaption></figure><figure><img loading="lazy" width="1280" height="1692" src="images/template-edit-en.webp" alt="The Edit template screen, with the category, description, and each subtask’s title, order and days"><figcaption><b>Edit template</b>: change titles, order and days</figcaption></figure></div></div>
 <div class="view" id="subtasks-en"><div class="txt"><h3>Templates for subtask notes, too</h3><p>For notes that always share a format, such as reading notes or interviews, write one as a template. Choose it when you add a subtask, and its properties and body are copied in, with the title and date filled in. Each project remembers the last template you used.</p><p>For subtasks that are only for reference, tick “Exclude from project progress”. They don’t affect the project’s average or keep it from being marked done.</p></div>
 <div class="pair"><figure><img loading="lazy" width="1280" height="1540" src="images/subtask-form-en.webp" alt="The New subtask screen with a reading note template selected and Exclude from project progress ticked"><figcaption><b>New subtask</b> with a note template</figcaption></figure><figure><img loading="lazy" width="1520" height="1454" src="images/subtask-list-en.webp" alt="Four subtask cards; the two chapter cards are labeled Excluded from progress"><figcaption><b>Subtask cards</b> show which ones are excluded</figcaption></figure></div></div>
+<div class="view" id="from-notes-en"><div class="txt"><h3>Turn a set of notes into subtasks</h3><p>Search for notes or add a whole folder, and Khitshu creates one subtask for each note and links the two. You can create up to 50 at a time, and rename or skip any of them first.</p><p>Notes that already have a subtask are marked and left unchecked. Your original notes are not changed.</p></div>
+<div class="pair"><figure><img loading="lazy" width="1280" height="1780" src="images/batch-subtasks-en.webp" alt="The list of subtasks to create: four of five notes are checked, and the one already linked to a subtask is not"><figcaption><b>Create subtasks from notes</b>: review the list first</figcaption></figure><figure><img loading="lazy" width="1280" height="1784" src="images/related-notes-en.webp" alt="The Related tab when editing a project, with search results above and linked notes below"><figcaption><b>Related notes</b>: search results and linked notes are listed separately</figcaption></figure></div></div>
 </div></section>
 
 <section class="band" id="notes-en"><div class="in">
@@ -370,13 +377,16 @@ Project Board Exports/        <span>exported PDFs</span></pre></div>
 <li><b>Subtasks are one level deep</b>A subtask cannot have subtasks of its own.</li>
 <li><b>Custom order applies to the Board only</b>Cards, Gantt, Today and the other views, as well as PDFs, keep their usual order.</li>
 <li><b>PDF text cannot be selected or searched</b>Exported pages are images, made for reading and printing.</li>
-<li><b>Settings are separate on each device</b>Text size, look and reminder settings do not sync. Category colors do sync with your vault.</li>
+<li><b>Settings are separate on each device</b>Text size, look, light or dark, and reminder settings do not sync. Category colors do sync with your vault.</li>
 </ul>
 </div></section>
 
 <section class="band soft" id="changes-en"><div class="in">
 <div class="head"><h2>What’s new</h2><p>See <a href="https://github.com/emmetyu/khitshu/releases">Releases</a> for full notes and the files for each version.</p></div>
 <dl class="more">
+<div><dt>0.26.0</dt><dd>Choose light or dark yourself instead of following Obsidian. Long Blueprint card titles keep their ending.</dd></div>
+<div><dt>0.25.1</dt><dd>Search results and linked notes are shown separately. Released together with 0.26.0.</dd></div>
+<div><dt>0.25.0</dt><dd>Create several subtasks at once from existing notes. Released together with 0.26.0.</dd></div>
 <div><dt>0.24.1</dt><dd>Fixes the close button covering fields on iPhone, and several small issues in the subtask form.</dd></div>
 <div><dt>0.24.0</dt><dd>Use note templates for subtasks, and leave subtasks out of project progress. Released together with 0.24.1.</dd></div>
 <div><dt>0.23.0</dt><dd>Other plugins can read your projects and to-dos, but not change them. See the <a href="https://github.com/emmetyu/khitshu/blob/main/API.en.md">API guide</a>. Released together with 0.24.1.</dd></div>
@@ -396,7 +406,7 @@ Project Board Exports/        <span>exported PDFs</span></pre></div>
 </div></section>
 </main>
 
-<footer class="band"><div class="in"><p>起厝 Khitshu 0.24.1</p><p>License: <a href="#license-en">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>A third-party plugin, not affiliated with Obsidian</p></div></footer>
+<footer class="band"><div class="in"><p>起厝 Khitshu 0.26.0</p><p>License: <a href="#license-en">CC BY-NC-SA 4.0</a></p><p><a href="https://github.com/emmetyu/khitshu">GitHub</a></p><p>A third-party plugin, not affiliated with Obsidian</p></div></footer>
 </div>
 
 <script>

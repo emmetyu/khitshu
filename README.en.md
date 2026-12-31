@@ -12,9 +12,11 @@
 - Projects, one level of subtasks, and milestones
 - Project templates you can create and edit on screen, with dates calculated from a start date or a deadline
 - Note templates for subtasks, and subtasks that can be left out of project progress
+- Create several subtasks at once from existing notes
 - Related notes that follow along when you rename them in Obsidian
 - Drag cards on the Board to change their status or reorder them within a column
 - Category colors, so projects and subtasks in the same category share a color badge
+- Two looks, in light or dark. Follow Obsidian or choose for yourself
 - A read-only interface that lets other plugins read your projects and to-dos
 - Due reminders, checked when Obsidian is open
 - PDF reports
@@ -84,6 +86,20 @@ If your subtask notes often share a format, such as reading notes, write one not
 
 Properties that Khitshu manages itself, such as `title`, `status`, `progress` and those starting with `pb_`, are not copied from the template.
 
+## Creating several subtasks from notes
+
+If you already have a set of notes, you can create one subtask for each of them. Each note is linked in its subtask's related materials.
+
+1. On a project card, open **More actions** and choose **Create subtasks from notes**.
+2. Add notes by searching or by folder. You can create up to 50 subtasks at a time.
+3. Check the list, edit the subtask titles, then create them.
+
+Notes already linked to a subtask in the project are marked and left unchecked. Khitshu never changes the original notes, so no link back to the project appears in them. Note templates are not applied to subtasks created this way.
+
+## Light and dark
+
+Go to **Settings → Community plugins → 起厝 Khitshu → Light or dark** and choose **Follow Obsidian**, **Light** or **Dark**. It changes only Khitshu's own screens, on this device only. The settings page, notices and reminders keep Obsidian's colors, and PDFs always have a white background.
+
 ## Connecting other plugins
 
 Other Obsidian plugins can read Khitshu projects, subtasks, milestones and to-dos, and get a notification when they change. They cannot change your data through this interface. Plugin developers can read the [API guide](API.en.md).
@@ -119,6 +135,9 @@ The folder names are fixed for now. Khitshu needs no account, makes no connectio
 - If you rename a category, choose its color again.
 - Calculated template dates include weekends and holidays.
 - Note templates apply only when you add a subtask and do not change existing notes. Commands from other plugins, such as Templater, are not run.
+- Long card titles in the Blueprint look are shortened in the middle. Two titles that differ only in the middle may look the same, so open the card to see the full title.
+- If your theme uses a web font, the end of a long Blueprint title may occasionally be cut off. Refresh the view to fix it.
+- When Khitshu is set to the opposite of Obsidian's light or dark mode, overdue projects in Gantt do not have a red outline. They still have a dashed line and an overdue label.
 
 ## License
 
