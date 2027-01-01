@@ -1042,6 +1042,17 @@ body.is-phone .pb-dialog-container .pb-sheet .pb-card-top{
   background:var(--pb-dialog-surface,var(--background-primary));
   box-shadow:0 -16px 0 16px var(--pb-dialog-surface,var(--background-primary));
 }
+/* V0.28.0 — iPad (is-mobile without is-phone) uses the same opaque sticky modal header as iPhone, with dynamic scroll-padding-top for multi-line titles. */
+body.is-mobile:not(.is-phone) .pb-dialog-container .modal.pb-dialog-frame{padding-top:8px;}
+body.is-mobile:not(.is-phone) .pb-dialog-container .pb-dialog-frame > .modal-content{padding-top:0;scroll-padding-top:var(--pb-sticky-head-h,52px);}
+body.is-mobile:not(.is-phone) .pb-dialog-container .pb-dialog-frame > .pb-modal > h2:first-child{margin-block:0 var(--pb-gap);}
+body.is-mobile:not(.is-phone) .pb-dialog-container .pb-dialog-frame > .pb-modal > h2:first-child,
+body.is-mobile:not(.is-phone) .pb-dialog-container .pb-sheet .pb-card-top{
+  position:sticky;top:0;z-index:3;
+  min-height:44px;padding-bottom:4px;padding-inline-end:48px;
+  background:var(--pb-dialog-surface,var(--background-primary));
+  box-shadow:0 -16px 0 16px var(--pb-dialog-surface,var(--background-primary));
+}
 /* V0.25.0 — batch subtasks from notes modal and scoped toolbar button. */
 .pb-board .pb-exportbar .pb-batch-notes-bar-btn{white-space:normal;overflow-wrap:anywhere;}
 .pb-board .pb-exportbar .pb-batch-notes-bar-btn[hidden]{display:none!important;}
@@ -1482,6 +1493,10 @@ body.is-phone .pb-dialog-container .pb-sheet .pb-card-top{
   color:var(--text-normal)!important;
   border-color:var(--pb-status-color,var(--interactive-accent))!important;
 }
+.pb-board[data-pb-theme-override] button.pb-gantt-bar[data-overdue=true],
+.pb-board[data-pb-theme-override] button.pb-gantt-bar[data-overdue=true]:hover:not(:disabled){
+  border-color:var(--pb-overdue)!important;
+}
 .pb-board[data-pb-theme-override] button.pb-milestone-marker{
   background-color:transparent!important;
   border-color:transparent!important;
@@ -1531,5 +1546,164 @@ body.is-phone .pb-dialog-container .pb-sheet .pb-card-top{
   color:var(--text-on-accent)!important;
   border-color:var(--interactive-accent)!important;
 }
+
+/* V0.27.0 — collapsible excluded subtasks group header (cards & list views). */
+.pb-board .pb-excluded-group-toggle{
+  grid-column:1 / -1;
+  display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:44px;
+  padding:8px 12px;margin:6px 0 2px;text-align:left;justify-content:flex-start;
+  border:1px solid var(--background-modifier-border);border-radius:var(--pb-radius,8px);
+  background:var(--background-secondary);color:var(--text-normal);
+  font-size:calc(15px * var(--pb-scale,1));font-weight:650;
+  white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;cursor:pointer;
+}
+.pb-board .pb-excluded-group-toggle:hover:not(:disabled){background:var(--background-modifier-hover);}
+.pb-board .pb-excluded-group-toggle:focus-visible{outline:2px solid var(--interactive-accent);outline-offset:2px;}
+.pb-board .pb-excluded-group-toggle .pb-excluded-chevron{flex:none;font-size:0.95em;line-height:1;}
+.pb-board[data-pb-look=blueprint] .pb-excluded-group-toggle{border-radius:0;border-color:var(--pb-ink,var(--background-modifier-border));}
+.pb-board[data-pb-theme-override] button.pb-excluded-group-toggle{
+  background-color:var(--background-secondary)!important;
+  color:var(--text-normal)!important;
+  border-color:var(--background-modifier-border)!important;
+}
+.pb-board[data-pb-look=blueprint][data-pb-theme-override] button.pb-excluded-group-toggle{
+  border-color:var(--pb-ink,var(--background-modifier-border))!important;
+}
+.pb-board[data-pb-theme-override] button.pb-excluded-group-toggle:hover:not(:disabled){
+  background-color:var(--interactive-hover)!important;
+  color:var(--text-normal)!important;
+}
+
+/* V0.27.0 — ManageSubtasksModal (batch edit subtasks). */
+.pb-modal.pb-manage-subtasks-modal{min-width:0;max-width:100%;box-sizing:border-box;}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-filters{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;margin-block:8px;min-width:0;
+}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-filters .pb-field{margin:0;min-width:0;}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-filters .pb-manage-search{grid-column:1 / -1;}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;min-width:0;
+}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-toolbar button{min-height:44px;flex:0 1 auto;}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-sel-summary{
+  margin:4px 0 8px;font-size:calc(13.5px * var(--pb-scale,1));overflow-wrap:anywhere;
+}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-list{
+  display:flex;flex-direction:column;gap:8px;min-width:0;margin:6px 0 12px;
+}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-row{
+  display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 10px;
+  border:1px solid var(--background-modifier-border);border-radius:var(--pb-radius,8px);
+  background:var(--background-primary);color:var(--text-normal);
+  cursor:pointer;min-width:0;max-width:100%;box-sizing:border-box;margin:0;
+}
+.pb-modal.pb-manage-subtasks-modal[data-pb-look=blueprint] .pb-manage-row{border-radius:0;}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-row[data-disabled=true]{opacity:0.76;border-style:dashed;cursor:not-allowed;}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-row input[type=checkbox]{
+  width:24px;height:24px;min-width:24px;min-height:24px;max-width:24px;max-height:24px;
+  margin:2px 0 0;padding:0;flex:none;box-sizing:border-box;
+}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-row-body{
+  flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px;
+}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-row-title{
+  font-weight:600;font-size:calc(15px * var(--pb-scale,1));overflow-wrap:anywhere;white-space:normal;
+}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-row-meta{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:calc(12.5px * var(--pb-scale,1));
+  color:var(--text-muted);overflow-wrap:anywhere;
+}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-tag{
+  display:inline-block;padding:1px 6px;border:1px solid var(--background-modifier-border);
+  border-radius:var(--pb-radius,6px);background:var(--background-secondary);color:var(--text-normal);
+  font-size:calc(12px * var(--pb-scale,1));
+}
+.pb-modal.pb-manage-subtasks-modal[data-pb-look=blueprint] .pb-manage-tag{border-radius:0;}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-action-box{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0 8px;padding:8px 0;
+  border-top:1px solid var(--background-modifier-border);
+  border-bottom:1px solid var(--background-modifier-border);min-width:0;
+}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-action-box .pb-field{flex:1 1 160px;min-width:0;margin:0;}
+.pb-modal.pb-manage-subtasks-modal > .pb-actions{flex-wrap:wrap;}
+.pb-modal.pb-manage-subtasks-modal > .pb-actions > .pb-manage-status{
+  flex:1 0 100%;margin:0 0 2px;font-weight:600;color:var(--text-normal);overflow-wrap:anywhere;
+}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-confirm-box,
+.pb-modal.pb-manage-subtasks-modal .pb-manage-partial-box{
+  display:flex;flex-direction:column;gap:8px;margin:8px 0;min-width:0;overflow-wrap:anywhere;
+}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-confirm-sec{
+  border:1px solid var(--background-modifier-border);border-radius:var(--pb-radius,8px);
+  padding:10px;background:var(--background-secondary);min-width:0;overflow-wrap:anywhere;
+}
+.pb-modal.pb-manage-subtasks-modal[data-pb-look=blueprint] .pb-manage-confirm-sec{border-radius:0;}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-confirm-sec h3{margin:0 0 6px;font-size:calc(14.5px * var(--pb-scale,1));}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-confirm-sec ul{margin:4px 0 0;padding-inline-start:18px;max-height:220px;overflow:auto;}
+.pb-modal.pb-manage-subtasks-modal .pb-manage-confirm-sec li{margin:2px 0;overflow-wrap:anywhere;}
+.pb-modal.pb-manage-subtasks-modal :is(.pb-manage-notice,.pb-manage-status,.pb-manage-error,.pb-manage-partial-box,.pb-manage-confirm-box,.pb-manage-select-box)[hidden]{display:none!important;}
+.pb-modal.pb-manage-subtasks-modal[data-pb-theme-override] .pb-manage-row{
+  background-color:var(--background-primary)!important;
+  color:var(--text-normal)!important;
+  border-color:var(--background-modifier-border)!important;
+}
+.pb-modal.pb-manage-subtasks-modal[data-pb-theme-override] .pb-manage-tag,
+.pb-modal.pb-manage-subtasks-modal[data-pb-theme-override] .pb-manage-confirm-sec{
+  background-color:var(--background-secondary)!important;
+  color:var(--text-normal)!important;
+  border-color:var(--background-modifier-border)!important;
+}
+.pb-modal.pb-manage-subtasks-modal[data-pb-theme-override] .pb-manage-row-meta{
+  color:var(--text-muted)!important;
+}
+.pb-modal.pb-manage-subtasks-modal[data-pb-theme-override] > .pb-actions > .pb-manage-status{
+  color:var(--text-normal)!important;
+}
+
+/* V0.28.0 — project template per-subtask note template controls (TemplateEditorModal & ProjectModal). */
+.pb-modal.pb-tpl-editor-modal .pb-tpl-note-box{
+  display:flex;flex-direction:column;gap:6px;margin-top:6px;padding-top:6px;
+  border-top:1px dashed var(--background-modifier-border);min-width:0;max-width:100%;
+}
+.pb-modal.pb-tpl-editor-modal .pb-tpl-apply-notes-btn{align-self:flex-start;min-height:44px;max-width:100%;}
+.pb-modal.pb-tpl-editor-modal .pb-tpl-note-search{min-width:0;max-width:100%;}
+.pb-modal.pb-tpl-editor-modal :is(.pb-tpl-note-search,.pb-tpl-note-problem)[hidden]{display:none!important;}
+.pb-modal .pb-template-task-note{
+  margin:0 0 10px 28px;padding:6px 0 6px 10px;
+  border-inline-start:2px solid var(--background-modifier-border);
+  display:flex;flex-direction:column;gap:6px;min-width:0;max-width:calc(100% - 28px);box-sizing:border-box;
+}
+.pb-modal .pb-template-task-note-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;min-width:0;
+}
+.pb-modal .pb-template-task-note-info{
+  flex:1 1 11em;min-width:0;overflow-wrap:anywhere;word-break:break-word;
+  font-size:calc(13.5px * var(--pb-scale,1));line-height:1.4;
+}
+.pb-modal .pb-template-note-chosen > span{margin-inline-end:2px;}
+.pb-modal .pb-template-note-chosen > strong{display:inline;font-size:1em;}
+.pb-modal .pb-template-note-chosen > small{display:block;font-size:.88em;color:var(--text-muted);}
+.pb-modal .pb-template-task-note-actions{display:flex;flex-wrap:wrap;gap:6px;flex:0 1 auto;min-width:0;}
+.pb-modal .pb-template-task-note-actions button,
+.pb-modal .pb-template-note-panel-bar button{
+  min-height:44px;height:auto;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;
+}
+.pb-modal .pb-template-note-panel{
+  border:1px solid var(--background-modifier-border);border-radius:var(--pb-radius,8px);
+  padding:8px;background:var(--background-secondary);display:flex;flex-direction:column;gap:8px;
+  min-width:0;max-width:100%;box-sizing:border-box;
+}
+.pb-modal[data-pb-look=blueprint] .pb-template-note-panel{border-radius:0;}
+.pb-modal .pb-template-note-panel-bar{display:flex;flex-wrap:wrap;gap:6px;min-width:0;}
+.pb-modal .pb-template-note-panel-bar button{flex:1 1 auto;}
+.pb-modal .pb-template-note-recent-title{margin:0 0 4px;font-size:calc(13px * var(--pb-scale,1));}
+.pb-modal .pb-template-note-panel input[type=search]{min-height:44px;width:100%;max-width:100%;box-sizing:border-box;}
+.pb-modal :is(.pb-template-note-panel,.pb-template-note-clear-btn,.pb-template-note-recent)[hidden]{display:none!important;}
+.pb-modal[data-pb-theme-override] .pb-template-note-panel{
+  background-color:var(--background-secondary)!important;
+  color:var(--text-normal)!important;
+  border-color:var(--background-modifier-border)!important;
+}
+
 
 

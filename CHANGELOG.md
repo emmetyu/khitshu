@@ -1,3 +1,31 @@
+# V0.28.0 — 整理大量子任務，專案範本帶入筆記範本
+
+更新前請先備份整個 Vault。這一版包含沒有另外公開的 0.27.0。
+
+**0.28.0 專案範本帶入筆記範本**
+
+- 編輯專案範本時，可以替每個子任務指定一則筆記當範本，也能一次套用到全部子任務。用這個範本新增專案時，各子任務的筆記會直接帶入內容。
+- 新增專案時可以當次改選或不使用，不會改到範本。找不到指定的筆記時會先停下來說明，不會建立到一半。
+- iPad 的視窗標題和關閉鈕固定在上方，捲動時不會消失，也不再留一塊空白。
+- 裝置無法儲存設定時，收合另一個專案不會再讓前一個重新展開。
+
+**0.27.0 整理大量子任務**
+
+- 在專案的「更多操作」選「整理子任務」，可以一次修改多個子任務的狀態、封存，或是否計入專案進度。寫入前會先列出哪些會修改。
+- 切換到單一專案時，不計入專案進度的子任務會集中排在後面，可以收合。篩選也多了「進度計算」。
+- 修正 0.26.0 的兩個已知問題：使用網頁字型時長名稱結尾被裁掉，以及甘特圖逾期專案的外框不是紅色。
+
+**請留意**
+
+- 檔名或資料夾含直線（`|` 或 `｜`）的筆記，不能在專案範本裡指定為筆記範本，請先改名。新增專案時仍可單次選用。
+- 專案範本指定的筆記如果之後改名或搬移，要回到專案範本重新選一次。
+
+**English:** This version also includes 0.27.0, which was not released here. Back up your whole vault before updating.
+
+- **0.28.0:** In a project template, choose a note as the template for each subtask, or apply one to all subtasks. Its content is filled in when you create a project, and you can pick a different note or none each time. If a note cannot be found, Khitshu tells you before creating anything. On iPad, the window title and close button now stay at the top while you scroll. Collapsing one project no longer expands another when the device cannot save settings.
+- **0.27.0:** Manage subtasks, under More actions on a project, changes the status of several subtasks at once, archives them, or sets whether they count toward progress. It lists what will change first. When you view a single project, subtasks excluded from progress are grouped at the end and can be collapsed, and there is a new Progress filter. Also fixes the two known issues in 0.26.0.
+- **Please note:** A note whose file or folder name contains a vertical bar (`|` or `｜`) cannot be saved as a note template in a project template, but you can still choose it for a single project. If you rename or move a note used in a project template, choose it again in that template.
+
 # V0.26.0 — 從筆記批次建立子任務，自選淺色或深色
 
 更新前請先備份整個 Vault。這一版包含沒有另外公開的 0.25.0 和 0.25.1。

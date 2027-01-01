@@ -12,7 +12,7 @@
 - Projects, one level of subtasks, and milestones
 - Project templates you can create and edit on screen, with dates calculated from a start date or a deadline
 - Note templates for subtasks, and subtasks that can be left out of project progress
-- Create several subtasks at once from existing notes
+- Create several subtasks at once from existing notes, and change several at once
 - Related notes that follow along when you rename them in Obsidian
 - Drag cards on the Board to change their status or reorder them within a column
 - Category colors, so projects and subtasks in the same category share a color badge
@@ -70,6 +70,7 @@ When you create a project, choose one under **Project template** to fill in the 
 
 - **New template**: start from a blank template or from a copy of the selected one.
 - **Edit template**: change the category, description, subtasks, milestones and days, and reorder items.
+- **Note template**: choose a note as the template for each subtask. Its content is filled in when you create the project, and you can pick a different one each time.
 - **Set days**: fill in only the day numbers. Day 1 is the project start date. Days are calendar days, and items left blank get no calculated date.
 
 If a template has days, choose **Forward from start date** or **Back from deadline**. You can change or clear the calculated dates before you save the project. The built-in templates have no days until you add them.
@@ -95,6 +96,12 @@ If you already have a set of notes, you can create one subtask for each of them.
 3. Check the list, edit the subtask titles, then create them.
 
 Notes already linked to a subtask in the project are marked and left unchecked. Khitshu never changes the original notes, so no link back to the project appears in them. Note templates are not applied to subtasks created this way.
+
+## Changing several subtasks at once
+
+On a project, open **More actions** and choose **Manage subtasks** to change the status of several subtasks, archive them, or set whether they count toward progress. Khitshu lists what will and will not change before it writes anything.
+
+When you view a single project, subtasks excluded from progress are grouped at the end. You can collapse the group, or filter with **Progress**.
 
 ## Light and dark
 
@@ -134,10 +141,10 @@ The folder names are fixed for now. Khitshu needs no account, makes no connectio
 - Appearance and reminder settings are stored per device and do not sync. Category colors are stored in a note and sync with your vault.
 - If you rename a category, choose its color again.
 - Calculated template dates include weekends and holidays.
-- Note templates apply only when you add a subtask and do not change existing notes. Commands from other plugins, such as Templater, are not run.
+- Note templates apply only when a subtask is created and do not change existing notes. Commands from other plugins, such as Templater, are not run.
+- A note whose file or folder name contains a vertical bar (`|` or `｜`) cannot be saved as a note template in a project template. Rename it first. You can still choose it for a single project.
+- If you rename or move a note used in a project template, choose it again in that template.
 - Long card titles in the Blueprint look are shortened in the middle. Two titles that differ only in the middle may look the same, so open the card to see the full title.
-- If your theme uses a web font, the end of a long Blueprint title may occasionally be cut off. Refresh the view to fix it.
-- When Khitshu is set to the opposite of Obsidian's light or dark mode, overdue projects in Gantt do not have a red outline. They still have a dashed line and an overdue label.
 
 ## License
 
